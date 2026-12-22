@@ -169,11 +169,17 @@ ROM	6	$08009A64	56	fn_load_overlay_c	entry	overlay	code	live	Copies overlay C to
 ROM	6	$08009A9C	56	fn_load_overlay_b	entry	overlay	code	live	Copies overlay B (the scanner) to IWRAM.	
 ROM	6	$08009AD4	60	fn_load_overlay_a	entry	overlay	code		Copies overlay A to IWRAM.	
 ROM	6	$08009B10	64	fn_load_overlay_a_reset	entry	overlay	code	live	Copies overlay A and re-initialises after a scan.	
+ROM	6	$08017AD0	52	fn_play_system_sound	entry	api	code	live	Plays system sound n (the API's `RST 8 05h`, HL = n). Numbers 1-6 and 10-20 make sound; 13 is a tune.	
 ROM	6	$08017D20	112	fn_is_gba_payload	entry	apps	code	live	Decides whether a card's payload is a GBA program: the header's length field must equal the payload length plus 2, plus 4 more when four zero bytes follow it.	
 ROM	6	$08018998	64	fn_saved_app_route	entry	apps	code		Routes a saved app: bit 3 of the record's type byte (`+0x28`) set means NES, launched at `+0x34` by `0x080280CC`; otherwise the GBA/Z80 dispatcher `0x080186A8`. The saved `0x0602` has the bit clear.	
 ROM	6	$08018DD0	4	site_z80_frame	entry	z80	code	live	Calls the Z80 interpreter step once per frame.	
 ROM	6	$08018EE8	92	fn_unpack_gba	entry	apps	code	live	Unpacks a GBA payload to `0x02000000`: length bit 15 set means a stored copy; otherwise it checks for `vpk` and decompresses.	
 ROM	6	$08018FC0	2	fn_unpack_other	entry	apps	code	live	The same unpacking for Z80 and NES payloads.	
+ROM	6	$0801E434	112	fn_sprite_lookup	entry	api	code	live	Finds a system sprite: ID below `0x1000` indexes `0x34A600` (12-byte records), `0x1000`-`0x1FFF` the directory at `0x44484C`; an empty slot returns 0.	
+ROM	6	$0801E88C	304	fn_load_system_bg	entry	api	code	live	Loads system background A onto BG layer E (the API's `RST 0 10h`): scene table `0x3B2BFC`, then tiles, map and palette.	
+ROM	6	$0801F9B4	144	fn_create_system_sprite	entry	api	code	live	`RST 0 30h`: creates a sprite from system ID DE with palette slot A (60 slots); the handle comes back in HL.	
+ROM	6	$08022CB8	36	fn_api_rst8	entry	api	code	live	Dispatches `RST 8`: reads the byte after it at the Z80 PC and calls `0x084DF75C[n]`.	
+ROM	6	$08022CE0	36	fn_api_rst0	entry	api	code	live	Dispatches `RST 0`: reads the byte after it and calls `0x084DF37C[n]`.	
 ROM	6	$080280CC	88	fn_launch_nes	entry	nes	code	live	Unpacks an NES payload to `0x02000000`, moves the stack and enters the NES module at `0x0854FA24`.	
 ROM	6	$0802D198	564	fn_hal_unpack	entry	cards	code	live	HAL Laboratory's LZ unpacker: command byte, top 3 bits the command (copy, byte fill, word fill, counting fill, copy from output, bit-reversed copy, backwards copy), low 5 bits the length; 7 is the long form; `0xFF` ends. Used for type 6/7 card data and as `0x08018EE8`'s fallback.	
 ROM	6	$08035498	148	fn_attack_text	entry	cards	code	live	Draws a type 6/7 card's text from its data `+9`: 2-byte Shift-JIS, 17 to a line, `0x0A` new line, 12-pixel font, until a 0 byte.	
@@ -187,6 +193,11 @@ ROM	6	$080399E4	28	fn_jump_app_twin	entry	apps	code		Same body as `0x08039A00`: 
 ROM	6	$08039A00	28	fn_jump_app	entry	apps	code	live	Starts an unpacked GBA program: stores `0x08039901` at IWRAM `0x030075FC`, then `bx` to `0x02000000` through the veneer `0x080544B0`. Called from `0x08018358`. (`0x080399E0` before it is a bare `bx lr`.)	
 ROM	6	$0803FCFC	452	fn_picross_main	entry	picross	apps	live	Pokemon Picross's main: takes mode, tutorial flag, a number and a puzzle-data pointer.	
 ROM	6	$0803FEC0	28	fn_picross_agbmain	entry	picross	apps		The stub's entry into Picross: calls main with `(1, 0, 0x2FD, 0x086AC5A8)`.	
+ROM	6	$0834A600	2568	tbl_system_sprites	entry	api	graphics	live	System sprite table for `CreateSystemSprite` IDs 0-213: 12-byte records (offset from this table, width and height in tiles, frame count, width and height in pixels); 58 in use, all Pokemon with 3-4 walk frames. The art follows: raw 4bpp tiles per frame, then 15 palette colours.	
+ROM	6	$083B2BFC	816	tbl_scenes	entry	api	graphics	live	System backgrounds 0-101 for `LoadSystemBackground`: tileset, map and palette numbers into the directories at `0x3B2F2C`, `0x407D24` and `0x407054`.	
+ROM	6	$0844484C	2568	tbl_extra_sprites	entry	api	graphics		Second sprite directory, IDs `0x1000`-`0x1140`: effects, clouds, faces, and mini-game words (START, GO!, GAME OVER, ...). 8-byte records: offset from `0x34A600`, width, height, frames.	
+ROM	6	$084DF37C	992	tbl_api_rst0	entry	api	code	live	The Z80 API: handler addresses for `RST 0` followed by a function byte (backgrounds, sprites, palettes, waits). Functions `F8h`-`FFh` read past its end into the `RST 8` table, so they alias `RST 8 00h-07h`.	
+ROM	6	$084DF75C	228	tbl_api_rst8	entry	api	code	live	The Z80 API's `RST 8` table: 57 handlers (exit, sound, timers, joypad).	
 ROM	6	$08655FF0	24	rom_builtin_z80_table	entry	z80	apps		Six pointers to built-in Z80 programs, two of them empty, chosen by the launcher at `0x08018124`.	
 ROM	6	$08657321	80	rom_builtin_z80_stored	entry	z80	apps		A built-in Z80 program stored uncompressed: its length word has bit 15 set.	
 ROM	6	$086BA178	1024	rom_z80_optable	entry	z80	code	live	The Z80 opcode table inside overlay A's image.	

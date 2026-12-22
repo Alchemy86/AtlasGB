@@ -138,6 +138,15 @@ def scan_evidence(lib, rom_path, sav_path, rom, sav):
                       ("fn_techanim_ctor", 0x080377B5), ("fn_damageanim_ctor", 0x08037E5D),
                       ("fn_spstateanim_ctor", 0x08037A2D)):
         add(sym, called(t, addr), "live")
+    c = out["cartoon"]
+    for sym, addr in (("fn_api_rst0", 0x08022CE1), ("fn_api_rst8", 0x08022CB9), ("fn_sprite_lookup", 0x0801E435),
+                      ("fn_create_system_sprite", 0x0801F9B5), ("fn_load_system_bg", 0x0801E88D),
+                      ("fn_play_system_sound", 0x08017AD1)):
+        add(sym, called(c, addr), "live")
+    add("tbl_system_sprites", called(c, 0x0801E435) and called(c, 0x0801F9B5), "live")
+    add("tbl_scenes", called(c, 0x0801E88D), "live")
+    add("tbl_api_rst0", called(c, 0x08022CE1), "live")
+    add("tbl_api_rst8", called(c, 0x08022CB9), "live")
     m = out["multi"]
     add("ewram_app_slot", m["ran"] and m["app"] == m["payload"], "inv")
     return v

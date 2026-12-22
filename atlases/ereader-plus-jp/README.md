@@ -2,7 +2,8 @@
 
 [← AtlasGB](../../README.md) · [areas](docs/areas.md) · [graphics](docs/graphics.md) ·
 [memory](docs/memory.md) · [scan flow and apps](docs/scan-and-apps.md) · [hidden Picross](docs/picross.md) ·
-[cards without code](docs/cards-without-code.md) · [make your own card](docs/make-your-own-card.md) ·
+[cards without code](docs/cards-without-code.md) · [sprites and cartoons](docs/catalogue.md) ·
+[make your own card](docs/make-your-own-card.md) ·
 [bugs](docs/bugs.md) ·
 [US e-Reader](docs/usa.md) · [method](docs/method.md)
 
@@ -30,6 +31,7 @@ offsets, sizes and kinds; descriptions are ours.
 | [memory](docs/memory.md) | every address, marked verified at run time or static |
 | [scan flow and apps](docs/scan-and-apps.md) | the scan path from scanner registers to the jump: overlays, demodulation, Reed-Solomon, header, unpacking; the Z80 interpreter, the NES emulator and the built-in Z80 programs |
 | [cards without code](docs/cards-without-code.md) | card types 6/7: HAL-compressed data, the effect records that play the ROM's attack animations, our own 199-byte animation card, what is not mapped |
+| [Pokémon sprites and cartoons](docs/catalogue.md) | the ROM's 58 Pokémon sprites, 321 effect and word sprites and 101 backgrounds, reached by number from a card; a 220-byte commands-only cartoon; JP and US offsets |
 | [hidden Pokémon Picross](docs/picross.md) | a whole Picross program in the image that nothing calls, and the 140-byte card that starts it |
 | [make your own card](docs/make-your-own-card.md) | `tools/ecard.py`: your own bytes to a strip this cartridge runs: stored, `vpk0` or HAL-packed, an animation and a mini game, and a printable dot image, with the sizes |
 | [bugs](docs/bugs.md) | what we found that is wrong, with evidence, and what we could not reproduce |

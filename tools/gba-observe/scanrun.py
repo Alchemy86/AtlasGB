@@ -16,6 +16,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import ecard  # noqa: E402
+import ecard_cartoon  # noqa: E402
 
 MARKER = 0x4B4F5750
 GBA_MARKER = struct.pack("<6I", 0xE59F0008, 0xE59F1008, 0xE5801000, 0xEAFFFFFE, 0x0203F000, MARKER)
@@ -204,6 +205,15 @@ def scan_runs(lib, rom_path, sav_path, rom):
                 ran = True
                 break
         out["multi"] = {"ran": ran, "app": r.read(0x02000000, len(long_payload)), "payload": long_payload}
+        r.close()
+
+        open(work + "/cartoon.raw", "wb").write(ecard.bin_to_raw(ecard.card_bin(
+            ecard_cartoon.build(22, 153, 1, 19, 10, 0), "z80", "jp+", "")))
+        r = Run(lib, rom_path, sav_path, rom)
+        r.to_prompt()
+        r.scan(work + "/cartoon.raw", 600)
+        acc, edges = r.dump()
+        out["cartoon"] = {"acc": acc, "edges": edges, "oam": r.read(0x07000000, 0x400)}
         r.close()
 
         make_card(work + "/picross.raw", PICROSS_LAUNCH, "gba")

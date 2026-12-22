@@ -53,6 +53,7 @@ and our card used it (RUNTIME). So the smallest useful card is the program and n
 | mini game | 1,104 bytes ARM and art, 704 as vpk0 | 2,912 | catch the ball: LEFT/RIGHT paddle, score dots, faster each catch, beeps | RUNTIME |
 | attack data, no code | 172 bytes HAL stream (unpacks to 4,352) | 2,912 | the ROM's attack screens show our text, palette and tiles | RUNTIME ([cards without code](cards-without-code.md)) |
 | attack animation, no code | 199 bytes HAL stream | 2,912 | the same, and on "use this attack" the ROM plays its TechAnim, a 30-damage DamageAnim and a burn | RUNTIME ([cards without code](cards-without-code.md)) |
+| cartoon, no art | 255 bytes Z80, 220 as vpk0 | 2,912 | Jynx chases a hopping Pikachu across a ROM background with ROM sounds | RUNTIME ([sprites and cartoons](catalogue.md)) |
 | two-strip program | 3,024 bytes stored | 2 x 2,912 | marker program plus 3,000 bytes, read across two strips | RUNTIME: runs, and all 3,024 bytes arrive intact at `0x02000000` |
 | twelve-strip program | 24,324 bytes stored | 12 x 2,912 | the same at the limit | RUNTIME: runs, payload intact |
 

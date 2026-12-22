@@ -32,6 +32,7 @@ build. The script does the following:
    - a Z80 `HALT` loop;
    - a 6502 loop;
    - a type-6 attack card (HAL LZ, with effect records), used on the playmat;
+   - a commands-only Z80 cartoon (ROM sprites, background and sounds);
    - the Picross launcher.
 2. It hands each card to mGBA's e-Reader card queue (mGBA renders the dots).
 3. It walks the menu to Read a Card and steps the CPU one instruction at a time until the card's

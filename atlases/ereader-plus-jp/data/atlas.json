@@ -16,7 +16,7 @@
   "schema": "schema/atlas.schema.json",
   "documentation": "docs/schema.md",
   "pages": "atlases/ereader-plus-jp/docs/",
-  "entries": 206,
+  "entries": 217,
   "storage_entries": 79,
   "evidence": {
    "rom": 37,
@@ -2614,6 +2614,22 @@
   {
    "region": "ROM",
    "bank": "6",
+   "addr": "$08017AD0",
+   "len": 52,
+   "symbol": "fn_play_system_sound",
+   "role": "entry",
+   "sect": "api",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "Plays system sound n (the API's `RST 8 05h`, HL = n). Numbers 1-6 and 10-20 make sound; 13 is a tune.",
+   "related": [],
+   "addr_int": 134314704
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
    "addr": "$08017D20",
    "len": 112,
    "symbol": "fn_is_gba_payload",
@@ -2688,6 +2704,86 @@
    "desc": "The same unpacking for Z80 and NES payloads.",
    "related": [],
    "addr_int": 134320064
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$0801E434",
+   "len": 112,
+   "symbol": "fn_sprite_lookup",
+   "role": "entry",
+   "sect": "api",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "Finds a system sprite: ID below `0x1000` indexes `0x34A600` (12-byte records), `0x1000`-`0x1FFF` the directory at `0x44484C`; an empty slot returns 0.",
+   "related": [],
+   "addr_int": 134341684
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$0801E88C",
+   "len": 304,
+   "symbol": "fn_load_system_bg",
+   "role": "entry",
+   "sect": "api",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "Loads system background A onto BG layer E (the API's `RST 0 10h`): scene table `0x3B2BFC`, then tiles, map and palette.",
+   "related": [],
+   "addr_int": 134342796
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$0801F9B4",
+   "len": 144,
+   "symbol": "fn_create_system_sprite",
+   "role": "entry",
+   "sect": "api",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "`RST 0 30h`: creates a sprite from system ID DE with palette slot A (60 slots); the handle comes back in HL.",
+   "related": [],
+   "addr_int": 134347188
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$08022CB8",
+   "len": 36,
+   "symbol": "fn_api_rst8",
+   "role": "entry",
+   "sect": "api",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "Dispatches `RST 8`: reads the byte after it at the Z80 PC and calls `0x084DF75C[n]`.",
+   "related": [],
+   "addr_int": 134360248
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$08022CE0",
+   "len": 36,
+   "symbol": "fn_api_rst0",
+   "role": "entry",
+   "sect": "api",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "Dispatches `RST 0`: reads the byte after it and calls `0x084DF37C[n]`.",
+   "related": [],
+   "addr_int": 134360288
   },
   {
    "region": "ROM",
@@ -2890,6 +2986,84 @@
    "desc": "The stub's entry into Picross: calls main with `(1, 0, 0x2FD, 0x086AC5A8)`.",
    "related": [],
    "addr_int": 134479552
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$0834A600",
+   "len": 2568,
+   "symbol": "tbl_system_sprites",
+   "role": "entry",
+   "sect": "api",
+   "group": "graphics",
+   "verify": [
+    "live"
+   ],
+   "desc": "System sprite table for `CreateSystemSprite` IDs 0-213: 12-byte records (offset from this table, width and height in tiles, frame count, width and height in pixels); 58 in use, all Pokemon with 3-4 walk frames. The art follows: raw 4bpp tiles per frame, then 15 palette colours.",
+   "related": [],
+   "addr_int": 137668096
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$083B2BFC",
+   "len": 816,
+   "symbol": "tbl_scenes",
+   "role": "entry",
+   "sect": "api",
+   "group": "graphics",
+   "verify": [
+    "live"
+   ],
+   "desc": "System backgrounds 0-101 for `LoadSystemBackground`: tileset, map and palette numbers into the directories at `0x3B2F2C`, `0x407D24` and `0x407054`.",
+   "related": [],
+   "addr_int": 138095612
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$0844484C",
+   "len": 2568,
+   "symbol": "tbl_extra_sprites",
+   "role": "entry",
+   "sect": "api",
+   "group": "graphics",
+   "verify": [],
+   "desc": "Second sprite directory, IDs `0x1000`-`0x1140`: effects, clouds, faces, and mini-game words (START, GO!, GAME OVER, ...). 8-byte records: offset from `0x34A600`, width, height, frames.",
+   "related": [],
+   "addr_int": 138692684
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$084DF37C",
+   "len": 992,
+   "symbol": "tbl_api_rst0",
+   "role": "entry",
+   "sect": "api",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "The Z80 API: handler addresses for `RST 0` followed by a function byte (backgrounds, sprites, palettes, waits). Functions `F8h`-`FFh` read past its end into the `RST 8` table, so they alias `RST 8 00h-07h`.",
+   "related": [],
+   "addr_int": 139326332
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$084DF75C",
+   "len": 228,
+   "symbol": "tbl_api_rst8",
+   "role": "entry",
+   "sect": "api",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "The Z80 API's `RST 8` table: 57 handlers (exit, sound, timers, joypad).",
+   "related": [],
+   "addr_int": 139327324
   },
   {
    "region": "ROM",

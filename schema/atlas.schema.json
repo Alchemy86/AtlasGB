@@ -91,7 +91,7 @@
     "addr_int": {
      "type": "integer",
      "minimum": 0,
-     "maximum": 65535,
+     "maximum": 4294967295,
      "description": "The same address as an integer, so a tool can index by it without parsing."
     },
     "len": {

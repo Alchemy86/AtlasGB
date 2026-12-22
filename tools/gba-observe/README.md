@@ -33,3 +33,10 @@ cc -O2 -shared -fPIC -o build/libgbatrace.so gbatrace.c -Imgba/include -Ibuild/i
 ```
 
 mGBA's pixel buffer has alpha 0: set every fourth byte to `FF` before saving an image.
+
+## Sprites from your own cartridge
+
+`extract-sprites.py ROM.gba` uses the same library to draw every system sprite, extra sprite and
+background of the e-Reader+ (Japan) through its own API, and writes them with contact sheets to the
+gitignored `extracted/ereader-sprites/`. See the atlas page
+[sprites and cartoons](../../atlases/ereader-plus-jp/docs/catalogue.md).

@@ -1,0 +1,581 @@
+table	id	jp_offset	bytes	w_tiles	h_tiles	frames	w_px	h_px	format	name	us_offset	us_match	evidence
+system	1		3230	5	5	4	40	40	4bpp frames + 15 colours		0x3B83A4	us-only	ROM+tool
+system	2		4638	6	6	4	48	48	4bpp frames + 15 colours		0x3B9CC2	us-only	ROM+tool
+system	3		4510	5	7	4	40	56	4bpp frames + 15 colours		0x3BC0E0	us-only	ROM+tool
+system	4		2430	5	5	3	40	40	4bpp frames + 15 colours		0x3BE3FE	us-only	ROM+tool
+system	5		3102	6	4	4	48	32	4bpp frames + 15 colours		0x3BF6DC	us-only	ROM+tool
+system	6		2430	5	5	3	40	40	4bpp frames + 15 colours		0x3C0EFA	us-only	ROM+tool
+system	7	0x34C2A4	1566	4	4	3	32	32	4bpp frames + 15 colours	Totodile	0x3C21D8	same	RUNTIME
+system	8		2910	5	6	3	40	48	4bpp frames + 15 colours		0x3C2DF6	us-only	ROM+tool
+system	9		5406	8	7	3	64	56	4bpp frames + 15 colours		0x3C4494	us-only	ROM+tool
+system	10		3390	7	5	3	56	40	4bpp frames + 15 colours		0x3C6EB2	us-only	ROM+tool
+system	11	0x34CEC2	3390	7	5	3	56	40	4bpp frames + 15 colours	Pidgeotto	0x3C8910	same	RUNTIME
+system	12	0x34E920	5214	9	6	3	72	48	4bpp frames + 15 colours	Pidgeot	0x3CA36E	same	RUNTIME
+system	13	0x3511BE	2334	6	4	3	48	32	4bpp frames + 15 colours		0x3CCC0C	same	RUNTIME
+system	14		4734	7	7	3	56	56	4bpp frames + 15 colours		0x3CDE2A	us-only	ROM+tool
+system	15	0x3523DC	2430	5	5	3	40	40	4bpp frames + 15 colours		0x3D0308	same	RUNTIME
+system	16		4062	7	6	3	56	48	4bpp frames + 15 colours		0x3D15E6	us-only	ROM+tool
+system	17	0x3536BA	2590	5	4	4	40	32	4bpp frames + 15 colours	Rattata	0x3D3584	same	RUNTIME
+system	18		1950	5	4	3	40	32	4bpp frames + 15 colours		0x3D49A2	us-only	ROM+tool
+system	19		1950	5	4	3	40	32	4bpp frames + 15 colours		0x3D58C0	us-only	ROM+tool
+system	20		2910	6	5	3	48	40	4bpp frames + 15 colours		0x3D67DE	us-only	ROM+tool
+system	21	0x354AD8	1566	4	4	3	32	32	4bpp frames + 15 colours	Pichu	0x3D7E7C	same	RUNTIME
+system	22	0x3556F6	2430	5	5	3	40	40	4bpp frames + 15 colours	Pikachu	0x3D8A9A	same	RUNTIME
+system	23		3486	6	6	3	48	48	4bpp frames + 15 colours		0x3D9D78	us-only	ROM+tool
+system	24		1950	5	4	3	40	32	4bpp frames + 15 colours		0x3DB896	us-only	ROM+tool
+system	25		1950	5	4	3	40	32	4bpp frames + 15 colours		0x3DC7B4	us-only	ROM+tool
+system	26	0x3569D4	2430	5	5	3	40	40	4bpp frames + 15 colours	Butterfree	0x3DD6D2	same	RUNTIME
+system	27		1950	5	4	3	40	32	4bpp frames + 15 colours		0x3DE9B0	us-only	ROM+tool
+system	29	0x357CB2	2430	5	5	3	40	40	4bpp frames + 15 colours	Beedrill	0x3DF8CE	same	RUNTIME
+system	37	0x358F90	2910	6	5	3	48	40	4bpp frames + 15 colours	Zubat	0x3E0BAC	same	RUNTIME
+system	38		4062	7	6	3	56	48	4bpp frames + 15 colours		0x3E224A	us-only	ROM+tool
+system	39		4062	7	6	3	56	48	4bpp frames + 15 colours		0x3E41E8	us-only	ROM+tool
+system	40	0x35A62E	1566	4	4	3	32	32	4bpp frames + 15 colours		0x3E6186	same	RUNTIME
+system	41	0x35B24C	1566	4	4	3	32	32	4bpp frames + 15 colours	Clefairy	0x3E6DA4	same	RUNTIME
+system	42	0x35BE6A	2430	5	5	3	40	40	4bpp frames + 15 colours	Clefable	0x3E79C2	same	RUNTIME
+system	43		1566	4	4	3	32	32	4bpp frames + 15 colours		0x3E8CA0	us-only	ROM+tool
+system	44		1566	4	4	3	32	32	4bpp frames + 15 colours		0x3E98BE	us-only	ROM+tool
+system	45		2910	5	6	3	40	48	4bpp frames + 15 colours		0x3EA4DC	us-only	ROM+tool
+system	46	0x35D148	1566	4	4	3	32	32	4bpp frames + 15 colours	Togepi	0x3EBB7A	same	RUNTIME
+system	47		1950	4	5	3	32	40	4bpp frames + 15 colours		0x3EC798	us-only	ROM+tool
+system	50	0x35DD66	2334	6	4	3	48	32	4bpp frames + 15 colours	Ekans	0x3ED6B6	same	RUNTIME
+system	53		1950	5	3	4	40	24	4bpp frames + 15 colours		0x3EE8D4	us-only	ROM+tool
+system	54		1566	4	4	3	32	32	4bpp frames + 15 colours		0x3EF7F2	us-only	ROM+tool
+system	55		3390	5	7	3	40	56	4bpp frames + 15 colours		0x3F0410	us-only	ROM+tool
+system	56	0x35EF84	1566	4	4	3	32	32	4bpp frames + 15 colours		0x3F1E6E	same	RUNTIME
+system	57		3486	6	6	3	48	48	4bpp frames + 15 colours		0x3F2A8C	us-only	ROM+tool
+system	58		2430	5	5	3	40	40	4bpp frames + 15 colours		0x3F45AA	us-only	ROM+tool
+system	59	0x35FBA2	2910	6	5	3	48	40	4bpp frames + 15 colours	Haunter	0x3F5888	same	RUNTIME
+system	60		2430	5	5	3	40	40	4bpp frames + 15 colours		0x3F6F26	us-only	ROM+tool
+system	64	0x361240	1950	4	5	3	32	40	4bpp frames + 15 colours	Bellsprout	0x3F8204	same	RUNTIME
+system	65		2430	5	5	3	40	40	4bpp frames + 15 colours		0x3F9122	us-only	ROM+tool
+system	66		3486	6	6	3	48	48	4bpp frames + 15 colours		0x3FA400	us-only	ROM+tool
+system	67	0x36215E	1950	5	4	3	40	32	4bpp frames + 15 colours	Hoppip		jp-only	RUNTIME
+system	68		1950	5	4	3	40	32	4bpp frames + 15 colours		0x3FBF1E	us-only	ROM+tool
+system	69		3486	6	6	3	48	48	4bpp frames + 15 colours		0x3FCE3C	us-only	ROM+tool
+system	72	0x36307C	1950	5	4	3	40	32	4bpp frames + 15 colours	Poliwag	0x3FE95A	same	RUNTIME
+system	73		2430	5	5	3	40	40	4bpp frames + 15 colours		0x3FF878	us-only	ROM+tool
+system	74	0x363F9A	2430	5	5	3	40	40	4bpp frames + 15 colours	Poliwhirl	0x400B56	same	RUNTIME
+system	76	0x365278	2910	6	5	3	48	40	4bpp frames + 15 colours	Magikarp	0x401E34	same	RUNTIME
+system	77		5406	8	7	3	64	56	4bpp frames + 15 colours		0x404012	us-only	ROM+tool
+system	78	0x367456	1566	4	4	3	32	32	4bpp frames + 15 colours	Goldeen	0x405530	same	RUNTIME
+system	80		2718	7	4	3	56	32	4bpp frames + 15 colours		0x405B4E	us-only	ROM+tool
+system	81		2910	6	5	3	48	40	4bpp frames + 15 colours		0x40706C	us-only	ROM+tool
+system	82		2910	5	6	3	40	48	4bpp frames + 15 colours		0x40870A	us-only	ROM+tool
+system	83		1566	4	4	3	32	32	4bpp frames + 15 colours		0x409DA8	us-only	ROM+tool
+system	84	0x367A74	1950	5	4	3	40	32	4bpp frames + 15 colours		0x40A9C6	same	RUNTIME
+system	85	0x368992	2430	5	5	3	40	40	4bpp frames + 15 colours	Vileplume	0x40B8E4	same	RUNTIME
+system	86		1566	4	4	3	32	32	4bpp frames + 15 colours		0x40CBC2	us-only	ROM+tool
+system	87		2910	5	6	3	40	48	4bpp frames + 15 colours		0x40D7E0	us-only	ROM+tool
+system	88		4062	6	7	3	48	56	4bpp frames + 15 colours		0x40EE7E	us-only	ROM+tool
+system	89		3230	5	4	5	40	32	4bpp frames + 15 colours		0x410E1C	us-only	ROM+tool
+system	90		4830	6	5	5	48	40	4bpp frames + 15 colours		0x41273A	us-only	ROM+tool
+system	91		5790	6	6	5	48	48	4bpp frames + 15 colours		0x414CD8	us-only	ROM+tool
+system	93		2430	5	5	3	40	40	4bpp frames + 15 colours		0x4179F6	us-only	ROM+tool
+system	94		1950	5	4	3	40	32	4bpp frames + 15 colours		0x418CD4	us-only	ROM+tool
+system	95		2590	5	4	4	40	32	4bpp frames + 15 colours		0x419BF2	us-only	ROM+tool
+system	96		2334	6	4	3	48	32	4bpp frames + 15 colours		0x41B010	us-only	ROM+tool
+system	97		2430	5	5	3	40	40	4bpp frames + 15 colours		0x41C22E	us-only	ROM+tool
+system	98		2590	5	4	4	40	32	4bpp frames + 15 colours		0x41D50C	us-only	ROM+tool
+system	99		3102	6	4	4	48	32	4bpp frames + 15 colours		0x41E92A	us-only	ROM+tool
+system	100		4062	7	6	3	56	48	4bpp frames + 15 colours		0x420148	us-only	ROM+tool
+system	102	0x369C70	1566	4	4	3	32	32	4bpp frames + 15 colours		0x4220E6	same	RUNTIME
+system	106	0x36A88E	2910	5	6	3	40	48	4bpp frames + 15 colours	Sudowoodo	0x422D04	same	RUNTIME
+system	107	0x36BF2C	3230	5	5	4	40	40	4bpp frames + 15 colours	Wobbuffet	0x4243A2	same	RUNTIME
+system	110		3486	6	6	3	48	48	4bpp frames + 15 colours		0x425CC0	us-only	ROM+tool
+system	111		3486	6	6	3	48	48	4bpp frames + 15 colours		0x4277DE	us-only	ROM+tool
+system	113		3486	6	6	3	48	48	4bpp frames + 15 colours		0x4292FC	us-only	ROM+tool
+system	114	0x36D84A	2430	5	5	3	40	40	4bpp frames + 15 colours		0x42AE1A	same	RUNTIME
+system	115		5406	8	7	3	64	56	4bpp frames + 15 colours		0x42C0F8	us-only	ROM+tool
+system	116		2590	5	4	4	40	32	4bpp frames + 15 colours		0x42EB16	us-only	ROM+tool
+system	117		4510	7	5	4	56	40	4bpp frames + 15 colours		0x42FF34	us-only	ROM+tool
+system	118	0x36EB28	1950	5	3	4	40	24	4bpp frames + 15 colours	Magnemite	0x432252	same	RUNTIME
+system	119		4062	7	6	3	56	48	4bpp frames + 15 colours		0x433170	us-only	ROM+tool
+system	120	0x36FA46	2078	4	4	4	32	32	4bpp frames + 15 colours	Voltorb	0x43510E	same	RUNTIME
+system	121	0x370A64	3230	5	5	4	40	40	4bpp frames + 15 colours	Electrode	0x43612C	same	RUNTIME
+system	123		2910	6	5	3	48	40	4bpp frames + 15 colours		0x437A4A	us-only	ROM+tool
+system	124		2910	5	6	3	40	48	4bpp frames + 15 colours		0x4390E8	us-only	ROM+tool
+system	125		2590	5	4	4	40	32	4bpp frames + 15 colours		0x43A786	us-only	ROM+tool
+system	126		4510	7	5	4	56	40	4bpp frames + 15 colours		0x43BBA4	us-only	ROM+tool
+system	130	0x372382	1566	4	4	3	32	32	4bpp frames + 15 colours	Marill	0x43DEC2	same	RUNTIME
+system	131		3486	6	6	3	48	48	4bpp frames + 15 colours		0x43EAE0	us-only	ROM+tool
+system	132		894	3	3	3	24	24	4bpp frames + 15 colours		0x4405FE	us-only	ROM+tool
+system	133	0x372FA0	1566	4	4	3	32	32	4bpp frames + 15 colours	Dugtrio	0x440CDC	same	RUNTIME
+system	136	0x373BBE	1566	4	4	3	32	32	4bpp frames + 15 colours	Meowth	0x4418FA	same	RUNTIME
+system	137		3614	7	4	4	56	32	4bpp frames + 15 colours		0x442518	us-only	ROM+tool
+system	138	0x3747DC	2430	5	5	3	40	40	4bpp frames + 15 colours	Psyduck	0x444136	same	RUNTIME
+system	139	0x375ABA	4062	6	7	3	48	56	4bpp frames + 15 colours	Golduck	0x445414	same	RUNTIME
+system	140	0x377A58	1950	4	5	3	32	40	4bpp frames + 15 colours		0x4473B2	same	RUNTIME
+system	141	0x378976	4638	6	8	3	48	64	4bpp frames + 15 colours		0x4482D0	same	RUNTIME
+system	142	0x37AD94	6174	8	8	3	64	64	4bpp frames + 15 colours		0x44A6EE	same	RUNTIME
+system	143		1950	4	5	3	32	40	4bpp frames + 15 colours		0x44D70C	us-only	ROM+tool
+system	144		3486	6	6	3	48	48	4bpp frames + 15 colours		0x44E62A	us-only	ROM+tool
+system	145		2910	5	6	3	40	48	4bpp frames + 15 colours		0x450148	us-only	ROM+tool
+system	146		2910	5	6	3	40	48	4bpp frames + 15 colours		0x4517E6	us-only	ROM+tool
+system	150	0x37DDB2	1566	4	4	3	32	32	4bpp frames + 15 colours	Smoochum	0x452E84	same	RUNTIME
+system	151	0x37E9D0	3486	6	6	3	48	48	4bpp frames + 15 colours	Magby	0x453AA2	same	RUNTIME
+system	152	0x3804EE	1566	4	4	3	32	32	4bpp frames + 15 colours		0x4555C0	same	RUNTIME
+system	153	0x38110C	3486	6	6	3	48	48	4bpp frames + 15 colours	Jynx	0x4561DE	same	RUNTIME
+system	154	0x382C2A	1566	4	4	3	32	32	4bpp frames + 15 colours	Elekid	0x457CFC	same	RUNTIME
+system	155	0x383848	3486	6	6	3	48	48	4bpp frames + 15 colours	Electabuzz	0x45891A	same	RUNTIME
+system	156		1950	4	5	3	32	40	4bpp frames + 15 colours		0x45A438	us-only	ROM+tool
+system	157		2430	5	5	3	40	40	4bpp frames + 15 colours		0x45B356	us-only	ROM+tool
+system	158	0x385366	1950	4	5	3	32	40	4bpp frames + 15 colours	Farfetch'd	0x45C634	same	RUNTIME
+system	159		1566	4	4	3	32	32	4bpp frames + 15 colours		0x45D552	us-only	ROM+tool
+system	160		1950	4	5	3	32	40	4bpp frames + 15 colours		0x45E170	us-only	ROM+tool
+system	161	0x386284	1566	4	4	3	32	32	4bpp frames + 15 colours		0x45F08E	same	RUNTIME
+system	162	0x3868A2	2334	4	6	3	32	48	4bpp frames + 15 colours		0x45F6AC	same	RUNTIME
+system	164		2718	7	4	3	56	32	4bpp frames + 15 colours		0x45FFCA	us-only	ROM+tool
+system	165	0x3871C0	4638	8	6	3	64	48	4bpp frames + 15 colours	Kingler	0x460A68	same	RUNTIME
+system	166		2078	4	4	4	32	32	4bpp frames + 15 colours		0x461C86	us-only	ROM+tool
+system	169		1950	5	4	3	40	32	4bpp frames + 15 colours		0x462CA4	us-only	ROM+tool
+system	170		2910	6	5	3	48	40	4bpp frames + 15 colours		0x463BC2	us-only	ROM+tool
+system	171		1566	4	4	3	32	32	4bpp frames + 15 colours		0x465260	us-only	ROM+tool
+system	174		1950	5	4	3	40	32	4bpp frames + 15 colours		0x465E7E	us-only	ROM+tool
+system	175		2718	7	4	3	56	32	4bpp frames + 15 colours		0x466D9C	us-only	ROM+tool
+system	176	0x3883DE	2334	6	4	3	48	32	4bpp frames + 15 colours	Seel	0x4682BA	same	RUNTIME
+system	177		3102	6	4	4	48	32	4bpp frames + 15 colours		0x4694D8	us-only	ROM+tool
+system	178		2910	6	5	3	48	40	4bpp frames + 15 colours		0x46A0F6	us-only	ROM+tool
+system	180		2078	4	4	4	32	32	4bpp frames + 15 colours		0x46B794	us-only	ROM+tool
+system	181		6174	8	6	4	64	48	4bpp frames + 15 colours		0x46C7B2	us-only	ROM+tool
+system	182		4638	6	6	4	48	48	4bpp frames + 15 colours		0x46F7D0	us-only	ROM+tool
+system	183		4638	6	6	4	48	48	4bpp frames + 15 colours		0x471BEE	us-only	ROM+tool
+system	184		4638	6	6	4	48	48	4bpp frames + 15 colours		0x47400C	us-only	ROM+tool
+system	185		4638	6	6	4	48	48	4bpp frames + 15 colours		0x47642A	us-only	ROM+tool
+system	186		1566	4	4	3	32	32	4bpp frames + 15 colours		0x478848	us-only	ROM+tool
+system	187		2910	6	5	3	48	40	4bpp frames + 15 colours		0x478E66	us-only	ROM+tool
+system	188		4062	6	7	3	48	56	4bpp frames + 15 colours		0x4799C4	us-only	ROM+tool
+system	191	0x3895FC	1950	5	4	3	40	32	4bpp frames + 15 colours		0x47A9A2	same	RUNTIME
+system	193	0x38A51A	1566	4	4	3	32	32	4bpp frames + 15 colours	Teddiursa	0x47B8C0	same	RUNTIME
+system	194	0x38B138	3390	5	7	3	40	56	4bpp frames + 15 colours		0x47C4DE	same	RUNTIME
+system	195		3102	6	4	4	48	32	4bpp frames + 15 colours		0x47DF3C	us-only	ROM+tool
+system	196	0x38CB96	5150	8	5	4	64	40	4bpp frames + 15 colours		0x47F75A	same	RUNTIME
+system	199	0x38F3B4	3486	6	6	3	48	48	4bpp frames + 15 colours	Doduo	0x481F78	same	RUNTIME
+system	200		4734	7	7	3	56	56	4bpp frames + 15 colours		0x483A96	us-only	ROM+tool
+system	201		3870	6	5	4	48	40	4bpp frames + 15 colours		0x485F74	us-only	ROM+tool
+system	202	0x390ED2	6174	8	6	4	64	48	4bpp frames + 15 colours	Rapidash	0x487D92	same	RUNTIME
+system	203		1566	4	4	3	32	32	4bpp frames + 15 colours		0x48ADB0	us-only	ROM+tool
+system	204		3486	6	6	3	48	48	4bpp frames + 15 colours		0x48B9CE	us-only	ROM+tool
+system	209		3230	5	5	4	40	40	4bpp frames + 15 colours		0x48D4EC	us-only	ROM+tool
+system	210		5406	7	6	4	56	48	4bpp frames + 15 colours		0x48EE0A	us-only	ROM+tool
+extra	4097	0x34B008	1054	8	4	1	64	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4098	0x34B426	1182	9	4	1	72	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4099	0x34B8C4	1438	11	4	1	88	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4100	0x34BE62	542	2	2	4	16	16	4bpp frames + 15 colours			not found	RUNTIME
+extra	4101	0x34C080	606	3	2	3	24	16	4bpp frames + 15 colours			not found	RUNTIME
+extra	4102	0x34C2DE	22558	8	8	11	64	64	4bpp frames + 15 colours			not found	RUNTIME
+extra	4103	0x351AFC	414	6	2	1	48	16	4bpp frames + 15 colours		0x3CD54A	same	RUNTIME
+extra	4104	0x351C9A	7198	8	7	4	64	56	4bpp frames + 15 colours			not found	RUNTIME
+extra	4105	0x3538B8	286	1	8	1	8	64	4bpp frames + 15 colours		0x3D3782	same	RUNTIME
+extra	4106	0x3539D6	2462	19	4	1	152	32	4bpp frames + 15 colours		0x3D38A0	same	RUNTIME
+extra	4107	0x354374	3614	2	4	14	16	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4108	0x355192	414	6	2	1	48	16	4bpp frames + 15 colours		0x3D8536	same	RUNTIME
+extra	4109	0x355330	286	1	2	4	8	16	4bpp frames + 15 colours		0x3D86D4	same	RUNTIME
+extra	4110	0x35544E	158	2	2	1	16	16	4bpp frames + 15 colours		0x3D87F2	same	RUNTIME
+extra	4111	0x3554EC	510	1	15	1	8	120	4bpp frames + 15 colours		0x3D8890	same	RUNTIME
+extra	4112	0x3556EA	926	1	2	14	8	16	4bpp frames + 15 colours		0x3D8A8E	same	RUNTIME
+extra	4113	0x355A88	478	7	2	1	56	16	4bpp frames + 15 colours		0x3D8E2C	same	RUNTIME
+extra	4114	0x355C66	286	4	2	1	32	16	4bpp frames + 15 colours		0x3D900A	same	RUNTIME
+extra	4115	0x355D84	990	10	3	1	80	24	4bpp frames + 15 colours		0x3D9128	same	RUNTIME
+extra	4116	0x356162	1662	17	3	1	136	24	4bpp frames + 15 colours		0x3D9506	same	RUNTIME
+extra	4117	0x3567E0	126	1	1	3	8	8	4bpp frames + 15 colours		0x3D9B84	same	RUNTIME
+extra	4118	0x35685E	1054	4	4	2	32	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4119	0x356C7C	4126	8	8	2	64	64	4bpp frames + 15 colours		0x3DD97A	same	RUNTIME
+extra	4120	0x357C9A	478	1	1	14	8	8	4bpp frames + 15 colours			not found	RUNTIME
+extra	4121	0x357E78	1822	2	2	14	16	16	4bpp frames + 15 colours		0x3DFA94	same	RUNTIME
+extra	4122	0x358596	670	10	2	1	80	16	4bpp frames + 15 colours		0x3E01B2	same	RUNTIME
+extra	4123	0x358834	414	6	1	2	48	8	4bpp frames + 15 colours		0x3E0450	same	RUNTIME
+extra	4124	0x3589D2	1566	12	4	1	96	32	4bpp frames + 15 colours		0x3E05EE	same	RUNTIME
+extra	4125	0x358FF0	4126	4	4	8	32	32	4bpp frames + 15 colours		0x3E0C0C	same	RUNTIME
+extra	4126	0x35A00E	1118	17	2	1	136	16	4bpp frames + 15 colours		0x3E1C2A	same	RUNTIME
+extra	4127	0x35A46C	414	6	1	2	48	8	4bpp frames + 15 colours		0x3E2088	same	RUNTIME
+extra	4128	0x35A60A	2622	9	9	1	72	72	4bpp frames + 15 colours			not found	RUNTIME
+extra	4129	0x35B048	4126	4	4	8	32	32	4bpp frames + 15 colours		0x3E6BA0	same	RUNTIME
+extra	4130	0x35C066	3230	10	10	1	80	80	4bpp frames + 15 colours		0x3E7BBE	same	RUNTIME
+extra	4131	0x35CD04	286	4	1	2	32	8	4bpp frames + 15 colours		0x3E885C	same	RUNTIME
+extra	4132	0x35CE22	1822	7	8	1	56	64	4bpp frames + 15 colours			not found	RUNTIME
+extra	4133	0x35D540	1310	10	2	2	80	16	4bpp frames + 15 colours		0x3EBF72	same	RUNTIME
+extra	4134	0x35DA5E	990	5	2	3	40	16	4bpp frames + 15 colours			not found	RUNTIME
+extra	4135	0x35DE3C	478	1	1	14	8	8	4bpp frames + 15 colours		0x3ED78C	same	RUNTIME
+extra	4136	0x35E01A	2910	5	2	9	40	16	4bpp frames + 15 colours		0x3ED96A	same	RUNTIME
+extra	4137	0x35EB78	4830	3	5	10	24	40	4bpp frames + 15 colours			not found	RUNTIME
+extra	4138	0x35FE56	190	5	1	1	40	8	4bpp frames + 15 colours		0x3F5B3C	same	RUNTIME
+extra	4139	0x35FF14	158	4	1	1	32	8	4bpp frames + 15 colours		0x3F5BFA	same	RUNTIME
+extra	4140	0x35FFB2	158	4	1	1	32	8	4bpp frames + 15 colours		0x3F5C98	same	RUNTIME
+extra	4141	0x360050	478	1	1	14	8	8	4bpp frames + 15 colours		0x3F5D36	same	RUNTIME
+extra	4142	0x36022E	926	1	2	14	8	16	4bpp frames + 15 colours		0x3F5F14	same	RUNTIME
+extra	4143	0x3605CC	606	3	3	2	24	24	4bpp frames + 15 colours		0x3F62B2	same	RUNTIME
+extra	4144	0x36082A	2078	4	8	2	32	64	4bpp frames + 15 colours		0x3F6510	same	RUNTIME
+extra	4145	0x361048	798	12	2	1	96	16	4bpp frames + 15 colours			not found	RUNTIME
+extra	4146	0x361366	286	4	2	1	32	16	4bpp frames + 15 colours		0x3F832A	same	RUNTIME
+extra	4147	0x361484	1310	10	2	2	80	16	4bpp frames + 15 colours		0x3F8448	same	RUNTIME
+extra	4148	0x3619A2	190	5	1	1	40	8	4bpp frames + 15 colours		0x3F8966	same	RUNTIME
+extra	4149	0x361A60	478	1	1	14	8	8	4bpp frames + 15 colours		0x3F8A24	same	RUNTIME
+extra	4150	0x361C3E	1054	16	2	1	128	16	4bpp frames + 15 colours		0x3F8C02	same	RUNTIME
+extra	4151	0x36205C	926	1	2	14	8	16	4bpp frames + 15 colours			not found	RUNTIME
+extra	4152	0x3623FA	414	2	2	3	16	16	4bpp frames + 15 colours			not found	RUNTIME
+extra	4153	0x362598	2078	4	4	4	32	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4154	0x362DB6	94	1	2	1	8	16	4bpp frames + 15 colours			not found	RUNTIME
+extra	4155	0x362E14	606	3	3	2	24	24	4bpp frames + 15 colours			not found	RUNTIME
+extra	4156	0x363072	414	3	2	2	24	16	4bpp frames + 15 colours		0x3FE950	same	RUNTIME
+extra	4157	0x363210	926	1	2	14	8	16	4bpp frames + 15 colours		0x3FEAEE	same	RUNTIME
+extra	4158	0x3635AE	158	2	2	1	16	16	4bpp frames + 15 colours		0x3FEE8C	same	RUNTIME
+extra	4159	0x36364C	606	3	3	2	24	24	4bpp frames + 15 colours		0x3FEF2A	same	RUNTIME
+extra	4160	0x3638AA	286	2	2	2	16	16	4bpp frames + 15 colours		0x3FF188	same	RUNTIME
+extra	4161	0x3639C8	94	1	1	2	8	8	4bpp frames + 15 colours		0x3FF2A6	same	RUNTIME
+extra	4162	0x363A26	1630	5	5	2	40	40	4bpp frames + 15 colours			not found	RUNTIME
+extra	4163	0x364084	4126	8	8	2	64	64	4bpp frames + 15 colours		0x400C40	same	RUNTIME
+extra	4164	0x3650A2	158	2	2	1	16	16	4bpp frames + 15 colours		0x401C5E	same	RUNTIME
+extra	4165	0x365140	542	2	2	4	16	16	4bpp frames + 15 colours		0x401CFC	same	RUNTIME
+extra	4166	0x36535E	2078	4	4	4	32	32	4bpp frames + 15 colours		0x401F1A	same	RUNTIME
+extra	4167	0x365B7C	2078	4	4	4	32	32	4bpp frames + 15 colours		0x402738	same	RUNTIME
+extra	4168	0x36639A	1054	4	4	2	32	32	4bpp frames + 15 colours		0x402F56	same	RUNTIME
+extra	4169	0x3667B8	1566	4	4	3	32	32	4bpp frames + 15 colours		0x403374	same	RUNTIME
+extra	4170	0x366DD6	670	10	2	1	80	16	4bpp frames + 15 colours		0x04BCD8	same	RUNTIME
+extra	4171	0x367074	158	4	1	1	32	8	4bpp frames + 15 colours		0x04BCD8	same	RUNTIME
+extra	4172	0x367112	190	5	1	1	40	8	4bpp frames + 15 colours		0x04BCD8	same	RUNTIME
+extra	4173	0x3671D0	1182	6	6	1	48	48	4bpp frames + 15 colours			not found	RUNTIME
+extra	4174	0x36766E	4638	8	6	3	64	48	4bpp frames + 15 colours			not found	RUNTIME
+extra	4175	0x36888C	990	15	2	1	120	16	4bpp frames + 15 colours		0x40B7DE	same	RUNTIME
+extra	4176	0x368C6A	350	5	2	1	40	16	4bpp frames + 15 colours		0x40BBBC	same	RUNTIME
+extra	4177	0x368DC8	126	1	1	3	8	8	4bpp frames + 15 colours		0x40BD1A	same	RUNTIME
+extra	4178	0x368E46	926	14	2	1	112	16	4bpp frames + 15 colours		0x40BD98	same	RUNTIME
+extra	4179	0x3691E4	1054	16	2	1	128	16	4bpp frames + 15 colours		0x40C136	same	RUNTIME
+extra	4180	0x369602	1054	4	4	2	32	32	4bpp frames + 15 colours		0x40C554	same	RUNTIME
+extra	4181	0x369A20	94	1	1	2	8	8	4bpp frames + 15 colours		0x40C332	same	RUNTIME
+extra	4182	0x369A7E	286	2	2	2	16	16	4bpp frames + 15 colours		0x40C9D0	same	RUNTIME
+extra	4183	0x369B9C	606	3	3	2	24	24	4bpp frames + 15 colours			not found	RUNTIME
+extra	4184	0x369DFA	798	4	6	1	32	48	4bpp frames + 15 colours		0x422270	same	RUNTIME
+extra	4185	0x36A118	286	4	2	1	32	16	4bpp frames + 15 colours		0x42258E	same	RUNTIME
+extra	4186	0x36A236	1054	4	2	4	32	16	4bpp frames + 15 colours		0x4226AC	same	RUNTIME
+extra	4187	0x36A654	542	2	2	4	16	16	4bpp frames + 15 colours		0x422ACA	same	RUNTIME
+extra	4188	0x36A872	1950	5	6	2	40	48	4bpp frames + 15 colours		0x422CE8	same	RUNTIME
+extra	4189	0x36B010	1822	2	2	14	16	16	4bpp frames + 15 colours		0x423486	same	RUNTIME
+extra	4190	0x36B72E	1758	9	3	2	72	24	4bpp frames + 15 colours		0x423BA4	same	RUNTIME
+extra	4191	0x36BE0C	1566	2	2	12	16	16	4bpp frames + 15 colours		0x424282	same	RUNTIME
+extra	4192	0x36C42A	3870	2	12	5	16	96	4bpp frames + 15 colours		0x4248A0	same	RUNTIME
+extra	4193	0x36D348	11454	3	17	7	24	136	4bpp frames + 15 colours			not found	RUNTIME
+extra	4194	0x370006	286	2	2	2	16	16	4bpp frames + 15 colours		0x4356CE	same	RUNTIME
+extra	4195	0x370124	1054	4	8	1	32	64	4bpp frames + 15 colours		0x4357EC	same	RUNTIME
+extra	4196	0x370542	4062	3	3	14	24	24	4bpp frames + 15 colours		0x435C0A	same	RUNTIME
+extra	4197	0x371520	5790	5	18	2	40	144	4bpp frames + 15 colours			not found	RUNTIME
+extra	4198	0x372BBE	27678	6	6	24	48	48	4bpp frames + 15 colours			not found	RUNTIME
+extra	4199	0x3797DC	1054	4	4	2	32	32	4bpp frames + 15 colours		0x449136	same	RUNTIME
+extra	4200	0x379BFA	926	1	2	14	8	16	4bpp frames + 15 colours		0x449554	same	RUNTIME
+extra	4201	0x379F98	926	1	2	14	8	16	4bpp frames + 15 colours		0x4498F2	same	RUNTIME
+extra	4202	0x37A336	1374	1	3	14	8	24	4bpp frames + 15 colours		0x449C90	same	RUNTIME
+extra	4203	0x37A894	1374	1	3	14	8	24	4bpp frames + 15 colours		0x44A1EE	same	RUNTIME
+extra	4204	0x37ADF2	1566	3	2	8	24	16	4bpp frames + 15 colours		0x44A74C	same	RUNTIME
+extra	4205	0x37B410	222	6	1	1	48	8	4bpp frames + 15 colours		0x44AD6A	same	RUNTIME
+extra	4206	0x37B4EE	1502	23	2	1	184	16	4bpp frames + 15 colours		0x44AE48	same	RUNTIME
+extra	4207	0x37BACC	1566	24	2	1	192	16	4bpp frames + 15 colours		0x44B426	same	RUNTIME
+extra	4208	0x37C0EA	1566	24	2	1	192	16	4bpp frames + 15 colours		0x44BA44	same	RUNTIME
+extra	4209	0x37C708	1566	24	2	1	192	16	4bpp frames + 15 colours		0x44C062	same	RUNTIME
+extra	4210	0x37CD26	1566	24	2	1	192	16	4bpp frames + 15 colours		0x44C680	same	RUNTIME
+extra	4211	0x37D344	414	2	2	3	16	16	4bpp frames + 15 colours		0x44CC9E	same	RUNTIME
+extra	4212	0x37D4E2	1374	14	3	1	112	24	4bpp frames + 15 colours		0x44CE3C	same	RUNTIME
+extra	4213	0x37DA40	1374	14	3	1	112	24	4bpp frames + 15 colours			not found	RUNTIME
+extra	4214	0x37DF9E	1374	14	3	1	112	24	4bpp frames + 15 colours		0x453070	same	RUNTIME
+extra	4215	0x37E4FC	1374	14	3	1	112	24	4bpp frames + 15 colours		0x4535CE	same	RUNTIME
+extra	4216	0x37EA5A	1374	14	3	1	112	24	4bpp frames + 15 colours		0x453B2C	same	RUNTIME
+extra	4217	0x37EFB8	1694	26	2	1	208	16	4bpp frames + 15 colours		0x45408A	same	RUNTIME
+extra	4218	0x37F656	1054	2	2	8	16	16	4bpp frames + 15 colours		0x454728	same	RUNTIME
+extra	4219	0x37FA74	4830	15	10	1	120	80	4bpp frames + 15 colours		0x454B46	same	RUNTIME
+extra	4220	0x380D52	19742	14	11	4	112	88	4bpp frames + 15 colours			not found	RUNTIME
+extra	4221	0x385A70	11550	15	8	3	120	64	4bpp frames + 15 colours			not found	RUNTIME
+extra	4222	0x38878E	222	1	1	6	8	8	4bpp frames + 15 colours		0x46866A	same	RUNTIME
+extra	4223	0x38886C	4638	12	3	4	96	24	4bpp frames + 15 colours			not found	RUNTIME
+extra	4224	0x389A8A	606	9	2	1	72	16	4bpp frames + 15 colours		0x47AE30	same	RUNTIME
+extra	4225	0x389CE8	286	4	2	1	32	16	4bpp frames + 15 colours		0x47B08E	same	RUNTIME
+extra	4226	0x389E06	1182	6	2	3	48	16	4bpp frames + 15 colours		0x47B1AC	same	RUNTIME
+extra	4227	0x38A2A4	1182	9	2	2	72	16	4bpp frames + 15 colours		0x47B64A	same	RUNTIME
+extra	4228	0x38A742	1182	9	2	2	72	16	4bpp frames + 15 colours		0x47BAE8	same	RUNTIME
+extra	4229	0x38ABE0	478	7	2	1	56	16	4bpp frames + 15 colours		0x47BF86	same	RUNTIME
+extra	4230	0x38ADBE	350	5	2	1	40	16	4bpp frames + 15 colours		0x47C164	same	RUNTIME
+extra	4231	0x38AF1C	990	15	2	1	120	16	4bpp frames + 15 colours		0x47C2C2	same	RUNTIME
+extra	4232	0x38B2FA	542	8	2	1	64	16	4bpp frames + 15 colours		0x47C6A0	same	RUNTIME
+extra	4233	0x38B518	94	1	2	1	8	16	4bpp frames + 15 colours		0x47C8BE	same	RUNTIME
+extra	4234	0x38B576	990	15	2	1	120	16	4bpp frames + 15 colours		0x47C91C	same	RUNTIME
+extra	4235	0x38B954	286	4	2	1	32	16	4bpp frames + 15 colours		0x47CCFA	same	RUNTIME
+extra	4236	0x38BA72	798	8	3	1	64	24	4bpp frames + 15 colours		0x47CE18	same	RUNTIME
+extra	4237	0x38BD90	478	7	2	1	56	16	4bpp frames + 15 colours		0x47D136	same	RUNTIME
+extra	4238	0x38BF6E	350	5	2	1	40	16	4bpp frames + 15 colours		0x47D314	same	RUNTIME
+extra	4239	0x38C0CC	702	7	3	1	56	24	4bpp frames + 15 colours		0x47D472	same	RUNTIME
+extra	4240	0x38C38A	158	2	2	1	16	16	4bpp frames + 15 colours		0x47D730	same	RUNTIME
+extra	4241	0x38C428	606	9	2	1	72	16	4bpp frames + 15 colours		0x47D7CE	same	RUNTIME
+extra	4242	0x38C686	926	14	2	1	112	16	4bpp frames + 15 colours		0x47DA2C	same	RUNTIME
+extra	4243	0x38CA24	798	6	2	2	48	16	4bpp frames + 15 colours			not found	RUNTIME
+extra	4244	0x38CD42	126	3	1	1	24	8	4bpp frames + 15 colours		0x47F906	same	RUNTIME
+extra	4245	0x38CDC0	286	8	1	1	64	8	4bpp frames + 15 colours		0x47F984	same	RUNTIME
+extra	4246	0x38CEDE	222	6	1	1	48	8	4bpp frames + 15 colours		0x47FAA2	same	RUNTIME
+extra	4247	0x38CFBC	1758	18	3	1	144	24	4bpp frames + 15 colours		0x47FB80	same	RUNTIME
+extra	4248	0x38D69A	2142	22	3	1	176	24	4bpp frames + 15 colours		0x48025E	same	RUNTIME
+extra	4249	0x38DEF8	542	8	2	1	64	16	4bpp frames + 15 colours		0x480ABC	same	RUNTIME
+extra	4250	0x38E116	926	14	2	1	112	16	4bpp frames + 15 colours		0x480CDA	same	RUNTIME
+extra	4251	0x38E4B4	1182	18	2	1	144	16	4bpp frames + 15 colours		0x481078	same	RUNTIME
+extra	4252	0x38E952	734	11	2	1	88	16	4bpp frames + 15 colours		0x481516	same	RUNTIME
+extra	4253	0x38EC30	254	7	1	1	56	8	4bpp frames + 15 colours		0x4817F4	same	RUNTIME
+extra	4254	0x38ED2E	126	3	1	1	24	8	4bpp frames + 15 colours		0x4818F2	same	RUNTIME
+extra	4255	0x38EDAC	1566	16	3	1	128	24	4bpp frames + 15 colours		0x481970	same	RUNTIME
+extra	4256	0x38F3CA	2334	8	3	3	64	24	4bpp frames + 15 colours		0x481F8E	same	RUNTIME
+extra	4257	0x38FCE8	990	10	3	1	80	24	4bpp frames + 15 colours		0x4828AC	same	RUNTIME
+extra	4258	0x3900C6	1566	16	3	1	128	24	4bpp frames + 15 colours		0x482C8A	same	RUNTIME
+extra	4259	0x3906E4	126	1	3	1	8	24	4bpp frames + 15 colours		0x4832A8	same	RUNTIME
+extra	4260	0x390762	894	9	3	1	72	24	4bpp frames + 15 colours		0x483326	same	RUNTIME
+extra	4261	0x390AE0	606	6	3	1	48	24	4bpp frames + 15 colours		0x482DA4	same	RUNTIME
+extra	4262	0x390D3E	1086	11	3	1	88	24	4bpp frames + 15 colours			not found	RUNTIME
+extra	4263	0x39117C	414	4	3	1	32	24	4bpp frames + 15 colours		0x48803C	same	RUNTIME
+extra	4264	0x39131A	798	8	3	1	64	24	4bpp frames + 15 colours		0x4881DA	same	RUNTIME
+extra	4265	0x391638	542	4	2	2	32	16	4bpp frames + 15 colours		0x4884F8	same	RUNTIME
+extra	4266	0x391856	94	1	2	1	8	16	4bpp frames + 15 colours		0x488716	same	RUNTIME
+extra	4267	0x3918B4	542	8	2	1	64	16	4bpp frames + 15 colours		0x488774	same	RUNTIME
+extra	4268	0x391AD2	158	2	2	1	16	16	4bpp frames + 15 colours		0x488992	same	RUNTIME
+extra	4269	0x391B70	414	6	2	1	48	16	4bpp frames + 15 colours		0x488A30	same	RUNTIME
+extra	4270	0x391D0E	670	5	2	2	40	16	4bpp frames + 15 colours		0x488BCE	same	RUNTIME
+extra	4271	0x391FAC	414	3	2	2	24	16	4bpp frames + 15 colours		0x488E6C	same	RUNTIME
+extra	4272	0x39214A	158	4	1	1	32	8	4bpp frames + 15 colours		0x48900A	same	RUNTIME
+extra	4273	0x3921E8	126	3	1	1	24	8	4bpp frames + 15 colours		0x4890A8	same	RUNTIME
+extra	4274	0x392266	254	7	1	1	56	8	4bpp frames + 15 colours		0x489126	same	RUNTIME
+extra	4275	0x392364	3102	4	4	6	32	32	4bpp frames + 15 colours		0x489224	same	RUNTIME
+extra	4276	0x392F82	2078	4	4	4	32	32	4bpp frames + 15 colours		0x489E42	same	RUNTIME
+extra	4277	0x3937A0	2078	4	4	4	32	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4278	0x393FBE	2078	4	4	4	32	32	4bpp frames + 15 colours		0x49AE06	same	RUNTIME
+extra	4279	0x3947DC	4126	4	4	8	32	32	4bpp frames + 15 colours		0x49B624	same	RUNTIME
+extra	4280	0x3957FA	4126	4	4	8	32	32	4bpp frames + 15 colours		0x49C642	same	RUNTIME
+extra	4281	0x396818	4126	4	4	8	32	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4282	0x397836	4126	4	4	8	32	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4283	0x398854	3102	4	4	6	32	32	4bpp frames + 15 colours		0x4A94B2	same	RUNTIME
+extra	4284	0x399472	3102	4	4	6	32	32	4bpp frames + 15 colours		0x4AA0D0	same	RUNTIME
+extra	4285	0x39A090	2078	4	4	4	32	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4286	0x39A8AE	4126	4	4	8	32	32	4bpp frames + 15 colours		0x4B0426	same	RUNTIME
+extra	4287	0x39B8CC	4126	4	4	8	32	32	4bpp frames + 15 colours		0x4B1444	same	RUNTIME
+extra	4288	0x39C8EA	2078	4	4	4	32	32	4bpp frames + 15 colours		0x4B2462	same	RUNTIME
+extra	4289	0x39D108	4126	4	4	8	32	32	4bpp frames + 15 colours		0x4B2C80	same	RUNTIME
+extra	4290	0x39E126	62	1	1	1	8	8	4bpp frames + 15 colours			not found	RUNTIME
+extra	4291	0x39E164	1182	2	2	9	16	16	4bpp frames + 15 colours			not found	RUNTIME
+extra	4292	0x39E602	4062	3	3	14	24	24	4bpp frames + 15 colours		0x4B6AF6	same	RUNTIME
+extra	4293	0x39F5E0	2846	4	2	11	32	16	4bpp frames + 15 colours		0x4B7AD4	same	RUNTIME
+extra	4294	0x3A00FE	2334	6	2	6	48	16	4bpp frames + 15 colours		0x4B85F2	same	RUNTIME
+extra	4295	0x3A0A1C	2334	3	3	8	24	24	4bpp frames + 15 colours		0x4B8F10	same	RUNTIME
+extra	4296	0x3A133A	7230	15	5	3	120	40	4bpp frames + 15 colours			not found	RUNTIME
+extra	4297	0x3A2F78	798	8	3	1	64	24	4bpp frames + 15 colours		0x4C2B7C	same	RUNTIME
+extra	4298	0x3A3296	798	8	3	1	64	24	4bpp frames + 15 colours		0x4C2E9A	same	RUNTIME
+extra	4299	0x3A35B4	798	8	3	1	64	24	4bpp frames + 15 colours		0x4C31B8	same	RUNTIME
+extra	4300	0x3A38D2	798	8	3	1	64	24	4bpp frames + 15 colours		0x4C34D6	same	RUNTIME
+extra	4301	0x3A3BF0	798	8	3	1	64	24	4bpp frames + 15 colours		0x4C37F4	same	RUNTIME
+extra	4302	0x3A3F0E	798	8	3	1	64	24	4bpp frames + 15 colours		0x4C3B12	same	RUNTIME
+extra	4303	0x3A422C	798	8	3	1	64	24	4bpp frames + 15 colours			not found	RUNTIME
+extra	4304	0x3A454A	798	8	3	1	64	24	4bpp frames + 15 colours		0x4C494C	same	RUNTIME
+extra	4305	0x3A4868	798	8	3	1	64	24	4bpp frames + 15 colours		0x4C4C6A	same	RUNTIME
+extra	4306	0x3A4B86	798	8	3	1	64	24	4bpp frames + 15 colours		0x4C4F88	same	RUNTIME
+extra	4307	0x3A4EA4	1054	16	2	1	128	16	4bpp frames + 15 colours		0x4C52A6	same	RUNTIME
+extra	4308	0x3A52C2	606	9	2	1	72	16	4bpp frames + 15 colours		0x4C56C4	same	RUNTIME
+extra	4309	0x3A5520	606	9	2	1	72	16	4bpp frames + 15 colours		0x4C5922	same	RUNTIME
+extra	4310	0x3A577E	542	4	4	1	32	32	4bpp frames + 15 colours		0x4C5B80	same	RUNTIME
+extra	4311	0x3A599C	1566	4	4	3	32	32	4bpp frames + 15 colours			not found	RUNTIME
+extra	4312	0x3A5FBA	222	2	3	1	16	24	4bpp frames + 15 colours		0x4C72DA	same	RUNTIME
+extra	4313	0x3A6098	222	2	3	1	16	24	4bpp frames + 15 colours		0x4C73B8	same	RUNTIME
+extra	4314	0x3A6176	222	2	3	1	16	24	4bpp frames + 15 colours			not found	RUNTIME
+extra	4315	0x3A6254	2270	10	7	1	80	56	4bpp frames + 15 colours		0x4CD10C	same	RUNTIME
+extra	4316	0x3A6B32	13470	2	3	70	16	24	4bpp frames + 15 colours		0x4CD9EA	same	RUNTIME
+extra	4317	0x3A9FD0	4510	1	2	70	8	16	4bpp frames + 15 colours		0x4D0E88	same	RUNTIME
+extra	4318	0x3AB16E	702	7	3	1	56	24	4bpp frames + 15 colours		0x4D2026	same	RUNTIME
+extra	4319	0x3AB42C	286	4	2	1	32	16	4bpp frames + 15 colours		0x4D22E4	same	RUNTIME
+extra	4320	0x3AB54A	702	7	3	1	56	24	4bpp frames + 15 colours		0x4D2402	same	RUNTIME
+extra	4321	0x3AB808	286	4	2	1	32	16	4bpp frames + 15 colours		0x4D26C0	same	RUNTIME
+extra	4322	0x3AB926	702	7	3	1	56	24	4bpp frames + 15 colours		0x4D27DE	same	RUNTIME
+extra	4323	0x3ABBE4	286	4	2	1	32	16	4bpp frames + 15 colours		0x04BCD8	same	RUNTIME
+extra	4324	0x3ABD02	798	8	3	1	64	24	4bpp frames + 15 colours		0x4D2BBA	same	RUNTIME
+extra	4325	0x3AC020	350	5	2	1	40	16	4bpp frames + 15 colours		0x4D2ED8	same	RUNTIME
+extra	4326	0x3AC17E	990	10	3	1	80	24	4bpp frames + 15 colours		0x4D3036	same	RUNTIME
+extra	4327	0x3AC55C	350	5	2	1	40	16	4bpp frames + 15 colours		0x4D3414	same	RUNTIME
+extra	4328	0x3AC6BA	990	10	3	1	80	24	4bpp frames + 15 colours		0x4D3572	same	RUNTIME
+extra	4329	0x3ACA98	350	5	2	1	40	16	4bpp frames + 15 colours		0x4D3630	same	RUNTIME
+extra	4330	0x3ACBF6	222	2	3	1	16	24	4bpp frames + 15 colours		0x4D3AAE	same	RUNTIME
+extra	4331	0x3ACCD4	94	1	2	1	8	16	4bpp frames + 15 colours		0x4D354C	same	RUNTIME
+extra	4332	0x3ACD32	222	2	3	1	16	24	4bpp frames + 15 colours		0x4D35AA	same	RUNTIME
+extra	4333	0x3ACE10	94	1	2	1	8	16	4bpp frames + 15 colours		0x04BCD8	same	RUNTIME
+extra	4334	0x3ACE6E	222	2	3	1	16	24	4bpp frames + 15 colours		0x4D33C6	same	RUNTIME
+extra	4335	0x3ACF4C	94	1	2	1	8	16	4bpp frames + 15 colours		0x4D3E04	same	RUNTIME
+extra	4336	0x3ACFAA	222	2	3	1	16	24	4bpp frames + 15 colours		0x4D3E62	same	RUNTIME
+extra	4337	0x3AD088	94	1	2	1	8	16	4bpp frames + 15 colours		0x4D3F40	same	RUNTIME
+extra	4338	0x3AD0E6	1694	26	2	1	208	16	4bpp frames + 15 colours		0x4D3F9E	same	RUNTIME
+extra	4339	0x3AD784	1950	20	3	1	160	24	4bpp frames + 15 colours		0x4D463C	same	RUNTIME
+extra	4340	0x3ADF22	1182	18	2	1	144	16	4bpp frames + 15 colours		0x25B023	same	RUNTIME
+extra	4341	0x3AE3C0	1182	18	2	1	144	16	4bpp frames + 15 colours		0x25B023	same	RUNTIME
+extra	4342	0x3AE85E	1182	18	2	1	144	16	4bpp frames + 15 colours		0x4D5716	same	RUNTIME
+extra	4343	0x3AECFC	1182	18	2	1	144	16	4bpp frames + 15 colours		0x4D5BB4	same	RUNTIME
+extra	4344	0x3AF19A	1182	18	2	1	144	16	4bpp frames + 15 colours		0x4D6052	same	RUNTIME
+extra	4345	0x3AF638	542	8	2	1	64	16	4bpp frames + 15 colours		0x4D64F0	same	RUNTIME
+extra	4346	0x3AF856	542	8	2	1	64	16	4bpp frames + 15 colours		0x4D670E	same	RUNTIME
+extra	4347	0x3AFA74	286	4	2	1	32	16	4bpp frames + 15 colours		0x4D692C	same	RUNTIME
+extra	4348	0x3AFB92	286	4	2	1	32	16	4bpp frames + 15 colours		0x4D6A4A	same	RUNTIME
+extra	4349	0x3AFCB0	414	6	2	1	48	16	4bpp frames + 15 colours		0x4D6B68	same	RUNTIME
+extra	4350	0x3AFE4E	478	7	2	1	56	16	4bpp frames + 15 colours		0x4D6D06	same	RUNTIME
+extra	4351	0x3B002C	414	6	2	1	48	16	4bpp frames + 15 colours		0x4D6EE4	same	RUNTIME
+extra	4352	0x3B01CA	414	6	2	1	48	16	4bpp frames + 15 colours		0x4D7082	same	RUNTIME
+extra	4353	0x3B0368	286	4	2	1	32	16	4bpp frames + 15 colours		0x04BCD8	same	RUNTIME
+extra	4354	0x3B0486	286	4	2	1	32	16	4bpp frames + 15 colours		0x4D733E	same	RUNTIME
+extra	4355	0x3B05A4	286	4	2	1	32	16	4bpp frames + 15 colours		0x4D745C	same	RUNTIME
+extra	4356	0x3B06C2	350	5	2	1	40	16	4bpp frames + 15 colours		0x4D757A	same	RUNTIME
+extra	4357	0x3B0820	286	4	2	1	32	16	4bpp frames + 15 colours		0x4D76D8	same	RUNTIME
+extra	4358	0x3B093E	286	4	2	1	32	16	4bpp frames + 15 colours		0x4D77F6	same	RUNTIME
+extra	4359	0x3B0A5C	1182	12	3	1	96	24	4bpp frames + 15 colours		0x4D7914	same	RUNTIME
+extra	4360	0x3B0EFA	1182	12	3	1	96	24	4bpp frames + 15 colours		0x4D7DB2	same	RUNTIME
+extra	4361	0x3B1398	1950	20	3	1	160	24	4bpp frames + 15 colours		0x4D8250	same	RUNTIME
+extra	4362	0x3B1B36	1950	20	3	1	160	24	4bpp frames + 15 colours		0x4D89EE	same	RUNTIME
+extra	4363	0x3B22D4	798	8	3	1	64	24	4bpp frames + 15 colours		0x4D918C	same	RUNTIME
+extra	4364	0x3B25F2	1182	12	3	1	96	24	4bpp frames + 15 colours		0x4D94AA	same	RUNTIME
+extra	4365	0x3B2A90	1182	12	3	1	96	24	4bpp frames + 15 colours		0x4D9948	same	RUNTIME
+extra	4366	0x3B2F2E	1182	12	3	1	96	24	4bpp frames + 15 colours			not found	RUNTIME
+extra	4367	0x3B33CC	702	7	3	1	56	24	4bpp frames + 15 colours		0x4DA284	same	RUNTIME
+extra	4368	0x3B368A	798	8	3	1	64	24	4bpp frames + 15 colours		0x4DA542	same	RUNTIME
+extra	4369	0x3B39A8	702	7	3	1	56	24	4bpp frames + 15 colours		0x4DA860	same	RUNTIME
+extra	4370	0x3B3C66	990	10	3	1	80	24	4bpp frames + 15 colours		0x4DAB1E	same	RUNTIME
+extra	4371	0x3B4044	894	9	3	1	72	24	4bpp frames + 15 colours		0x4DAEFC	same	RUNTIME
+extra	4372	0x3B43C2	1086	11	3	1	88	24	4bpp frames + 15 colours		0x4DB27A	same	RUNTIME
+extra	4373	0x3B4800	606	6	3	1	48	24	4bpp frames + 15 colours		0x4DB6B8	same	RUNTIME
+extra	4374	0x3B4A5E	702	7	3	1	56	24	4bpp frames + 15 colours		0x4DB916	same	RUNTIME
+extra	4375	0x3B4D1C	510	5	3	1	40	24	4bpp frames + 15 colours		0x4DBBD4	same	RUNTIME
+extra	4376	0x3B4F1A	894	9	3	1	72	24	4bpp frames + 15 colours		0x4DBDD2	same	RUNTIME
+extra	4377	0x3B5298	1086	11	3	1	88	24	4bpp frames + 15 colours		0x4DC150	same	RUNTIME
+extra	4378	0x3B56D6	1182	12	3	1	96	24	4bpp frames + 15 colours		0x4DC58E	same	RUNTIME
+extra	4379	0x3B5B74	894	9	3	1	72	24	4bpp frames + 15 colours		0x4DCA2C	same	RUNTIME
+extra	4380	0x3B5EF2	2238	23	3	1	184	24	4bpp frames + 15 colours		0x4DCDAA	same	RUNTIME
+extra	4381	0x3B67B0	670	10	2	1	80	16	4bpp frames + 15 colours		0x4DD668	same	RUNTIME
+extra	4382	0x3B6A4E	670	10	2	1	80	16	4bpp frames + 15 colours		0x4DD906	same	RUNTIME
+extra	4383	0x3B6CEC	350	5	2	1	40	16	4bpp frames + 15 colours		0x4DDBA4	same	RUNTIME
+extra	4384	0x3B6E4A	286	4	2	1	32	16	4bpp frames + 15 colours		0x4DDD02	same	RUNTIME
+extra	4385	0x3B6F68	606	9	2	1	72	16	4bpp frames + 15 colours		0x4DDE20	same	RUNTIME
+extra	4386	0x3B71C6	542	8	2	1	64	16	4bpp frames + 15 colours		0x4DE07E	same	RUNTIME
+extra	4387	0x3B73E4	542	8	2	1	64	16	4bpp frames + 15 colours		0x4DE29C	same	RUNTIME
+extra	4388	0x3B7602	478	7	2	1	56	16	4bpp frames + 15 colours		0x4DE4BA	same	RUNTIME
+extra	4389	0x3B77E0	478	7	2	1	56	16	4bpp frames + 15 colours		0x4DE698	same	RUNTIME
+extra	4390	0x3B79BE	350	5	2	1	40	16	4bpp frames + 15 colours		0x4DE876	same	RUNTIME
+extra	4391	0x3B7B1C	350	5	2	1	40	16	4bpp frames + 15 colours		0x4DE9D4	same	RUNTIME
+extra	4392	0x3B7C7A	414	6	2	1	48	16	4bpp frames + 15 colours		0x4DEB32	same	RUNTIME
+extra	4393	0x3B7E18	350	5	2	1	40	16	4bpp frames + 15 colours		0x4DECD0	same	RUNTIME
+extra	4394	0x3B7F76	286	4	2	1	32	16	4bpp frames + 15 colours		0x4DEE2E	same	RUNTIME
+extra	4395	0x3B8094	1182	12	3	1	96	24	4bpp frames + 15 colours		0x4DEF4C	same	RUNTIME
+extra	4396	0x3B8532	1086	11	3	1	88	24	4bpp frames + 15 colours		0x4DF3EA	same	RUNTIME
+extra	4397	0x3B8970	1950	20	3	1	160	24	4bpp frames + 15 colours		0x4DF828	same	RUNTIME
+extra	4398	0x3B910E	1854	19	3	1	152	24	4bpp frames + 15 colours		0x4DFFC6	same	RUNTIME
+extra	4399	0x3B984C	798	8	3	1	64	24	4bpp frames + 15 colours		0x4E0704	same	RUNTIME
+extra	4400	0x3B9B6A	1086	11	3	1	88	24	4bpp frames + 15 colours		0x4E0A22	same	RUNTIME
+extra	4401	0x3B9FA8	1086	11	3	1	88	24	4bpp frames + 15 colours		0x4E0E60	same	RUNTIME
+extra	4402	0x3BA3E6	1182	12	3	1	96	24	4bpp frames + 15 colours		0x4E129E	same	RUNTIME
+extra	4403	0x3BA884	702	7	3	1	56	24	4bpp frames + 15 colours		0x4E173C	same	RUNTIME
+extra	4404	0x3BAB42	798	8	3	1	64	24	4bpp frames + 15 colours		0x4E19FA	same	RUNTIME
+extra	4405	0x3BAE60	702	7	3	1	56	24	4bpp frames + 15 colours		0x4E1D18	same	RUNTIME
+extra	4406	0x3BB11E	990	10	3	1	80	24	4bpp frames + 15 colours		0x4E1FD6	same	RUNTIME
+extra	4407	0x3BB4FC	894	9	3	1	72	24	4bpp frames + 15 colours		0x4E23B4	same	RUNTIME
+extra	4408	0x3BB87A	990	10	3	1	80	24	4bpp frames + 15 colours		0x4E2732	same	RUNTIME
+extra	4409	0x3BBC58	702	7	3	1	56	24	4bpp frames + 15 colours		0x4E2B10	same	RUNTIME
+extra	4410	0x3BBF16	702	7	3	1	56	24	4bpp frames + 15 colours		0x4E2DCE	same	RUNTIME
+extra	4411	0x3BC1D4	606	6	3	1	48	24	4bpp frames + 15 colours		0x4E308C	same	RUNTIME
+extra	4412	0x3BC432	798	8	3	1	64	24	4bpp frames + 15 colours		0x4E32EA	same	RUNTIME
+extra	4413	0x3BC750	1182	12	3	1	96	24	4bpp frames + 15 colours		0x4E3608	same	RUNTIME
+extra	4414	0x3BCBEE	1086	11	3	1	88	24	4bpp frames + 15 colours		0x4E3AA6	same	RUNTIME
+extra	4415	0x3BD02C	894	9	3	1	72	24	4bpp frames + 15 colours		0x4E3EE4	same	RUNTIME
+extra	4416	0x3BD3AA	2046	21	3	1	168	24	4bpp frames + 15 colours		0x4E4262	same	RUNTIME
+background	1	0x3B2C04	8				240	160	scene: tileset 1, map 1, palette 1		0x4D9ABC	same numbers	RUNTIME
+background	2	0x3B2C0C	8				240	160	scene: tileset 2, map 2, palette 2		0x4D9AC4	same numbers	RUNTIME
+background	3	0x3B2C14	8				240	160	scene: tileset 3, map 3, palette 3		0x4D9ACC	same numbers	RUNTIME
+background	4	0x3B2C1C	8				240	160	scene: tileset 4, map 4, palette 4		0x4D9AD4	same numbers	RUNTIME
+background	5	0x3B2C24	8				240	160	scene: tileset 5, map 5, palette 5		0x4D9ADC	same numbers	RUNTIME
+background	6	0x3B2C2C	8				240	160	scene: tileset 5, map 6, palette 5		0x4D9AE4	same numbers	RUNTIME
+background	7	0x3B2C34	8				240	160	scene: tileset 5, map 7, palette 5		0x4D9AEC	same numbers	RUNTIME
+background	8	0x3B2C3C	8				240	160	scene: tileset 6, map 8, palette 6		0x4D9AF4	same numbers	RUNTIME
+background	9	0x3B2C44	8				240	160	scene: tileset 7, map 9, palette 7		0x4D9AFC	same numbers	RUNTIME
+background	10	0x3B2C4C	8				240	160	scene: tileset 8, map 10, palette 8		0x4D9B04	same numbers	RUNTIME
+background	11	0x3B2C54	8				240	160	scene: tileset 8, map 11, palette 8		0x4D9B0C	same numbers	RUNTIME
+background	12	0x3B2C5C	8				240	160	scene: tileset 9, map 12, palette 9		0x4D9B14	same numbers	RUNTIME
+background	13	0x3B2C64	8				240	160	scene: tileset 9, map 13, palette 9		0x4D9B1C	same numbers	RUNTIME
+background	14	0x3B2C6C	8				240	160	scene: tileset 9, map 14, palette 9		0x4D9B24	same numbers	RUNTIME
+background	15	0x3B2C74	8				240	160	scene: tileset 10, map 15, palette 10		0x4D9B2C	same numbers	RUNTIME
+background	16	0x3B2C7C	8				240	160	scene: tileset 11, map 16, palette 11		0x4D9B34	same numbers	RUNTIME
+background	17	0x3B2C84	8				240	160	scene: tileset 11, map 17, palette 11		0x4D9B3C	same numbers	RUNTIME
+background	18	0x3B2C8C	8				240	160	scene: tileset 11, map 18, palette 11		0x4D9B44	same numbers	RUNTIME
+background	19	0x3B2C94	8				240	160	scene: tileset 12, map 19, palette 12		0x4D9B4C	same numbers	RUNTIME
+background	20	0x3B2C9C	8				240	160	scene: tileset 13, map 20, palette 13		0x4D9B54	same numbers	RUNTIME
+background	21	0x3B2CA4	8				240	160	scene: tileset 14, map 21, palette 14		0x4D9B5C	same numbers	RUNTIME
+background	22	0x3B2CAC	8				240	160	scene: tileset 1, map 22, palette 1		0x4D9B64	same numbers	RUNTIME
+background	23	0x3B2CB4	8				240	160	scene: tileset 15, map 23, palette 15		0x4D9B6C	same numbers	RUNTIME
+background	24	0x3B2CBC	8				240	160	scene: tileset 16, map 24, palette 16		0x4D9B74	same numbers	RUNTIME
+background	25	0x3B2CC4	8				240	160	scene: tileset 17, map 25, palette 17		0x4D9B7C	same numbers	RUNTIME
+background	26	0x3B2CCC	8				240	160	scene: tileset 18, map 26, palette 17		0x4D9B84	same numbers	RUNTIME
+background	27	0x3B2CD4	8				240	160	scene: tileset 19, map 27, palette 17		0x4D9B8C	same numbers	RUNTIME
+background	28	0x3B2CDC	8				240	160	scene: tileset 20, map 28, palette 17		0x4D9B94	same numbers	RUNTIME
+background	29	0x3B2CE4	8				240	160	scene: tileset 21, map 29, palette 17		0x4D9B9C	same numbers	RUNTIME
+background	30	0x3B2CEC	8				240	160	scene: tileset 22, map 30, palette 18		0x4D9BA4	same numbers	RUNTIME
+background	31	0x3B2CF4	8				240	160	scene: tileset 23, map 31, palette 19		0x4D9BAC	same numbers	RUNTIME
+background	32	0x3B2CFC	8				240	160	scene: tileset 24, map 32, palette 20		0x4D9BB4	same numbers	RUNTIME
+background	33	0x3B2D04	8				240	160	scene: tileset 25, map 33, palette 21		0x4D9BBC	same numbers	RUNTIME
+background	34	0x3B2D0C	8				240	160	scene: tileset 26, map 34, palette 21		0x4D9BC4	same numbers	RUNTIME
+background	35	0x3B2D14	8				240	160	scene: tileset 27, map 35, palette 22		0x4D9BCC	same numbers	RUNTIME
+background	36	0x3B2D1C	8				240	160	scene: tileset 28, map 36, palette 23		0x4D9BD4	same numbers	RUNTIME
+background	37	0x3B2D24	8				240	160	scene: tileset 29, map 37, palette 24		0x4D9BDC	same numbers	RUNTIME
+background	38	0x3B2D2C	8				240	160	scene: tileset 30, map 38, palette 25		0x4D9BE4	same numbers	RUNTIME
+background	39	0x3B2D34	8				240	160	scene: tileset 30, map 39, palette 25		0x4D9BEC	same numbers	RUNTIME
+background	40	0x3B2D3C	8				240	160	scene: tileset 22, map 30, palette 18		0x4D9BF4	same numbers	RUNTIME
+background	41	0x3B2D44	8				240	160	scene: tileset 31, map 40, palette 25		0x4D9BFC	same numbers	RUNTIME
+background	42	0x3B2D4C	8				240	160	scene: tileset 30, map 41, palette 25		0x4D9C04	same numbers	RUNTIME
+background	43	0x3B2D54	8				240	160	scene: tileset 32, map 42, palette 26		0x4D9C0C	same numbers	RUNTIME
+background	44	0x3B2D5C	8				240	160	scene: tileset 3, map 43, palette 27		0x4D9C14	same numbers	RUNTIME
+background	45	0x3B2D64	8				240	160	scene: tileset 33, map 44, palette 28		0x4D9C1C	same numbers	RUNTIME
+background	46	0x3B2D6C	8				240	160	scene: tileset 34, map 45, palette 29		0x4D9C24	same numbers	RUNTIME
+background	47	0x3B2D74	8				240	160	scene: tileset 35, map 46, palette 30		0x4D9C2C	same numbers	RUNTIME
+background	48	0x3B2D7C	8				240	160	scene: tileset 36, map 47, palette 31		0x4D9C34	same numbers	RUNTIME
+background	49	0x3B2D84	8				240	160	scene: tileset 14, map 48, palette 32		0x4D9C3C	same numbers	RUNTIME
+background	50	0x3B2D8C	8				240	160	scene: tileset 37, map 49, palette 33		0x4D9C44	same numbers	RUNTIME
+background	51	0x3B2D94	8				240	160	scene: tileset 38, map 50, palette 33		0x4D9C4C	same numbers	RUNTIME
+background	52	0x3B2D9C	8				240	160	scene: tileset 14, map 51, palette 34		0x4D9C54	same numbers	RUNTIME
+background	53	0x3B2DA4	8				240	160	scene: tileset 39, map 52, palette 35		0x4D9C5C	same numbers	RUNTIME
+background	54	0x3B2DAC	8				240	160	scene: tileset 40, map 53, palette 36		0x4D9C64	same numbers	RUNTIME
+background	55	0x3B2DB4	8				240	160	scene: tileset 41, map 54, palette 37		0x4D9C6C	same numbers	RUNTIME
+background	56	0x3B2DBC	8				240	160	scene: tileset 42, map 55, palette 37		0x4D9C74	same numbers	RUNTIME
+background	57	0x3B2DC4	8				240	160	scene: tileset 42, map 56, palette 37		0x4D9C7C	same numbers	RUNTIME
+background	58	0x3B2DCC	8				240	160	scene: tileset 42, map 57, palette 37		0x4D9C84	same numbers	RUNTIME
+background	59	0x3B2DD4	8				240	160	scene: tileset 42, map 58, palette 37		0x4D9C8C	same numbers	RUNTIME
+background	60	0x3B2DDC	8				240	160	scene: tileset 42, map 59, palette 37		0x4D9C94	same numbers	RUNTIME
+background	61	0x3B2DE4	8				240	160	scene: tileset 43, map 60, palette 38		0x4D9C9C	same numbers	RUNTIME
+background	62	0x3B2DEC	8				240	160	scene: tileset 44, map 61, palette 39		0x4D9CA4	same numbers	RUNTIME
+background	63	0x3B2DF4	8				240	160	scene: tileset 45, map 62, palette 40		0x4D9CAC	same numbers	RUNTIME
+background	64	0x3B2DFC	8				240	160	scene: tileset 45, map 63, palette 40		0x4D9CB4	same numbers	RUNTIME
+background	65	0x3B2E04	8				240	160	scene: tileset 46, map 64, palette 41		0x4D9CBC	same numbers	RUNTIME
+background	66	0x3B2E0C	8				240	160	scene: tileset 47, map 65, palette 42		0x4D9CC4	same numbers	RUNTIME
+background	67	0x3B2E14	8				240	160	scene: tileset 48, map 66, palette 43		0x4D9CCC	same numbers	RUNTIME
+background	68	0x3B2E1C	8				240	160	scene: tileset 49, map 67, palette 44		0x4D9CD4	same numbers	RUNTIME
+background	69	0x3B2E24	8				240	160	scene: tileset 50, map 68, palette 45		0x4D9CDC	same numbers	RUNTIME
+background	70	0x3B2E2C	8				240	160	scene: tileset 51, map 69, palette 46		0x4D9CE4	same numbers	RUNTIME
+background	71	0x3B2E34	8				240	160	scene: tileset 52, map 70, palette 47		0x4D9CEC	same numbers	RUNTIME
+background	72	0x3B2E3C	8				240	160	scene: tileset 53, map 71, palette 48		0x4D9CF4	same numbers	RUNTIME
+background	73	0x3B2E44	8				240	160	scene: tileset 54, map 72, palette 49		0x4D9CFC	same numbers	RUNTIME
+background	74	0x3B2E4C	8				240	160	scene: tileset 55, map 73, palette 50		0x4D9D04	same numbers	RUNTIME
+background	75	0x3B2E54	8				240	160	scene: tileset 55, map 74, palette 50		0x4D9D0C	same numbers	RUNTIME
+background	76	0x3B2E5C	8				240	160	scene: tileset 55, map 75, palette 50		0x4D9D14	same numbers	RUNTIME
+background	77	0x3B2E64	8				240	160	scene: tileset 56, map 76, palette 51		0x4D9D1C	same numbers	RUNTIME
+background	78	0x3B2E6C	8				240	160	scene: tileset 56, map 77, palette 51		0x4D9D24	same numbers	RUNTIME
+background	79	0x3B2E74	8				240	160	scene: tileset 57, map 78, palette 52		0x4D9D2C	same numbers	RUNTIME
+background	80	0x3B2E7C	8				240	160	scene: tileset 57, map 79, palette 52		0x4D9D34	same numbers	RUNTIME
+background	81	0x3B2E84	8				240	160	scene: tileset 58, map 80, palette 53		0x4D9D3C	same numbers	RUNTIME
+background	82	0x3B2E8C	8				240	160	scene: tileset 59, map 81, palette 54		0x4D9D44	same numbers	RUNTIME
+background	83	0x3B2E94	8				240	160	scene: tileset 60, map 82, palette 54		0x4D9D4C	same numbers	RUNTIME
+background	84	0x3B2E9C	8				240	160	scene: tileset 61, map 83, palette 55		0x4D9D54	same numbers	RUNTIME
+background	85	0x3B2EA4	8				240	160	scene: tileset 62, map 84, palette 56		0x4D9D5C	same numbers	RUNTIME
+background	86	0x3B2EAC	8				240	160	scene: tileset 63, map 85, palette 57		0x4D9D64	same numbers	RUNTIME
+background	87	0x3B2EB4	8				240	160	scene: tileset 64, map 86, palette 58		0x4D9D6C	same numbers	RUNTIME
+background	88	0x3B2EBC	8				240	160	scene: tileset 65, map 87, palette 59		0x4D9D74	same numbers	RUNTIME
+background	89	0x3B2EC4	8				240	160	scene: tileset 66, map 88, palette 60		0x4D9D7C	same numbers	RUNTIME
+background	90	0x3B2ECC	8				240	160	scene: tileset 67, map 89, palette 61		0x4D9D84	same numbers	RUNTIME
+background	91	0x3B2ED4	8				240	160	scene: tileset 67, map 90, palette 61		0x4D9D8C	same numbers	RUNTIME
+background	92	0x3B2EDC	8				240	160	scene: tileset 68, map 91, palette 62		0x4D9D94	same numbers	RUNTIME
+background	93	0x3B2EE4	8				240	160	scene: tileset 69, map 92, palette 63		0x4D9D9C	same numbers	RUNTIME
+background	94	0x3B2EEC	8				240	160	scene: tileset 70, map 93, palette 64		0x4D9DA4	same numbers	RUNTIME
+background	95	0x3B2EF4	8				240	160	scene: tileset 71, map 94, palette 65		0x4D9DAC	same numbers	RUNTIME
+background	96	0x3B2EFC	8				240	160	scene: tileset 72, map 95, palette 66		0x4D9DB4	same numbers	RUNTIME
+background	97	0x3B2F04	8				240	160	scene: tileset 73, map 96, palette 67		0x4D9DBC	same numbers	RUNTIME
+background	98	0x3B2F0C	8				240	160	scene: tileset 74, map 97, palette 68		0x4D9DC4	same numbers	RUNTIME
+background	99	0x3B2F14	8				240	160	scene: tileset 75, map 98, palette 69		0x4D9DCC	same numbers	RUNTIME
+background	100	0x3B2F1C	8				240	160	scene: tileset 76, map 99, palette 65		0x4D9DD4	same numbers	RUNTIME
+background	101	0x3B2F24	8				240	160	scene: tileset 76, map 100, palette 65		0x4D9DDC	same numbers	RUNTIME

@@ -33,6 +33,10 @@ Its RAM and save rows use `bank` as a layer too, where overlays overlap; `bank` 
 Its scan-path evidence needs `observe.py --trace-lib` (`gbatrace.c`); without it those rows lose
 their tiers and `--check` turns red. `tools/ecard.py` (cards from your own bytes) is checked by its
 selftest in `make check` and CI. mGBA's pixel buffer has alpha 0: force `FF` before writing images.
+Its sprite and background catalogue is a sidecar, `data/sprites.tsv` (offsets and formats, JP and US),
+written by `tools/build-ereader-sprites.py`; it is not part of `atlas.tsv` or the evidence digest. The
+pictures themselves are never committed: `tools/gba-observe/extract-sprites.py` draws them from a
+user's own dump into the gitignored `extracted/`.
 
 ### The data is namespaced by game; the contracts are not
 

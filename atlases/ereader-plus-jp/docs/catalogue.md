@@ -12,6 +12,37 @@ commands-only cards of ours scanned on mGBA 0.10.5 (RUNTIME). Names were read of
 sprites by eye and are blank where not certain. US offsets were found by matching the same lookup
 code and tables in the US cartridge's image, and the art was compared byte for byte (ROM+tool).
 
+## Get the sprites from your own cartridge
+
+The pictures are the cartridge's, so they are not in this repository. You can produce them from
+your own dump with one command. It needs mGBA built as in
+[`tools/gba-observe`](../../../tools/gba-observe/README.md) (`build/libgbatrace.so`) and Pillow:
+
+```
+python3 tools/gba-observe/extract-sprites.py YOUR-ereader-plus-jp.gba
+```
+
+- It writes every Pokémon sprite frame, every extra sprite and every background, plus three contact
+  sheets and a `catalog.tsv`, into `extracted/ereader-sprites/`. `.gitignore` keeps that folder out.
+- `--only pokemon|extra|backgrounds` limits the run; `--save` passes your save file, which is not
+  needed.
+- Each picture is drawn by the cartridge through its own API (a tiny commands-only card per ID,
+  scanned in mGBA) and cut out against a plain background, so frames, palettes and sizes are exactly
+  what a card would get.
+- The whole run takes a few minutes. Only the Japanese e-Reader+ (`PSAJ`) is supported.
+
+The catalogue itself, without pictures, is data:
+[`data/sprites.tsv`](../data/sprites.tsv). Its 580 rows give table, ID, JP offset, bytes, size in tiles and
+pixels, frames, format, name where known, the US offset, and whether the US art is the same.
+[`tools/build-ereader-sprites.py`](../../../tools/build-ereader-sprites.py) writes it from the two
+images.
+
+| table | rows | US |
+|---|---:|---|
+| system sprites (Pokémon) | 159: 58 in JP+, 158 in US | 57 shared IDs with the same art; 1 JP only; 101 US only |
+| extra sprites | 320 | 276 found byte for byte in the US image; 44 not found |
+| backgrounds | 101 | all 101 point at the same tileset, map and palette numbers |
+
 ## The Z80 API that reaches them
 
 A Z80 card program calls the reader with `RST 0` or `RST 8` followed by a function byte

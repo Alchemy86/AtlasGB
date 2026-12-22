@@ -44,8 +44,8 @@ The unpacked layout, as far as the screens read it:
 
 | offset | what | read by | evidence |
 |---|---|---|---|
-| `+0x00` | selector byte, passed to `0x0803517C` and `0x08034DCC` | `0x08037681` | RUNTIME read; its values are not mapped |
-| `+0x01` | mode: 0 takes the path that reads `+0x03` | `0x0803577D` | RUNTIME read; ROM branch |
+| `+0x00` | selector byte, passed to `0x0803517C` and `0x08034DCC`. 0: the RECOGNIZE intro ("this Pokémon can use one more attack"); 1: an ANALYZE intro ("this Pokémon's ability was analysed"); 2, 3, 8, 16 and 40 gave the RECOGNIZE intro again | `0x08037681` | RUNTIME |
+| `+0x01` | mode: 0 takes the path that reads `+0x03`; 1 and 2 looked the same on screen | `0x0803577D` | RUNTIME read; ROM branch |
 | `+0x02` | palette index into a ROM table, x 32 bytes | `0x08035623` | RUNTIME read; ROM |
 | `+0x03` | a count; that many words from `+0x810` are released at exit | `0x080374C9` | RUNTIME read; ROM |
 | `+0x09` | Shift-JIS text: 17 characters a line, `0x0A` new line, 12-pixel font, NUL end | `0x08035498` | RUNTIME: our text drawn on screen |

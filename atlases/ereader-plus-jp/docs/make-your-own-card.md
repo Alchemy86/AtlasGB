@@ -52,6 +52,9 @@ and our card used it (RUNTIME). So the smallest useful card is the program and n
 | animation | 648 bytes ARM and art, 464 as vpk0 | 2,912 | a 16x16 ball of our own bounces with a squash frame and a beep per bounce | RUNTIME |
 | mini game | 1,104 bytes ARM and art, 704 as vpk0 | 2,912 | catch the ball: LEFT/RIGHT paddle, score dots, faster each catch, beeps | RUNTIME |
 | attack data, no code | 172 bytes HAL stream (unpacks to 4,352) | 2,912 | the ROM's attack screens show our text, palette and tiles | RUNTIME ([cards without code](cards-without-code.md)) |
+| attack animation, no code | 199 bytes HAL stream | 2,912 | the same, and on "use this attack" the ROM plays its TechAnim, a 30-damage DamageAnim and a burn | RUNTIME ([cards without code](cards-without-code.md)) |
+| two-strip program | 3,024 bytes stored | 2 x 2,912 | marker program plus 3,000 bytes, read across two strips | RUNTIME: runs, and all 3,024 bytes arrive intact at `0x02000000` |
+| twelve-strip program | 24,324 bytes stored | 12 x 2,912 | the same at the limit | RUNTIME: runs, payload intact |
 
 The animation and the game are plain ARM, assembled from a short source (keystone) with their
 pixel art as data after the code: 128 bytes of tiles per 16x16 frame. They use the GBA's own sprites
@@ -78,6 +81,24 @@ under about 16 bytes; `ecard.py` has no such limit.
 - **Error correction.** The selftest damages three bytes in each of the 28 blocks and recovers the
   card. CI runs it on every push.
 
+## Bigger programs: multi-strip sets
+
+`make` splits a payload that does not fit one strip into a set: `prog-01.raw`, `prog-02.raw` and so on.
+Each strip carries the full 12-byte header and a 33-byte title area. The header's byte 4 holds the
+set's size (bits 5-7, with bit 0 of byte 5 as the fourth bit) and the strip's number (bits 1-4). The
+payload simply continues from strip to strip, 2,031 bytes per strip.
+
+Our bins are byte-identical to `nedcmake`'s for a two-strip set. Scanned in order, a two-strip set and
+a twelve-strip set ran with every byte intact (RUNTIME).
+
+| reader | strips in a set | stored payload | as vpk0 |
+|---|---:|---:|---|
+| e-Reader+ JP (and US) | 12 | 24,366 bytes | more: as much as packs into 24,360 bytes |
+| original Japanese e-Reader | 8 | 16,242 bytes | (COMMUNITY: nedclib's limit; not tested) |
+
+So a game on this reader can be about 24 KiB of code and art, or more if it packs well. It runs from
+EWRAM, which is 256 KiB.
+
 ## Printing
 
 - `dots` draws the strip one dot per 300-dpi pixel, scaled to a 1,200-dpi PNG by default (`--scale`),
@@ -90,6 +111,6 @@ under about 16 bytes; `ecard.py` has no such limit.
 
 ## Not done
 
-- Multi-strip cards and short strips (18 blocks).
+- Short strips (18 blocks).
 - The attack animation classes and the Pokémon viewer format ([cards without code](cards-without-code.md)).
 - A print run on real hardware.

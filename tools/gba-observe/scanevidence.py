@@ -134,4 +134,10 @@ def scan_evidence(lib, rom_path, sav_path, rom, sav):
     add("fn_hal_unpack", called(t, 0x0802D199), "live")
     add("ewram_attack_data", t["ram"][:0x810] == t["dec"][:0x810], "inv")
     add("fn_attack_text", called(t, 0x08035499), "live")
+    for sym, addr in (("fn_attack_resolve", 0x08037351), ("fn_attack_record", 0x08036BE1),
+                      ("fn_techanim_ctor", 0x080377B5), ("fn_damageanim_ctor", 0x08037E5D),
+                      ("fn_spstateanim_ctor", 0x08037A2D)):
+        add(sym, called(t, addr), "live")
+    m = out["multi"]
+    add("ewram_app_slot", m["ran"] and m["app"] == m["payload"], "inv")
     return v

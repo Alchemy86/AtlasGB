@@ -42,6 +42,13 @@ def attack_data():
             for x in range(8):
                 row |= (((x // 2 + y // 2 + t % 8) % 15) + 1) << (4 * x)
             dec[0xFA + t * 32 + y * 4:0xFA + t * 32 + y * 4 + 4] = struct.pack("<I", row)
+    weights = bytes([0, 0, 0, 100] + [0] * 20)
+    for off in (0x77A, 0x7A3, 0x7BF, 0x7E8):
+        dec[off:off + 4] = bytes([1, 1, 100, 2])
+        dec[off + 4:off + 28] = weights
+    for off in (0x796, 0x7DB):
+        dec[off] = 3
+        dec[off + 1:off + 13] = bytes([0, 0, 100] + [0] * 9)
     return bytes(dec)
 
 
@@ -177,9 +184,26 @@ def scan_runs(lib, rom_path, sav_path, rom):
         open(work + "/attack.raw", "wb").write(ecard.bin_to_raw(ecard.card_data(ecard.hal_pack(dec), 6)))
         r = Run(lib, rom_path, sav_path, rom)
         r.to_prompt()
-        r.scan(work + "/attack.raw", 450)
+        r.scan(work + "/attack.raw", 300)
+        for _ in range(3):
+            r.press(1, 150, step=True)
         acc, edges = r.dump()
         out["attack"] = {"acc": acc, "edges": edges, "dec": dec, "ram": r.read(0x02023898, len(dec))}
+        r.close()
+
+        long_payload = GBA_MARKER + bytes((i * 7 + 3) & 0xFF for i in range(3000))
+        r = Run(lib, rom_path, sav_path, rom)
+        r.to_prompt()
+        for i, card in enumerate(ecard.card_bins(long_payload, "gba", "jp+", "")):
+            open(work + "/multi%d.raw" % i, "wb").write(ecard.bin_to_raw(card))
+            r.L.host_queue_card((work + "/multi%d.raw" % i).encode())
+        ran = False
+        for _ in range(1500):
+            r.L.host_frames(1)
+            if r.L.host_read32(0x0203F000) == MARKER:
+                ran = True
+                break
+        out["multi"] = {"ran": ran, "app": r.read(0x02000000, len(long_payload)), "payload": long_payload}
         r.close()
 
         make_card(work + "/picross.raw", PICROSS_LAUNCH, "gba")

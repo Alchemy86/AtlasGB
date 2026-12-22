@@ -14,24 +14,24 @@
   "bytes": 8388608
  },
  "script": {
-  "name": "title, menu, start saved app; then six cards made by tools/ecard.py scanned through Read a Card (GBA stored, GBA vpk0, Z80, NES, a type-6 data card, Picross launcher)",
+  "name": "title, menu, start saved app; then cards made by tools/ecard.py scanned through Read a Card (GBA stored, GBA vpk0, a two-strip GBA set, Z80, NES, a type-6 attack card used on the playmat, Picross launcher)",
   "frames": 1170,
   "save": "the owner's flash save, on a copy"
  },
  "run": {
   "date": "2026-12-22"
  },
- "entries": 199,
- "storage_entries": 78,
+ "entries": 206,
+ "storage_entries": 79,
  "evidence": {
-  "rom": 36,
+  "rom": 37,
   "live": 49,
-  "inv": 18
+  "inv": 19
  },
  "evidence_including_rom_tables": {
-  "rom": 36,
-  "live": 67,
-  "inv": 24
+  "rom": 37,
+  "live": 72,
+  "inv": 25
  },
  "unevidenced": [
   "ER_UNUSED",
@@ -42,5 +42,5 @@
   "save_cal_vscroll",
   "save_system_a"
  ],
- "verify_digest": "sha256:6d0c34522432810fa8652d23e0bcee5a661117d2dd58b02bbb19152dc7d8a827"
+ "verify_digest": "sha256:4f9d46cfd959ba468de8086c2b13187fb476937dd37832f4681dc24fd74e0d0e"
 }

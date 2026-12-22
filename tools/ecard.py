@@ -247,36 +247,37 @@ def raw_to_bin(raw: bytes):
     return bytes(card), fixed
 
 
-def card_bin(payload: bytes, kind="gba", region="jp+", title="", packed=False) -> bytes:
+def card_bins(payload: bytes, kind="gba", region="jp+", title="", packed=False):
+    """One or more strip bins for a payload; a set holds up to 12 strips (8 on the original Japanese reader)."""
     if kind == "gba":
-        if packed:
-            body = struct.pack("<I", len(payload)) + b"\0\0" + payload
-        else:
-            body = struct.pack("<I", len(payload) | 0x8000) + b"\0\0" + payload
+        body = struct.pack("<I", len(payload) | (0 if packed else 0x8000)) + b"\0\0" + payload
     else:
-        n = len(payload) | (0 if packed else 0x8000)
-        body = struct.pack("<H", n) + payload
+        body = struct.pack("<H", len(payload) | (0 if packed else 0x8000)) + payload
     room = BIN - 0x0C - TITLE
-    if len(body) > room:
-        raise ValueError("payload needs %d bytes; one strip holds %d" % (len(body), room))
-    head = bytearray([0x50 + REGIONS[region], 0xE0, 0, 0, 0, 0, 0, 0x02, 0, 0, 0, 0])
+    count = max(1, -(-len(body) // room))
+    if count > (8 if region == "jp" else 12):
+        raise ValueError("payload needs %d strips; a set holds %d" % (count, 8 if region == "jp" else 12))
     size = len(body) * 2
-    head[4] = (1 << 5) + 2
-    head[5] = (1 >> 3) | (size & 0xFF)
-    head[6] = size >> 8
-    flags = 0
-    if region != "jp":
-        flags |= 0x02
-    if kind == "nes":
-        flags |= 0x04
-    head[8] = flags if region != "jp" else 0
+    flags = (0x02 if region != "jp" else 0) | (0x04 if kind == "nes" else 0)
     t = title.encode("shift_jis" if region != "us" else "ascii")[:TITLE - 1] if title else b""
-    card = bytearray(BIN)
-    card[:0x0C] = head
-    card[0x0C:0x0C + len(t)] = t
-    card[0x0C + TITLE:0x0C + TITLE + len(body)] = body
-    return bytes(card)
+    cards = []
+    for i in range(count):
+        head = bytearray([0x50 + REGIONS[region], 0xE0, 0, 0, ((count << 5) & 0xFF) + 2 * (i + 1),
+                          (count >> 3) | (size & 0xFF), size >> 8, 0x02, flags if region != "jp" else 0, 0, 0, 0])
+        card = bytearray(BIN)
+        card[:0x0C] = head
+        card[0x0C:0x0C + len(t)] = t
+        chunk = body[i * room:(i + 1) * room]
+        card[0x0C + TITLE:0x0C + TITLE + len(chunk)] = chunk
+        cards.append(bytes(card))
+    return cards
 
+
+def card_bin(payload: bytes, kind="gba", region="jp+", title="", packed=False) -> bytes:
+    cards = card_bins(payload, kind, region, title, packed)
+    if len(cards) > 1:
+        raise ValueError("payload needs %d strips; one strip holds %d bytes" % (len(cards), BIN - 0x0C - TITLE - 6))
+    return cards[0]
 
 def hal_unpack(src: bytes) -> bytes:
     out = bytearray()
@@ -724,12 +725,14 @@ def main(argv=None):
         payload = open(a.payload, "rb").read()
         if a.vpk:
             payload = vpk_pack(payload)
-        card = card_bin(payload, a.type, a.region, a.title, a.packed or a.vpk)
-        raw = bin_to_raw(card)
-        open(a.o, "wb").write(raw)
-        if a.bin:
-            open(a.bin, "wb").write(card)
-        print("%s: payload %d bytes, card %d bytes, strip %d bytes" % (a.o, len(payload), len(card), len(raw)))
+        cards = card_bins(payload, a.type, a.region, a.title, a.packed or a.vpk)
+        for i, card in enumerate(cards):
+            name = a.o if len(cards) == 1 else a.o.replace(".raw", "") + "-%02d.raw" % (i + 1)
+            raw = bin_to_raw(card)
+            open(name, "wb").write(raw)
+            if a.bin:
+                open(a.bin if len(cards) == 1 else a.bin.replace(".bin", "") + "-%02d.bin" % (i + 1), "wb").write(card)
+            print("%s: payload %d bytes, strip %d of %d, %d bytes" % (name, len(payload), i + 1, len(cards), len(raw)))
     elif a.cmd == "decode":
         card, fixed = raw_to_bin(open(a.raw, "rb").read())
         open(a.o, "wb").write(card)

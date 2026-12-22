@@ -16,12 +16,12 @@
   "schema": "schema/atlas.schema.json",
   "documentation": "docs/schema.md",
   "pages": "atlases/ereader-plus-jp/docs/",
-  "entries": 199,
-  "storage_entries": 78,
+  "entries": 206,
+  "storage_entries": 79,
   "evidence": {
-   "rom": 36,
+   "rom": 37,
    "live": 49,
-   "inv": 18,
+   "inv": 19,
    "none": 7
   },
   "regions": [
@@ -55,7 +55,8 @@
    "group": "apps",
    "verify": [
     "rom",
-    "live"
+    "live",
+    "inv"
    ],
    "desc": "Where a saved app is unpacked and run. After Game Start the first words are an ARM `ldr r1,[pc]` then `bx r1` stub; before it the same bytes are the menu's own data. Length is the unpacked size of the saved app (static, from the save).",
    "related": [],
@@ -93,6 +94,22 @@
    "desc": "Where a type 6/7 card's data is unpacked (HAL LZ, `0x0802D198`): selector at `+0`, mode `+1`, ROM palette index `+2`, a count `+3`, Shift-JIS text from `+9`, a 16-colour palette at `+0xDA`, 125 4bpp tiles from `+0xFA`. From `+0x810` on the same block is the screen's own workspace.",
    "related": [],
    "addr_int": 33699992
+  },
+  {
+   "region": "EWRAM",
+   "bank": "-",
+   "addr": "$02024104",
+   "len": 5,
+   "symbol": "ewram_attack_rolls",
+   "role": "entry",
+   "sect": "cards",
+   "group": "dotcode",
+   "verify": [
+    "rom"
+   ],
+   "desc": "Five rolls of 1-100, drawn by `0x08037350` each time an attack is used; an attack card's records name them as roll 1-5.",
+   "related": [],
+   "addr_int": 33702148
   },
   {
    "region": "EWRAM",
@@ -2719,6 +2736,100 @@
    "desc": "Draws a type 6/7 card's text from its data `+9`: 2-byte Shift-JIS, 17 to a line, `0x0A` new line, 12-pixel font, until a 0 byte.",
    "related": [],
    "addr_int": 134435992
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$08036BE0",
+   "len": 204,
+   "symbol": "fn_attack_record",
+   "role": "entry",
+   "sect": "cards",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "Runs one attack-card effect record: a condition (roll number, low, high) and an outcome (roll number, 24 cumulative weights). If the roll is in range it plays a TechAnim; the outcome index k picks the damage animation (k x 10).",
+   "related": [],
+   "addr_int": 134441952
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$08037350",
+   "len": 300,
+   "symbol": "fn_attack_resolve",
+   "role": "entry",
+   "sect": "cards",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "\"Use this attack\" on the playmat: draws five rolls 1-100 into EWRAM `0x02024104`, then runs the card's records at `+0x77A`, `+0x7A3`, `+0x7BF`, `+0x7E8` and the special-state weights at `+0x797`/`+0x7DC` (SpStateAnim).",
+   "related": [],
+   "addr_int": 134443856
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$080377B4",
+   "len": 496,
+   "symbol": "fn_techanim_ctor",
+   "role": "entry",
+   "sect": "cards",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "TechAnim's constructor (vtable `0x086B6584`): its index picks a ROM animation script pair and palette.",
+   "related": [],
+   "addr_int": 134444980
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$08037A2C",
+   "len": 2,
+   "symbol": "fn_spstateanim_ctor",
+   "role": "entry",
+   "sect": "cards",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "SpStateAnim's constructor (vtable `0x086B6574`): the special-state animations.",
+   "related": [],
+   "addr_int": 134445612
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$08037CEC",
+   "len": 2,
+   "symbol": "fn_techdropanim_ctor",
+   "role": "entry",
+   "sect": "cards",
+   "group": "code",
+   "verify": [],
+   "desc": "TechDropAnim's constructor (vtable `0x086B6564`).",
+   "related": [],
+   "addr_int": 134446316
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$08037E5C",
+   "len": 2,
+   "symbol": "fn_damageanim_ctor",
+   "role": "entry",
+   "sect": "cards",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "DamageAnim's constructor (vtable `0x086B6554`): the damage-number bursts.",
+   "related": [],
+   "addr_int": 134446684
   },
   {
    "region": "ROM",

@@ -169,6 +169,8 @@ def rom(bank, off, ln, sym, sect, group, desc):
 
 
 SLICE2 = [
+    r("EWRAM", "-", 0x02024104, 5, "ewram_attack_rolls", "cards", "dotcode",
+      "Five rolls of 1-100, drawn by `0x08037350` each time an attack is used; an attack card's records name them as roll 1-5."),
     r("EWRAM", "-", 0x0200805C, 0xB60, "ewram_scan_raw", "scan", "dotcode",
       "Where the scanner overlay leaves one demodulated strip: 2,912 bytes, byte-identical to the strip's `.raw` form (28 blocks of 104 bytes, before error correction)."),
     r("EWRAM", "-", 0x020279EF, 0x81C, "ewram_card_data", "scan", "dotcode",
@@ -286,6 +288,15 @@ SLICE2 = [
     rom("6", 0x0280CC, 0x58, "fn_launch_nes", "nes", "code", "Unpacks an NES payload to `0x02000000`, moves the stack and enters the NES module at `0x0854FA24`."),
     rom("6", 0x035498, 0x94, "fn_attack_text", "cards", "code",
         "Draws a type 6/7 card's text from its data `+9`: 2-byte Shift-JIS, 17 to a line, `0x0A` new line, 12-pixel font, until a 0 byte."),
+    rom("6", 0x036BE0, 0xCC, "fn_attack_record", "cards", "code",
+        "Runs one attack-card effect record: a condition (roll number, low, high) and an outcome (roll number, 24 cumulative weights). If the roll is in range it plays a TechAnim; the outcome index k picks the damage animation (k x 10)."),
+    rom("6", 0x037350, 0x12C, "fn_attack_resolve", "cards", "code",
+        "\"Use this attack\" on the playmat: draws five rolls 1-100 into EWRAM `0x02024104`, then runs the card's records at `+0x77A`, `+0x7A3`, `+0x7BF`, `+0x7E8` and the special-state weights at `+0x797`/`+0x7DC` (SpStateAnim)."),
+    rom("6", 0x0377B4, 0x1F0, "fn_techanim_ctor", "cards", "code",
+        "TechAnim's constructor (vtable `0x086B6584`): its index picks a ROM animation script pair and palette."),
+    rom("6", 0x037A2C, 2, "fn_spstateanim_ctor", "cards", "code", "SpStateAnim's constructor (vtable `0x086B6574`): the special-state animations."),
+    rom("6", 0x037CEC, 2, "fn_techdropanim_ctor", "cards", "code", "TechDropAnim's constructor (vtable `0x086B6564`)."),
+    rom("6", 0x037E5C, 2, "fn_damageanim_ctor", "cards", "code", "DamageAnim's constructor (vtable `0x086B6554`): the damage-number bursts."),
     rom("6", 0x0399E4, 0x1C, "fn_jump_app_twin", "apps", "code",
         "Same body as `0x08039A00`: points `0x030075FC` at `0x08039901` and jumps to `0x02000000`."),
     rom("6", 0x039A00, 0x1C, "fn_jump_app", "apps", "code",

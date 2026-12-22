@@ -1,6 +1,6 @@
 # The scan flow and the apps — Card e-Reader+ (Japan)
 
-[← e-Reader+ JP](../README.md) · [areas](areas.md) · [memory](memory.md) · [hidden Picross](picross.md) · [make your own card](make-your-own-card.md) · [bugs](bugs.md)
+[← e-Reader+ JP](../README.md) · [areas](areas.md) · [memory](memory.md) · [hidden Picross](picross.md) · [cards without code](cards-without-code.md) · [make your own card](make-your-own-card.md) · [bugs](bugs.md)
 
 How a strip of dots becomes a running program, from the scanner registers to the jump. Every address
 here is in [`atlas.tsv`](../data/atlas.tsv) with its evidence tier.
@@ -65,12 +65,14 @@ none. The GF(2^8) tables are not stored at all: they are built at run time.
      - length bit 15 set: a stored copy;
      - otherwise, `'v','p','k'` checked byte by byte, then the IWRAM decompressor `0x03004980` (via
        `0x0800537C`);
-     - otherwise, `0x0802D199`.
-   - The program then runs at `0x02000000`.
+     - otherwise, the HAL LZ unpacker `0x0802D198` ([cards without code](cards-without-code.md)).
+   - `0x08018358` then calls `0x08039A00`. That stores `0x08039901` at IWRAM `0x030075FC` and jumps to
+     `0x02000000` through the veneer `0x080544B0` (RUNTIME: the call and the jump edge).
+   - `0x080399E0`, called just before, is a bare `bx lr`; `0x080399E4` is a twin of `0x08039A00`.
 
-Steps 1-5 and the stored branch of step 6 are RUNTIME. The `vpk0` branch was seen once with a card
-packed by nedclib: its byte reader at `0x030053AC` and writer at `0x03005324` ran. That card is not part
-of the evidence run, because the repository has no packer of its own.
+Steps 1-5 and the stored branch of step 6 are RUNTIME. The `vpk0` branch is RUNTIME as well, now with a card packed by our own `vpk_pack`: the
+decompressor `0x03004980` (byte reader `0x030053AC`, writer `0x03005324`) unpacked it and the program
+ran.
 
 ## Program types
 
@@ -79,7 +81,7 @@ of the evidence run, because the repository has no packer of its own.
 | GBA (ARM/Thumb) | unpacked to `0x02000000` and jumped to | RUNTIME |
 | Z80 | interpreted from overlay A | RUNTIME |
 | NES | an emulator unpacked from ROM | RUNTIME |
-| saved type `0x0602` (Aaron's save) | the saved app starts as a GBA program | RUNTIME (first slice); the word's meaning is still unknown |
+| saved type `0x0602` (Aaron's save) | `0x08018998` tests bit 3 of the type's low byte: set means NES (launched at `+0x34` by `0x080280CC`), clear goes to the GBA/Z80 dispatcher `0x080186A8`. `0x02` has it clear, so the app runs as GBA | ROM (the test; found by the US comparison, [usa](usa.md)); RUNTIME (the app runs) |
 
 **The Z80 interpreter** (overlay A).
 - `0x08018DD0` calls the step `0x030001A0` once per frame. The step fetches opcodes at the Z80 PC
@@ -96,8 +98,9 @@ of the evidence run, because the repository has no packer of its own.
 
 **The NES emulator.**
 - `0x080280CC` unpacks the payload to `0x02000000`, moves the stack, and enters
-  position-independent ARM at ROM `0x54FA24`. That code unpacks the emulator into IWRAM with the BIOS
-  LZ77 call.
+  position-independent ARM at ROM `0x54FA24`. That code unpacks the emulator into IWRAM and VRAM
+  from six BIOS LZ77 streams, `lz_54FA60` to `lz_5533F4`. The first slice listed these as graphics;
+  their rows now say where each lands.
 - The 6502 opcode table at `0x030000C8` has 256 entries, after 8 vector entries at `0x030000A8`.
   NOP, CLD and SED share the handler of the undocumented opcodes, so there is no decimal mode, as on
   the console's 2A03.
@@ -133,7 +136,7 @@ Picross block.
 
 ## Unknown
 
-- What card types 0/1 (Pokémon viewer) and 6/7 feed to which built-in program, and how the animation
-  classes (`MapAnimBase`, `TechAnim*`, `DamageAnim`, `SndAnim*`) take their data.
-- The meaning of the saved type word `0x0602`.
+- The Pokémon viewer (types 0/1) and the animation classes; types 6/7 are mapped as far as text,
+  palette and tiles ([cards without code](cards-without-code.md)).
+- What the high byte of a type word (`0x06` in `0x0602`) means; only bit 3 of the low byte is tested.
 - Which index selects each built-in Z80 program; what the 112-byte `vpk0` at `0x54E93E` is.

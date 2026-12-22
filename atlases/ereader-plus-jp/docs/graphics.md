@@ -9,6 +9,12 @@ survived that test. Together they pack 117,493 bytes into 387,409.
 
 Nothing from them is published here; this page is where each lives and how big it is.
 
+**Six of the 62 are not graphics.** `lz_54FA60`, `lz_550C88`, `lz_551464`, `lz_5517FC`,
+`lz_552BD8` and `lz_5533F4` are the NES emulator's code and data. The module at `0x54FA24` unpacks
+them with the BIOS LZ77 call into IWRAM `0x03000000`, `0x03002E9C` and `0x03004100` and into VRAM
+(found by the US comparison, [usa](usa.md); their rows say where each lands). The size classes below
+still count them.
+
 ## Size classes
 
 | unpacked size | streams | reading |

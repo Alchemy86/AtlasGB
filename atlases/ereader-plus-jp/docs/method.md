@@ -25,9 +25,10 @@ It runs with no window and produces no sound.
 [`gbatrace.c`](../../../tools/gba-observe/gbatrace.c), built like `gbahost.c` against the same mGBA
 build. The script does the following:
 
-1. It builds four cards with [`tools/ecard.py`](../../../tools/ecard.py) from our own payloads in
-   [`scanrun.py`](../../../tools/gba-observe/scanrun.py): a GBA marker program, a Z80 `HALT` loop, a
-   6502 loop, and the Picross launcher.
+1. It builds six cards with [`tools/ecard.py`](../../../tools/ecard.py) from our own payloads in
+   [`scanrun.py`](../../../tools/gba-observe/scanrun.py): a GBA marker program, stored and packed with
+   our `vpk0` packer; a Z80 `HALT` loop; a 6502 loop; a type-6 data card (HAL LZ); and the Picross
+   launcher.
 2. It hands each card to mGBA's e-Reader card queue (mGBA renders the dots).
 3. It walks the menu to Read a Card and steps the CPU one instruction at a time until the card's
    program runs.
@@ -44,6 +45,7 @@ and tags everything with which overlay was in IWRAM at that moment.
   - the GF tables equal ones built from `0x187`;
   - the demodulation table decodes all 256 codes;
   - the strip at `0x0200805C` equals the card;
+  - a type-6 card's unpacked data at `0x02023898` equals ours;
   - the calibration checksum and identifier hold.
 
 ```

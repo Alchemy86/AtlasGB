@@ -25,7 +25,7 @@ The ROM and save are the caller's own; none is distributed here.
 - call edges, coverage, `host_queue_card` (mGBA's e-Reader card queue);
 - sound read back from mGBA's buffers, to a file only.
 
-`scanrun.py` drives four cards of our own through Read a Card, and `scanevidence.py` turns the log into
+`scanrun.py` drives six cards of our own through Read a Card, and `scanevidence.py` turns the log into
 evidence tokens. `observe.py --trace-lib build/libgbatrace.so` runs both. Build:
 
 ```

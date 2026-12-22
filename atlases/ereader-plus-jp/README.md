@@ -2,7 +2,8 @@
 
 [← AtlasGB](../../README.md) · [areas](docs/areas.md) · [graphics](docs/graphics.md) ·
 [memory](docs/memory.md) · [scan flow and apps](docs/scan-and-apps.md) · [hidden Picross](docs/picross.md) ·
-[make your own card](docs/make-your-own-card.md) · [bugs](docs/bugs.md) ·
+[cards without code](docs/cards-without-code.md) · [make your own card](docs/make-your-own-card.md) ·
+[bugs](docs/bugs.md) ·
 [US e-Reader](docs/usa.md) · [method](docs/method.md)
 
 The Japanese Card e-Reader+ cartridge (game code `PSAJ`, 8 MiB, SHA-1
@@ -28,8 +29,9 @@ offsets, sizes and kinds; descriptions are ours.
 | [graphics](docs/graphics.md) | the 62 compressed streams, the tables that point at them, and what size classes they fall into |
 | [memory](docs/memory.md) | every address, marked verified at run time or static |
 | [scan flow and apps](docs/scan-and-apps.md) | the scan path from scanner registers to the jump: overlays, demodulation, Reed-Solomon, header, unpacking; the Z80 interpreter, the NES emulator and the built-in Z80 programs |
+| [cards without code](docs/cards-without-code.md) | card types 6/7: HAL-compressed data that the ROM's attack screens draw, our own 172-byte data card, what is not mapped |
 | [hidden Pokémon Picross](docs/picross.md) | a whole Picross program in the image that nothing calls, and the 140-byte card that starts it |
-| [make your own card](docs/make-your-own-card.md) | `tools/ecard.py`: your own bytes to a strip this cartridge runs, with the sizes |
+| [make your own card](docs/make-your-own-card.md) | `tools/ecard.py`: your own bytes to a strip this cartridge runs: stored, `vpk0` or HAL-packed, an animation and a mini game, and a printable dot image, with the sizes |
 | [bugs](docs/bugs.md) | what we found that is wrong, with evidence, and what we could not reproduce |
 | [US e-Reader](docs/usa.md) | the English cartridge beside this one: a JP-to-US address map, Picross absent, the NES emulator both share, the app types, every region difference |
 
@@ -54,11 +56,10 @@ identical to a ROM range, the save's CRC matches, two copies are identical.
 
 ## Not done yet
 
-- The card types without code: the Pokémon viewer (0/1) and the attack and animation cards, which
-  feed data to built-in programs and to the animation classes. What the minimum data for an animation
-  is, is not mapped yet.
+- The Pokémon viewer (types 0/1) and the animation classes behind the attack cards (6/7); the attack
+  card's text, palette and tiles are mapped ([cards without code](docs/cards-without-code.md)).
 - Which index starts each built-in Z80 program, and the 112-byte `vpk0` at `0x54E93E`.
-- A `vpk0` packer of our own, multi-strip cards and a printable dot image
+- Multi-strip cards, and a print of our dot images swiped on real hardware
   ([make your own card](docs/make-your-own-card.md)).
 - The saved app's own code, and the `0x0602` type word.
 - Palettes: the graphics are classified by size and table, not yet by palette or tile layout.

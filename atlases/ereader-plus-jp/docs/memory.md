@@ -85,6 +85,7 @@ Three images share `0x03000000` (bank `1` in the table); the rows inside each ha
 | `0x0200805C`, 2,912 bytes | the demodulated strip, before correction | invariant: byte-identical to the card we scanned |
 | `0x020279EF`, 2,076 bytes | the corrected card data | invariant: equal to ours from the payload on |
 | `0x02000F60`, 10 bytes | Pokémon Picross's start arguments | live ([hidden Picross](picross.md)) |
+| `0x02023898`, 2 KiB | a type 6/7 card's unpacked data (text, palette, tiles) | invariant: equal to our data card's ([cards without code](cards-without-code.md)) |
 
 ## Save file (`SAVE`, file offsets)
 

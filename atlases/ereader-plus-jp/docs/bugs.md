@@ -14,7 +14,9 @@ image, and behaviour that is surprising rather than wrong.
 | 4 | A whole Pokémon Picross program (`0x3FCFC-0x4E8E3`) ships in the image, and nothing calls it. Our first slice called its start-up block a multiboot image; that was wrong. | ROM, and run time (never executed in normal use; starts from a card) | real; see [hidden Picross](picross.md) |
 | 5 | Picross's interrupt dispatcher halts the CPU on any cartridge interrupt ("cartridge pulled"). The e-Reader leaves its scanner interrupt pending, so jumping straight to Picross freezes it. | run time: `IE 0x2000`, `IF 0x2001`, PC spinning at `0x0300009C` | real; the launcher card works around it |
 | 6 | Class names (`ERoot`, `MakeFontBase`, `AGBComWin`, ...) kept in a shipped build: 23 names. | image | present |
-| 7 | The saved-app type word is `0x0602`, not one of the three the community lists. | save file | unexplained |
+| 7 | The saved-app type word is `0x0602`, not one of the three the community lists. Only bit 3 of its low byte is ever tested (`0x08018998`, clear: not NES); nothing compares the whole word. | save file; ROM | explained as far as the code uses it; the high byte's meaning is unknown |
+| 14 | `0x080399E0`, called after a GBA payload is unpacked, is a bare `bx lr`; the real jump is `0x08039A00`. Our own second-slice notes named `0x080399E0` as the launcher. | ROM; RUNTIME (jump edge) | our error, corrected |
+| 15 | Six of the "graphics" LZ77 streams are the NES emulator's code and data. | ROM+tool (US comparison) | our error, corrected in the rows |
 | 8 | The demodulation table maps 735 of its 1,024 10-bit codes to bytes, not just the 256 valid ones: a misread symbol pair still yields a byte, and the Reed-Solomon step is left to catch it. | ROM (table at `0x6C2F1C`) | by design, probably |
 | 9 | The GF(2^8) log table is built by searching the antilog table for each of 256 values (65,536 compares) on every scan. | ROM (`0x03002E40`) | slow, harmless |
 | 10 | The block thresholds are recomputed from the live image, not copied from the calibration block as GBATEK describes. | run time: written values differ from the save's boundaries | behaviour, not a bug |

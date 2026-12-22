@@ -29,6 +29,22 @@ PICROSS_LAUNCH = struct.pack("<35I",
     0x0E00FFB0, 0x04000200, 0x03007FA0, 0x03007E00, 0x03007FFC, 0x0804E7AC,
     0x00000001, 0x00000001, 0x000002FD, 0x086AC5A8, 0x0803FCFD)
 
+def attack_data():
+    dec = bytearray(0x1100)
+    text = "テスト".encode("shift_jis") + b"\0"
+    dec[9:9 + len(text)] = text
+    pal = [0x0000, 0x7FFF, 0x001F, 0x03E0, 0x7C00, 0x03FF, 0x7C1F, 0x7FE0,
+           0x4210, 0x2108, 0x0010, 0x0200, 0x4000, 0x0210, 0x4010, 0x4200]
+    dec[0xDA:0xFA] = b"".join(struct.pack("<H", c) for c in pal)
+    for t in range(125):
+        for y in range(8):
+            row = 0
+            for x in range(8):
+                row |= (((x // 2 + y // 2 + t % 8) % 15) + 1) << (4 * x)
+            dec[0xFA + t * 32 + y * 4:0xFA + t * 32 + y * 4 + 4] = struct.pack("<I", row)
+    return bytes(dec)
+
+
 OVERLAYS = {"A": (0x6B6774, 0x6BCCF4), "B": (0x6BCCF4, 0x6C3390), "C": (0x6C3390, 0x6C7550)}
 PHASE = {"menu": 1, "prompt": 2, "A": 11, "B": 12, "C": 13, "other": 10}
 FRAME = 280896 // 4
@@ -132,6 +148,14 @@ def scan_runs(lib, rom_path, sav_path, rom):
                       "app": r.read(0x02000000, len(GBA_MARKER))}
         r.close()
 
+        open(work + "/vpk.raw", "wb").write(ecard.bin_to_raw(ecard.card_bin(ecard.vpk_pack(GBA_MARKER), "gba", "jp+", "", True)))
+        r = Run(lib, rom_path, sav_path, rom)
+        r.to_prompt()
+        ran = r.scan(work + "/vpk.raw", 600, None, lambda s: s.L.host_read32(0x0203F000) == MARKER)
+        acc, edges = r.dump()
+        out["vpk"] = {"ran": ran, "acc": acc, "edges": edges}
+        r.close()
+
         make_card(work + "/z80.raw", Z80_HALT_LOOP, "z80")
         r = Run(lib, rom_path, sav_path, rom)
         r.to_prompt()
@@ -147,6 +171,15 @@ def scan_runs(lib, rom_path, sav_path, rom):
         r.scan(work + "/nes.raw", 450)
         acc, edges = r.dump()
         out["nes"] = {"acc": acc, "edges": edges, "table": r.read(0x030000A8, 0x420)}
+        r.close()
+
+        dec = attack_data()
+        open(work + "/attack.raw", "wb").write(ecard.bin_to_raw(ecard.card_data(ecard.hal_pack(dec), 6)))
+        r = Run(lib, rom_path, sav_path, rom)
+        r.to_prompt()
+        r.scan(work + "/attack.raw", 450)
+        acc, edges = r.dump()
+        out["attack"] = {"acc": acc, "edges": edges, "dec": dec, "ram": r.read(0x02023898, len(dec))}
         r.close()
 
         make_card(work + "/picross.raw", PICROSS_LAUNCH, "gba")

@@ -117,7 +117,7 @@ def main():
         for sym, tok in scan_evidence(a.trace_lib, a.rom, a.sav, rom, sav).items():
             verify.setdefault(sym, [])
             verify[sym] += [t for t in tok if t not in verify[sym]]
-        script["name"] += "; then four cards made by tools/ecard.py scanned through Read a Card (GBA, Z80, NES, Picross launcher)"
+        script["name"] += "; then six cards made by tools/ecard.py scanned through Read a Card (GBA stored, GBA vpk0, Z80, NES, a type-6 data card, Picross launcher)"
     report = {
         "schema": "atlasgb-evidence/1",
         "atlas": "ereader-plus-jp",

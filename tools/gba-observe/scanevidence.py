@@ -46,7 +46,7 @@ def similar(a, b, share=0.99):
 
 def scan_evidence(lib, rom_path, sav_path, rom, sav):
     out = scan_runs(lib, rom_path, sav_path, rom)
-    g, z, n, p = out["gba"], out["z80"], out["nes"], out["picross"]
+    g, z, n, p, t = out["gba"], out["z80"], out["nes"], out["picross"], out["attack"]
     snap = g["snap"]
     B, C = PHASE["B"], PHASE["C"]
     v = {}
@@ -109,7 +109,7 @@ def scan_evidence(lib, rom_path, sav_path, rom, sav):
     for sym, addr in (("fn_load_overlay_c", 0x08009A65), ("fn_load_overlay_b", 0x08009A9D),
                       ("fn_load_overlay_a", 0x08009AD5), ("fn_load_overlay_a_reset", 0x08009B11),
                       ("fn_is_gba_payload", 0x08017D21), ("fn_unpack_gba", 0x08018EE9)):
-        add(sym, any(called(r, addr) for r in (g, z, n, p)), "live")
+        add(sym, any(called(r, addr) for r in (g, z, n, p, t)), "live")
     add("iw_z80_step", called(z, 0x030001A0), "live")
     add("iw_z80_op_halt", called(z, 0x030002DC), "live")
     add("iw_z80_optable", called(z, 0x030002DC), "live")
@@ -127,4 +127,11 @@ def scan_evidence(lib, rom_path, sav_path, rom, sav):
     add("ewram_picross_args", args[:3] == (1, 1, 0x2FD), "live")
     add("rom_picross_text", touched(p, 0x0833E8E8, 0x0833FCCC), "live")
     add("rom_picross_records", touched(p, 0x0833FCCC, 0x083400CC), "live")
+    k = out["vpk"]
+    add("iw_vpk_unpack", k["ran"] and called(k, 0x03004980), "live")
+    add("fn_vpk_unpack_veneer", k["ran"] and called(k, 0x0800537D), "live")
+    add("fn_jump_app", called(g, 0x08039A01) and any(e[0] == 0x080544B1 and e[1] == 0x02000000 for e in g["edges"]), "live")
+    add("fn_hal_unpack", called(t, 0x0802D199), "live")
+    add("ewram_attack_data", t["ram"][:0x810] == t["dec"][:0x810], "inv")
+    add("fn_attack_text", called(t, 0x08035499), "live")
     return v

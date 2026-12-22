@@ -16,12 +16,12 @@
   "schema": "schema/atlas.schema.json",
   "documentation": "docs/schema.md",
   "pages": "atlases/ereader-plus-jp/docs/",
-  "entries": 193,
-  "storage_entries": 77,
+  "entries": 199,
+  "storage_entries": 78,
   "evidence": {
-   "rom": 35,
-   "live": 48,
-   "inv": 17,
+   "rom": 36,
+   "live": 49,
+   "inv": 18,
    "none": 7
   },
   "regions": [
@@ -76,6 +76,23 @@
    "desc": "Where the scanner overlay leaves one demodulated strip: 2,912 bytes, byte-identical to the strip's `.raw` form (28 blocks of 104 bytes, before error correction).",
    "related": [],
    "addr_int": 33587292
+  },
+  {
+   "region": "EWRAM",
+   "bank": "-",
+   "addr": "$02023898",
+   "len": 2064,
+   "symbol": "ewram_attack_data",
+   "role": "entry",
+   "sect": "cards",
+   "group": "dotcode",
+   "verify": [
+    "rom",
+    "inv"
+   ],
+   "desc": "Where a type 6/7 card's data is unpacked (HAL LZ, `0x0802D198`): selector at `+0`, mode `+1`, ROM palette index `+2`, a count `+3`, Shift-JIS text from `+9`, a 16-colour palette at `+0xDA`, 125 4bpp tiles from `+0xFA`. From `+0x810` on the same block is the screen's own workspace.",
+   "related": [],
+   "addr_int": 33699992
   },
   {
    "region": "EWRAM",
@@ -288,7 +305,8 @@
    "sect": "vpk",
    "group": "code",
    "verify": [
-    "rom"
+    "rom",
+    "live"
    ],
    "desc": "The `vpk0` decompressor's entry, reached through the veneer at `0x0800537C`.",
    "related": [],
@@ -1500,9 +1518,9 @@
    "symbol": "lz_54FA60",
    "role": "entry",
    "sect": "lz77",
-   "group": "graphics",
+   "group": "apps",
    "verify": [],
-   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 4648 bytes packed, 7472 bytes unpacked (7.29688 KiB).",
+   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 4648 bytes packed, 7472 bytes unpacked: part of the NES emulator module at `0x54FA24`, module offset `+0x3C`, Thumb frame code unpacked to IWRAM `0x03004100` (the PPU and APU side). Not graphics.",
    "related": [],
    "addr_int": 139786848
   },
@@ -1514,9 +1532,9 @@
    "symbol": "lz_550C88",
    "role": "entry",
    "sect": "lz77",
-   "group": "graphics",
+   "group": "apps",
    "verify": [],
-   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 2009 bytes packed, 2240 bytes unpacked (2.1875 KiB). As 4bpp tiles that is 70 tiles; whether it is tiles or a map is shown by its referencing table.",
+   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 2009 bytes packed, 2240 bytes unpacked: part of the NES emulator module at `0x54FA24`, module offset `+0x1254`, data unpacked to VRAM `0x0600E000`. Not graphics.",
    "related": [],
    "addr_int": 139791496
   },
@@ -1528,9 +1546,9 @@
    "symbol": "lz_551464",
    "role": "entry",
    "sect": "lz77",
-   "group": "graphics",
+   "group": "apps",
    "verify": [],
-   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 920 bytes packed, 904 bytes unpacked (0.882812 KiB).",
+   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 920 bytes packed, 904 bytes unpacked: part of the NES emulator module at `0x54FA24`, module offset `+0x1A30`, code unpacked to IWRAM `0x03002E9C`. Not graphics.",
    "related": [],
    "addr_int": 139793508
   },
@@ -1542,9 +1560,9 @@
    "symbol": "lz_5517FC",
    "role": "entry",
    "sect": "lz77",
-   "group": "graphics",
+   "group": "apps",
    "verify": [],
-   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 5082 bytes packed, 11936 bytes unpacked (11.6562 KiB). As 4bpp tiles that is 373 tiles; whether it is tiles or a map is shown by its referencing table.",
+   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 5082 bytes packed, 11936 bytes unpacked: part of the NES emulator module at `0x54FA24`, module offset `+0x1DC8`, the ARM 6502 core and its tables, unpacked to IWRAM `0x03000000`. Not graphics.",
    "related": [],
    "addr_int": 139794428
   },
@@ -1556,9 +1574,9 @@
    "symbol": "lz_552BD8",
    "role": "entry",
    "sect": "lz77",
-   "group": "graphics",
+   "group": "apps",
    "verify": [],
-   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 2076 bytes packed, 3972 bytes unpacked (3.87891 KiB).",
+   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 2076 bytes packed, 3972 bytes unpacked: part of the NES emulator module at `0x54FA24`, module offset `+0x31A0`, the loader the stub unpacks first. Not graphics.",
    "related": [],
    "addr_int": 139799512
   },
@@ -1570,9 +1588,9 @@
    "symbol": "lz_5533F4",
    "role": "entry",
    "sect": "lz77",
-   "group": "graphics",
+   "group": "apps",
    "verify": [],
-   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 477 bytes packed, 508 bytes unpacked (0.496094 KiB).",
+   "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 477 bytes packed, 508 bytes unpacked: part of the NES emulator module at `0x54FA24`, module offset `+0x39BC`, data unpacked to VRAM `0x06007400`. Not graphics.",
    "related": [],
    "addr_int": 139801588
   },
@@ -2507,7 +2525,9 @@
    "role": "entry",
    "sect": "vpk",
    "group": "code",
-   "verify": [],
+   "verify": [
+    "live"
+   ],
    "desc": "Calls the IWRAM decompressor at `0x03004980`.",
    "related": [],
    "addr_int": 134239100
@@ -2593,6 +2613,20 @@
   {
    "region": "ROM",
    "bank": "6",
+   "addr": "$08018998",
+   "len": 64,
+   "symbol": "fn_saved_app_route",
+   "role": "entry",
+   "sect": "apps",
+   "group": "code",
+   "verify": [],
+   "desc": "Routes a saved app: bit 3 of the record's type byte (`+0x28`) set means NES, launched at `+0x34` by `0x080280CC`; otherwise the GBA/Z80 dispatcher `0x080186A8`. The saved `0x0602` has the bit clear.",
+   "related": [],
+   "addr_int": 134318488
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
    "addr": "$08018DD0",
    "len": 4,
    "symbol": "site_z80_frame",
@@ -2653,6 +2687,68 @@
    "desc": "Unpacks an NES payload to `0x02000000`, moves the stack and enters the NES module at `0x0854FA24`.",
    "related": [],
    "addr_int": 134381772
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$0802D198",
+   "len": 564,
+   "symbol": "fn_hal_unpack",
+   "role": "entry",
+   "sect": "cards",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "HAL Laboratory's LZ unpacker: command byte, top 3 bits the command (copy, byte fill, word fill, counting fill, copy from output, bit-reversed copy, backwards copy), low 5 bits the length; 7 is the long form; `0xFF` ends. Used for type 6/7 card data and as `0x08018EE8`'s fallback.",
+   "related": [],
+   "addr_int": 134402456
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$08035498",
+   "len": 148,
+   "symbol": "fn_attack_text",
+   "role": "entry",
+   "sect": "cards",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "Draws a type 6/7 card's text from its data `+9`: 2-byte Shift-JIS, 17 to a line, `0x0A` new line, 12-pixel font, until a 0 byte.",
+   "related": [],
+   "addr_int": 134435992
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$080399E4",
+   "len": 28,
+   "symbol": "fn_jump_app_twin",
+   "role": "entry",
+   "sect": "apps",
+   "group": "code",
+   "verify": [],
+   "desc": "Same body as `0x08039A00`: points `0x030075FC` at `0x08039901` and jumps to `0x02000000`.",
+   "related": [],
+   "addr_int": 134453732
+  },
+  {
+   "region": "ROM",
+   "bank": "6",
+   "addr": "$08039A00",
+   "len": 28,
+   "symbol": "fn_jump_app",
+   "role": "entry",
+   "sect": "apps",
+   "group": "code",
+   "verify": [
+    "live"
+   ],
+   "desc": "Starts an unpacked GBA program: stores `0x08039901` at IWRAM `0x030075FC`, then `bx` to `0x02000000` through the veneer `0x080544B0`. Called from `0x08018358`. (`0x080399E0` before it is a bare `bx lr`.)",
+   "related": [],
+   "addr_int": 134453760
   },
   {
    "region": "ROM",

@@ -80,6 +80,10 @@ def rows_rom(doc):
             "A `vpk0` stream (Nintendo's LZ-plus-Huffman packer) that decompresses to %d bytes.%s" % (v["usize"], note))
     for z in doc["lz77"]:
         o, u, c = z["off"], z["usize"], z["csize"]
+        if o in NES_STREAMS:
+            add("1", o, c, f"lz_{o:06X}", "lz77", "apps",
+                f"A GBA BIOS LZ77 (type `0x10`) stream, {c} bytes packed, {u} bytes unpacked: part of the NES emulator module at `0x54FA24`, {NES_STREAMS[o]}. Not graphics.")
+            continue
         add("1", o, c, f"lz_{o:06X}", "lz77", "graphics",
             f"A GBA BIOS LZ77 (type `0x10`) stream, {c} bytes packed, {u} bytes unpacked ({kib(u)}).{tile_note(u)}")
     for t in doc["lz77_tables"]:
@@ -94,6 +98,15 @@ def rows_rom(doc):
     out = [r for r in out]
     return out
 
+
+NES_STREAMS = {
+    0x54FA60: "module offset `+0x3C`, Thumb frame code unpacked to IWRAM `0x03004100` (the PPU and APU side)",
+    0x550C88: "module offset `+0x1254`, data unpacked to VRAM `0x0600E000`",
+    0x551464: "module offset `+0x1A30`, code unpacked to IWRAM `0x03002E9C`",
+    0x5517FC: "module offset `+0x1DC8`, the ARM 6502 core and its tables, unpacked to IWRAM `0x03000000`",
+    0x552BD8: "module offset `+0x31A0`, the loader the stub unpacks first",
+    0x5533F4: "module offset `+0x39BC`, data unpacked to VRAM `0x06007400`",
+}
 
 EXTRA = [
     ("rom_picross_text", 0x33E8E8, 0x33FCCC, "text",
@@ -253,18 +266,30 @@ SLICE2 = [
     rom("5", 0x6B6774, 0x6580, "rom_overlay_a", "overlay", "code", "Overlay A's image, loaded to `0x03000000`."),
     rom("5", 0x6BCCF4, 0x669C, "rom_overlay_b", "overlay", "code", "Overlay B's image (the scanner), loaded to `0x03000000`."),
     rom("5", 0x6C3390, 0x41C0, "rom_overlay_c", "overlay", "code", "Overlay C's image (error correction), loaded to `0x03000000`."),
+    r("EWRAM", "-", 0x02023898, 0x810, "ewram_attack_data", "cards", "dotcode",
+      "Where a type 6/7 card's data is unpacked (HAL LZ, `0x0802D198`): selector at `+0`, mode `+1`, ROM palette index `+2`, a count `+3`, Shift-JIS text from `+9`, a 16-colour palette at `+0xDA`, 125 4bpp tiles from `+0xFA`. From `+0x810` on the same block is the screen's own workspace."),
     rom("6", 0x009A64, 0x38, "fn_load_overlay_c", "overlay", "code", "Copies overlay C to IWRAM with interrupts held off, then the decoder is entered."),
     rom("6", 0x009A9C, 0x38, "fn_load_overlay_b", "overlay", "code", "Copies overlay B (the scanner) to IWRAM."),
     rom("6", 0x009AD4, 0x3C, "fn_load_overlay_a", "overlay", "code", "Copies overlay A to IWRAM."),
     rom("6", 0x009B10, 0x40, "fn_load_overlay_a_reset", "overlay", "code", "Copies overlay A and re-initialises after a scan."),
     rom("6", 0x00537C, 0x10, "fn_vpk_unpack_veneer", "vpk", "code", "Calls the IWRAM decompressor at `0x03004980`."),
+    rom("6", 0x018998, 0x40, "fn_saved_app_route", "apps", "code",
+        "Routes a saved app: bit 3 of the record's type byte (`+0x28`) set means NES, launched at `+0x34` by `0x080280CC`; otherwise the GBA/Z80 dispatcher `0x080186A8`. The saved `0x0602` has the bit clear."),
     rom("6", 0x017D20, 0x70, "fn_is_gba_payload", "apps", "code",
         "Decides whether a card's payload is a GBA program: the header's length field must equal the payload length plus 2, plus 4 more when four zero bytes follow it."),
     rom("6", 0x018DD0, 4, "site_z80_frame", "z80", "code", "Calls the Z80 interpreter step once per frame."),
     rom("6", 0x018EE8, 0x5C, "fn_unpack_gba", "apps", "code",
         "Unpacks a GBA payload to `0x02000000`: length bit 15 set means a stored copy; otherwise it checks for `vpk` and decompresses."),
     rom("6", 0x018FC0, 2, "fn_unpack_other", "apps", "code", "The same unpacking for Z80 and NES payloads."),
+    rom("6", 0x02D198, 0x234, "fn_hal_unpack", "cards", "code",
+        "HAL Laboratory's LZ unpacker: command byte, top 3 bits the command (copy, byte fill, word fill, counting fill, copy from output, bit-reversed copy, backwards copy), low 5 bits the length; 7 is the long form; `0xFF` ends. Used for type 6/7 card data and as `0x08018EE8`'s fallback."),
     rom("6", 0x0280CC, 0x58, "fn_launch_nes", "nes", "code", "Unpacks an NES payload to `0x02000000`, moves the stack and enters the NES module at `0x0854FA24`."),
+    rom("6", 0x035498, 0x94, "fn_attack_text", "cards", "code",
+        "Draws a type 6/7 card's text from its data `+9`: 2-byte Shift-JIS, 17 to a line, `0x0A` new line, 12-pixel font, until a 0 byte."),
+    rom("6", 0x0399E4, 0x1C, "fn_jump_app_twin", "apps", "code",
+        "Same body as `0x08039A00`: points `0x030075FC` at `0x08039901` and jumps to `0x02000000`."),
+    rom("6", 0x039A00, 0x1C, "fn_jump_app", "apps", "code",
+        "Starts an unpacked GBA program: stores `0x08039901` at IWRAM `0x030075FC`, then `bx` to `0x02000000` through the veneer `0x080544B0`. Called from `0x08018358`. (`0x080399E0` before it is a bare `bx lr`.)"),
     rom("6", 0x03FCFC, 0x1C4, "fn_picross_main", "picross", "apps", "Pokemon Picross's main: takes mode, tutorial flag, a number and a puzzle-data pointer."),
     rom("6", 0x03FEC0, 0x1C, "fn_picross_agbmain", "picross", "apps", "The stub's entry into Picross: calls main with `(1, 0, 0x2FD, 0x086AC5A8)`."),
     rom("6", 0x655FF0, 0x18, "rom_builtin_z80_table", "z80", "apps", "Six pointers to built-in Z80 programs, two of them empty, chosen by the launcher at `0x08018124`."),

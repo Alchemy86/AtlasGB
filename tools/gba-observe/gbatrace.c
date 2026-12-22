@@ -55,7 +55,7 @@ static int watched(uint32_t a) {
 static void note(uint32_t addr, uint32_t value, uint8_t kind) {
 	uint32_t pc = here() | (cpu->executionMode == MODE_THUMB);
 	uint8_t dma = gba->memory.activeDMA >= 0;
-	uint32_t key = addr & (lo3 && addr >= lo3 && addr < hi3 && hi3 - lo3 > 0x1000 ? ~0xFFu : ~0u);
+	uint32_t key = addr & (lo3 && addr >= lo3 && addr < hi3 && hi3 - lo3 > 0x4000 ? ~0xFFu : ~0u);
 	uint32_t h = (pc * 2654435761u) ^ (key * 40503u) ^ kind ^ (dma << 8) ^ ((uint32_t)phase << 12);
 	for (uint32_t i = 0; i < MAX_ACC; i++) {
 		struct acc *e = &accs[(h + i) % MAX_ACC];
@@ -221,4 +221,12 @@ int host_audio_read(int16_t *out, int max) {
 	blip_read_samples(l, out, n, 1);
 	blip_read_samples(r, out + 1, n, 1);
 	return n;
+}
+
+int host_run_until(uint32_t pc, uint32_t max) {
+	while (max-- > 0) {
+		if ((next_pc() & ~1u) == (pc & ~1u)) return 1;
+		core->step(core);
+	}
+	return 0;
 }

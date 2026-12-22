@@ -37,24 +37,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import atlases as atlases_mod  # noqa: E402
+import platforms  # noqa: E402
 
 REPO = atlases_mod.REPO
 
 COLUMNS = ["region", "bank", "addr", "len", "symbol", "role", "sect", "group",
            "verify", "desc", "related"]
 
-REGIONS = {
-    "VRAM": (0x8000, 0x9FFF),
-    "SRAM": (0xA000, 0xBFFF),
-    "WRAM0": (0xC000, 0xDFFF),
-    "HRAM": (0xFF80, 0xFFFE),
-    "ROM0": (0x0000, 0x3FFF),
-    "ROMX": (0x4000, 0x7FFF),
-}
-# The regions the atlas walks exhaustively.  SRAM is banked and sparse by
-# design — the cartridge really does leave room unallocated — so it is checked
-# for containment but not for completeness.
-COMPLETE = ("WRAM0", "HRAM")
 
 ROLES = {"entry", "alias", "instance", "gap", "free"}
 VERIFY_TOKENS = {"rom", "live", "inv"}
@@ -100,6 +89,9 @@ def read(path: str) -> list[dict]:
 
 
 def validate(atlas, quiet: bool) -> int:
+    spec = platforms.of(atlas)
+    REGIONS = spec["regions"]
+    COMPLETE = spec["complete"]
     """Every structural check, for one atlas.  Returns the number that failed."""
     ATLAS = atlas.tsv
     print(f"AtlasGB — validating {atlas.id} ({atlas.title})")
@@ -259,7 +251,7 @@ def validate(atlas, quiet: bool) -> int:
             )
 
     # --- the honest seven --------------------------------------------------
-    storage = [r for r in rows if r["region"] in ("VRAM", "SRAM", "WRAM0", "HRAM")]
+    storage = [r for r in rows if r["region"] in spec["storage"]]
     unevidenced = [r for r in storage if not r["verify"]]
     print(f"\n{len(rows):,} entries, {len(storage):,} of them storage.")
     for tok, label in (("rom", "named by the cartridge"),

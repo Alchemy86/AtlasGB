@@ -33,6 +33,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import atlases as atlases_mod  # noqa: E402
+import platforms  # noqa: E402
 
 REPO = atlases_mod.REPO
 
@@ -40,7 +41,6 @@ REPO = atlases_mod.REPO
 # cartridge*, and the evidence tiers mean something different for them (a ROM
 # table is never "observed live"), so the headline counts exclude them — the
 # same split the pages use.
-STORAGE = ("VRAM", "SRAM", "WRAM0", "HRAM")
 
 INT_COLUMNS = ("len",)
 TOKEN_COLUMNS = ("verify", "related")
@@ -89,7 +89,7 @@ def meta(atlas, entries: list[dict]) -> dict:
     with it. It names the *content* licence — the tooling is MIT and this is not
     a tooling file.
     """
-    storage = [e for e in entries if e["region"] in STORAGE]
+    storage = [e for e in entries if e["region"] in platforms.of(atlas)["storage"]]
 
     def tier(tok: str) -> int:
         return sum(1 for e in storage if tok in e["verify"])

@@ -1,0 +1,28 @@
+{
+ "schema": "atlasgb-atlas/1",
+ "id": "ereader-plus-jp",
+ "title": "Card e-Reader+ (Japan)",
+ "short_title": "e-Reader+ JP",
+ "platform": "Game Boy Advance",
+ "status": "partial",
+ "summary": "The Japanese Card e-Reader+ cartridge broken down: its ROM areas, graphics, saved-app record, the work-RAM and hardware addresses we confirmed by running it headless, and how its scan flow and built-in apps are put together. A first slice; what is not done is listed on the front page.",
+ "games": ["Card e-Reader+ (Japan), game code PSAJ, 8 MiB, SHA-1 2af41785dd72c664e8a1c0f1e1ce0edcd105dd5e"],
+ "engine": {
+  "name": "Game Boy Advance, C++ with run-time type names left in",
+  "note": "The cartridge is a card-scanner host: it unpacks apps from dot-code cards or the flash save into work RAM and runs them."
+ },
+ "source": {
+  "disassembly": "none",
+  "url": "",
+  "note": "There is no disassembly to derive from. Every row is derived from the cartridge image by tools/extract-ereader.py, or measured by running it. No ROM or save bytes are published."
+ },
+ "verified_by": {
+  "repo": "mGBA 0.10.5 through tools/gba-observe",
+  "url": "https://github.com/mgba-emu/mgba",
+  "cartridge": "CARDEREADER+ PSAJ"
+ },
+ "not_covered": [
+  "The US and original-Japan e-Reader cartridges: other images, other offsets.",
+  "Anything about the scanner hardware itself: the emulator was run without a card or a scanner."
+ ]
+}

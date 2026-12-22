@@ -8,7 +8,8 @@
   <a href="https://github.com/Alchemy86/AtlasGB/actions/workflows/ci.yml"><img src="https://github.com/Alchemy86/AtlasGB/actions/workflows/ci.yml/badge.svg" alt="check"></a>
   <a href="LICENSE-CC-BY-SA"><img src="https://img.shields.io/badge/atlas%20data-CC%20BY--SA%204.0-9bbc0f" alt="atlas data: CC BY-SA 4.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/tools-MIT-9bbc0f" alt="tools: MIT"></a>
-  <a href="atlases/"><img src="https://img.shields.io/badge/atlases-1%20published-9bbc0f" alt="1 atlas published"></a>
+  <a href="atlases/"><img src="https://img.shields.io/badge/atlases-2%20published-9bbc0f" alt="2 atlases published"></a>
+  <a href="atlases/ereader-plus-jp/data/atlas.tsv"><img src="https://img.shields.io/badge/e--Reader%2B%20JP-117%20claims-9bbc0f" alt="e-Reader+ JP: 117 claims"></a>
   <a href="atlases/pokemon-rb/data/atlas.tsv"><img src="https://img.shields.io/badge/Pok%C3%A9mon%20R%2FB-2%2C898%20claims-9bbc0f" alt="Pokémon R/B: 2,898 claims"></a>
 </p>
 
@@ -92,6 +93,7 @@ reading — see [how](docs/observation.md).
 
 | atlas | what it maps | claims | evidence | pages |
 |---|---|---:|---|---|
+| **[Card e-Reader+ (Japan)](atlases/ereader-plus-jp/)** | Card e-Reader+ (Japan), game code PSAJ, 8 MiB, SHA-1 2af41785dd72c664e8a1c0f1e1ce0edcd105dd5e | 117 | R 19 · L 16 · I 5 · 1 unevidenced | [chapters](atlases/ereader-plus-jp/) |
 | **[Pokémon Red and Blue](atlases/pokemon-rb/)** | Pokémon Blue (English, USA/Europe)<br>Pokémon Red (English, USA/Europe) | 2,898 | R 1,594 · L 2,694 · I 36 · 7 unevidenced | [by address](atlases/pokemon-rb/docs/by-address.md) · [by name](atlases/pokemon-rb/docs/by-name.md) |
 
 <!-- atlas:end (atlases) -->

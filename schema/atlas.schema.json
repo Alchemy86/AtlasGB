@@ -75,7 +75,7 @@
    "additionalProperties": false,
    "properties": {
     "region": {
-     "enum": ["VRAM", "SRAM", "WRAM0", "HRAM", "ROM0", "ROMX"],
+     "enum": ["VRAM", "SRAM", "WRAM0", "HRAM", "ROM0", "ROMX", "EWRAM", "IWRAM", "IO", "PALETTE", "GVRAM", "OAM", "ROM", "SAVE"],
      "description": "The CPU address range the entry lives in."
     },
     "bank": {
@@ -85,7 +85,7 @@
     },
     "addr": {
      "type": "string",
-     "pattern": "^\\$[0-9A-F]{4}$",
+     "pattern": "^\\$([0-9A-F]{4}|[0-9A-F]{8})$",
      "description": "The CPU address, as every other Gen 1 document spells it."
     },
     "addr_int": {
@@ -115,7 +115,8 @@
     "group": {
      "enum": ["player", "party", "storage", "battle", "bag", "pokedex", "events",
               "overworld", "sprites", "screen", "graphics", "audio", "link", "rng",
-              "save", "system", "scratch", "rom-data", "misc"],
+              "save", "system", "scratch", "rom-data", "misc",
+              "rom-layout", "code", "dotcode", "apps", "hardware", "text"],
      "description": "Our chapter, and the page the entry is rendered onto (docs/<group>.md). Editorial judgement, produced by rules in tools/chapters.py."
     },
     "verify": {

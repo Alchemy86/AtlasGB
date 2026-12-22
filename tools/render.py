@@ -39,6 +39,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import atlases as atlases_mod  # noqa: E402
+import platforms  # noqa: E402
 import chapters as chapters_mod  # noqa: E402
 import checklinks  # noqa: E402
 
@@ -630,7 +631,7 @@ def atlases_block(loaded: list[tuple], prefix: str) -> str:
         "|---|---|---:|---|---|",
     ]
     for atlas, rows in loaded:
-        storage = [r for r in rows if r["region"] not in ("ROM0", "ROMX")]
+        storage = [r for r in rows if r["region"] not in platforms.of(atlas)["rom"]]
 
         def n(tok, rs=None):
             rs = storage if rs is None else rs
@@ -640,10 +641,13 @@ def atlases_block(loaded: list[tuple], prefix: str) -> str:
         ev = (f"R {n('rom'):,} · L {n('live'):,} · I {n('inv'):,} · "
               f"{none} unevidenced")
         games = "<br>".join(atlas.games)
+        pages = (f"[by address]({prefix}{atlas.id}/docs/by-address.md) · "
+                 f"[by name]({prefix}{atlas.id}/docs/by-name.md)")
+        if platforms.of(atlas)["pages"] == "handwritten":
+            pages = f"[chapters]({prefix}{atlas.id}/)"
         out.append(
             f"| **[{atlas.title}]({prefix}{atlas.id}/)** | {games} | {len(rows):,} "
-            f"| {ev} | [by address]({prefix}{atlas.id}/docs/by-address.md) · "
-            f"[by name]({prefix}{atlas.id}/docs/by-name.md) |"
+            f"| {ev} | {pages} |"
         )
     return block("atlases", out)
 
@@ -815,7 +819,7 @@ def main() -> int:
          atlases_index_stub()),
     ]
     for atlas, rows in everything:
-        if atlas.id in selected:
+        if atlas.id in selected and platforms.of(atlas)["pages"] == "generated":
             jobs += atlas_jobs(atlas, rows)
 
     stale = []

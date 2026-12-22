@@ -55,12 +55,12 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import atlases as atlases_mod  # noqa: E402
+import platforms  # noqa: E402
 
 REPO = atlases_mod.REPO
 
 SCHEMA = "atlasgb-evidence/1"
 TOKENS = ("rom", "live", "inv")
-STORAGE = ("VRAM", "SRAM", "WRAM0", "HRAM")
 
 
 def read_atlas(ATLAS) -> tuple[list[str], list[dict]]:
@@ -134,7 +134,7 @@ def apply(path: str, atlas) -> int:
     # The published tiers count *storage* entries, because "observed live" means
     # something different for a table in the cartridge than for a byte of RAM.
     # Both figures are recorded so neither can be quoted as the other.
-    storage = [r for r in rows if r["region"] in STORAGE]
+    storage = [r for r in rows if r["region"] in platforms.of(atlas)["storage"]]
 
     def tally(rs):
         return {tok: sum(1 for r in rs if tok in r["verify"].split(","))

@@ -1,0 +1,118 @@
+region	bank	addr	len	symbol	role	sect	group	verify	desc	related
+EWRAM	-	$02000000	28780	ewram_app_slot	entry	apps	apps	rom,live	Where a saved app is unpacked and run. After Game Start the first words are an ARM `ldr r1,[pc]` then `bx r1` stub; before it the same bytes are the menu's own data. Length is the unpacked size of the saved app (static, from the save).	
+IWRAM	-	$0300438A	386	iwram_irq_code	entry	iwram code	code	inv	Interrupt-handler code in work RAM: these bytes are identical to the ROM bytes at offset `0x102` for 386 bytes; the interrupt vector points just inside it.	
+IWRAM	-	$03006200	896	iwram_code_3dca8	entry	iwram code	code	rom,inv	896 bytes in work RAM identical to the ROM bytes at offset `0x3DCA8`: code copied into IWRAM at start-up.	
+IWRAM	-	$03007FFC	4	iwram_irq_vector	entry	bios	hardware	rom,live	The BIOS interrupt-vector word. Observed `0x0300438C` on the menu, a Thumb-free ARM entry inside `iwram_irq_code`.	
+IO	-	$04000000	2	REG_DISPCNT	entry	hardware	hardware	rom,live	Display control. Observed `0x0080` (forced blank) at boot, `0x0100` while loading, `0x1940` on the title and menu, `0x1F40` in the saved app.	
+IO	-	$04000004	2	REG_DISPSTAT	entry	hardware	hardware	rom,live	Display status. Observed `0x0009` on the menu: vblank interrupt enabled.	
+IO	-	$04000008	2	REG_BG0CNT	entry	hardware	hardware	rom,live	BG0 control. Menu `0x1701`; saved app `0x0600`.	
+IO	-	$0400000A	2	REG_BG1CNT	entry	hardware	hardware	rom,live	BG1 control. Menu `0x0000`; saved app `0x0E05`.	
+IO	-	$0400000C	2	REG_BG2CNT	entry	hardware	hardware	rom,live	BG2 control. Menu `0x0000`; saved app `0x160A`.	
+IO	-	$0400000E	2	REG_BG3CNT	entry	hardware	hardware	rom,live	BG3 control. Menu `0x1F0C`; saved app `0x1E0F`.	
+IO	-	$04000050	2	REG_BLDCNT	entry	hardware	hardware	rom,live	Blend control. Observed `0x00FF` on the menu.	
+IO	-	$04000084	2	REG_SOUNDCNT_X	entry	hardware	hardware	rom,live	Sound master enable. Observed `0x008B` on the menu.	
+IO	-	$040000D4	4	REG_DMA3SAD	entry	hardware	hardware	rom,live	DMA 3 source.	
+IO	-	$04000100	2	REG_TM0CNT_L	entry	hardware	hardware	rom,live	Timer 0 counter. Observed running on the menu.	
+IO	-	$04000128	2	REG_SIOCNT	entry	hardware	hardware	rom	Serial control. Observed `0x0000` on the menu and in the saved app while it waits.	
+IO	-	$04000130	2	REG_KEYINPUT	entry	hardware	hardware	rom	Key state, active low.	
+IO	-	$04000134	2	REG_RCNT	entry	hardware	hardware	rom,live	Serial mode. Observed `0x8000` on the menu and `0xC000` once the saved app runs (the link path).	
+IO	-	$04000200	2	REG_IE	entry	hardware	hardware	rom,live	Interrupt enable. Observed `0x0001` (vblank) on the menu and `0x0081` (vblank and serial) in the saved app.	
+IO	-	$04000204	2	REG_WAITCNT	entry	hardware	hardware	rom,live	Wait states. Observed `0x4003` on the menu.	
+IO	-	$04000208	2	REG_IME	entry	hardware	hardware	rom,live	Interrupt master enable. Observed `0x0001`.	
+ROM	0	$080000C0	3342144	rom_code_0000C0	entry	area	rom-layout		A span of 64 KiB blocks each holding at least 100 Thumb `BL` pairs: code, almost all Thumb. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$08330000	524288	rom_data_330000	entry	area	rom-layout		A span of 64 KiB blocks with fewer than 100 Thumb `BL` pairs: tables, text, compressed blobs and embedded images. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$083B0000	131072	rom_code_3B0000	entry	area	rom-layout		A span of 64 KiB blocks each holding at least 100 Thumb `BL` pairs: code, almost all Thumb. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$083D0000	589824	rom_data_3D0000	entry	area	rom-layout		A span of 64 KiB blocks with fewer than 100 Thumb `BL` pairs: tables, text, compressed blobs and embedded images. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$08460000	65536	rom_code_460000	entry	area	rom-layout		A span of 64 KiB blocks each holding at least 100 Thumb `BL` pairs: code, almost all Thumb. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$08470000	1572864	rom_data_470000	entry	area	rom-layout		A span of 64 KiB blocks with fewer than 100 Thumb `BL` pairs: tables, text, compressed blobs and embedded images. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$085F0000	131072	rom_code_5F0000	entry	area	rom-layout		A span of 64 KiB blocks each holding at least 100 Thumb `BL` pairs: code, almost all Thumb. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$08610000	393216	rom_data_610000	entry	area	rom-layout		A span of 64 KiB blocks with fewer than 100 Thumb `BL` pairs: tables, text, compressed blobs and embedded images. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$08670000	65536	rom_code_670000	entry	area	rom-layout		A span of 64 KiB blocks each holding at least 100 Thumb `BL` pairs: code, almost all Thumb. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$08680000	65536	rom_data_680000	entry	area	rom-layout		A span of 64 KiB blocks with fewer than 100 Thumb `BL` pairs: tables, text, compressed blobs and embedded images. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$08690000	131072	rom_code_690000	entry	area	rom-layout		A span of 64 KiB blocks each holding at least 100 Thumb `BL` pairs: code, almost all Thumb. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$086B0000	95568	rom_data_6B0000	entry	area	rom-layout		A span of 64 KiB blocks with fewer than 100 Thumb `BL` pairs: tables, text, compressed blobs and embedded images. Classified by instruction-pair density, not by disassembly.	
+ROM	0	$086C7550	1280688	free:ROM:$086C7550	free	(blank)	rom-layout		The image is all `FF` from here to the end of the 8 MiB part.	
+ROM	1	$08000000	192	rom_header	entry	header	rom-layout		Cartridge header: title `CARDEREADER+`, game code `PSAJ`, maker `01`, entry is a branch at offset 0.	
+ROM	1	$0804E6A8	192	rom_multiboot_header	entry	multiboot	apps		A complete GBA header for a multiboot image: title `POKE PICROSS`, game code `ACNJ`, header checksum correct, entry a branch. Nothing in the ROM points at it with a 32-bit pointer.	
+ROM	1	$0804F498	8	tbl_lz_04F498	entry	pointer table	graphics		A run of 2 consecutive 32-bit ROM pointers, each naming one of the LZ77 streams above.	
+ROM	1	$0804F584	8	tbl_lz_04F584	entry	pointer table	graphics		A run of 2 consecutive 32-bit ROM pointers, each naming one of the LZ77 streams above.	
+ROM	1	$0833D088	32	tbl_lz_33D088	entry	pointer table	graphics		A run of 8 consecutive 32-bit ROM pointers, each naming one of the LZ77 streams above.	
+ROM	1	$0833FCCC	3072	rom_picross_records	entry	region	dotcode		A 256-entry table of 12-byte records (not an opcode dispatch table).	
+ROM	1	$08350284	319	lz_350284	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 319 bytes packed, 281 bytes unpacked (0.274414 KiB).	
+ROM	1	$08350940	319	lz_350940	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 319 bytes packed, 281 bytes unpacked (0.274414 KiB).	
+ROM	1	$0839A51C	166	lz_39A51C	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 166 bytes packed, 145 bytes unpacked (0.141602 KiB).	
+ROM	1	$0839B0D8	388	lz_39B0D8	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 388 bytes packed, 341 bytes unpacked (0.333008 KiB).	
+ROM	1	$0839B910	312	lz_39B910	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 312 bytes packed, 273 bytes unpacked (0.266602 KiB).	
+ROM	1	$0839C328	312	lz_39C328	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 312 bytes packed, 273 bytes unpacked (0.266602 KiB).	
+ROM	1	$0844D94C	310	lz_44D94C	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 310 bytes packed, 273 bytes unpacked (0.266602 KiB).	
+ROM	1	$0854E93E	10	vpk0_54E93E	entry	vpk0	apps		A `vpk0` stream (Nintendo's LZ-plus-Huffman packer) that decompresses to 112 bytes. Its leading size field is zero, so this row covers only the 10-byte header.	
+ROM	1	$0854FA60	4648	lz_54FA60	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 4648 bytes packed, 7472 bytes unpacked (7.29688 KiB).	
+ROM	1	$08550C88	2009	lz_550C88	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 2009 bytes packed, 2240 bytes unpacked (2.1875 KiB). As 4bpp tiles that is 70 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08551464	920	lz_551464	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 920 bytes packed, 904 bytes unpacked (0.882812 KiB).	
+ROM	1	$085517FC	5082	lz_5517FC	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 5082 bytes packed, 11936 bytes unpacked (11.6562 KiB). As 4bpp tiles that is 373 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08552BD8	2076	lz_552BD8	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 2076 bytes packed, 3972 bytes unpacked (3.87891 KiB).	
+ROM	1	$085533F4	477	lz_5533F4	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 477 bytes packed, 508 bytes unpacked (0.496094 KiB).	
+ROM	1	$08631BFC	295	lz_631BFC	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 295 bytes packed, 273 bytes unpacked (0.266602 KiB).	
+ROM	1	$08631E04	40723	lz_631E04	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 40723 bytes packed, 65809 bytes unpacked (64.2666 KiB).	
+ROM	1	$08656004	2645	vpk0_656004	entry	vpk0	apps		A `vpk0` stream (Nintendo's LZ-plus-Huffman packer) that decompresses to 4967 bytes.	
+ROM	1	$08656A5B	2244	vpk0_656A5B	entry	vpk0	apps		A `vpk0` stream (Nintendo's LZ-plus-Huffman packer) that decompresses to 3533 bytes.	
+ROM	1	$08657371	1712	vpk0_657371	entry	vpk0	apps		A `vpk0` stream (Nintendo's LZ-plus-Huffman packer) that decompresses to 10331 bytes.	
+ROM	1	$08657A38	32	tbl_lz_657A38	entry	pointer table	graphics		A run of 8 consecutive 32-bit ROM pointers, each naming one of the LZ77 streams above.	
+ROM	1	$08657AD8	64	tbl_lz_657AD8	entry	pointer table	graphics		A run of 16 consecutive 32-bit ROM pointers, each naming one of the LZ77 streams above.	
+ROM	1	$08677F48	1705	lz_677F48	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1705 bytes packed, 14336 bytes unpacked (14 KiB). As 4bpp tiles that is 448 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086785F4	1705	lz_6785F4	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1705 bytes packed, 14336 bytes unpacked (14 KiB). As 4bpp tiles that is 448 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08678CA0	1707	lz_678CA0	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1707 bytes packed, 14336 bytes unpacked (14 KiB). As 4bpp tiles that is 448 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$0867934C	1705	lz_67934C	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1705 bytes packed, 14336 bytes unpacked (14 KiB). As 4bpp tiles that is 448 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08691FF8	1071	lz_691FF8	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1071 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08692428	1096	lz_692428	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1096 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08692870	1099	lz_692870	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1099 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08692CBC	1071	lz_692CBC	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1071 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086930EC	1096	lz_6930EC	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1096 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08693534	1087	lz_693534	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1087 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08693974	1031	lz_693974	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1031 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08693D7C	1031	lz_693D7C	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1031 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08694184	1331	lz_694184	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1331 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086946B8	1190	lz_6946B8	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1190 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08694B60	1275	lz_694B60	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1275 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$0869505C	1966	lz_69505C	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1966 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$0869580C	1453	lz_69580C	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1453 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08695DBC	1907	lz_695DBC	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1907 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08696530	1100	lz_696530	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1100 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$0869697C	1098	lz_69697C	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1098 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$08696DC8	910	lz_696DC8	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 910 bytes packed, 2048 bytes unpacked (2 KiB). As 4bpp tiles that is 64 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086A2958	1525	lz_6A2958	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1525 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086A2F50	1424	lz_6A2F50	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1424 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086A34E0	1278	lz_6A34E0	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1278 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086A39E0	2518	lz_6A39E0	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 2518 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086A43B8	2158	lz_6A43B8	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 2158 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086A4C28	1768	lz_6A4C28	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1768 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086A5310	1197	lz_6A5310	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1197 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086A57C0	1509	lz_6A57C0	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1509 bytes packed, 8192 bytes unpacked (8 KiB). As 4bpp tiles that is 256 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086AC5AC	418	lz_6AC5AC	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 418 bytes packed, 1560 bytes unpacked (1.52344 KiB).	
+ROM	1	$086ACDA4	422	lz_6ACDA4	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 422 bytes packed, 1520 bytes unpacked (1.48438 KiB).	
+ROM	1	$086B18C0	20	tbl_lz_6B18C0	entry	pointer table	graphics		A run of 5 consecutive 32-bit ROM pointers, each naming one of the LZ77 streams above.	
+ROM	1	$086B18DC	586	lz_6B18DC	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 586 bytes packed, 1280 bytes unpacked (1.25 KiB). As 4bpp tiles that is 40 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B1B28	205	lz_6B1B28	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 205 bytes packed, 1280 bytes unpacked (1.25 KiB). As 4bpp tiles that is 40 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B1BF8	211	lz_6B1BF8	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 211 bytes packed, 1280 bytes unpacked (1.25 KiB). As 4bpp tiles that is 40 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B1CCC	206	lz_6B1CCC	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 206 bytes packed, 1280 bytes unpacked (1.25 KiB). As 4bpp tiles that is 40 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B1D9C	185	lz_6B1D9C	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 185 bytes packed, 1280 bytes unpacked (1.25 KiB). As 4bpp tiles that is 40 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B1E58	265	lz_6B1E58	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 265 bytes packed, 1280 bytes unpacked (1.25 KiB). As 4bpp tiles that is 40 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B1F64	356	lz_6B1F64	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 356 bytes packed, 1280 bytes unpacked (1.25 KiB). As 4bpp tiles that is 40 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B20C8	344	lz_6B20C8	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 344 bytes packed, 1280 bytes unpacked (1.25 KiB). As 4bpp tiles that is 40 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B2220	359	lz_6B2220	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 359 bytes packed, 1280 bytes unpacked (1.25 KiB). As 4bpp tiles that is 40 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B2388	351	lz_6B2388	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 351 bytes packed, 1280 bytes unpacked (1.25 KiB). As 4bpp tiles that is 40 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B24E8	6045	lz_6B24E8	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 6045 bytes packed, 8012 bytes unpacked (7.82422 KiB).	
+ROM	1	$086B3C88	491	lz_6B3C88	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 491 bytes packed, 512 bytes unpacked (0.5 KiB). As 4bpp tiles that is 16 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B3E74	5233	lz_6B3E74	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 5233 bytes packed, 4872 bytes unpacked (4.75781 KiB).	
+ROM	1	$086B52E8	1203	lz_6B52E8	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1203 bytes packed, 4208 bytes unpacked (4.10938 KiB).	
+ROM	1	$086B579C	124	lz_6B579C	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 124 bytes packed, 512 bytes unpacked (0.5 KiB). As 4bpp tiles that is 16 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	1	$086B5818	1122	lz_6B5818	entry	lz77	graphics		A GBA BIOS LZ77 (type `0x10`) stream, 1122 bytes packed, 2432 bytes unpacked (2.375 KiB). As 4bpp tiles that is 76 tiles; whether it is tiles or a map is shown by its referencing table.	
+ROM	2	$0805BBCC	3761	rom_rtti_names	entry	region	code		C++ run-time type information names left in the shipped image: 23 distinct class names, including the two link-window classes.	
+ROM	2	$0833E8E8	5092	rom_picross_text	entry	region	text		Shift-JIS runs of a puzzle tutorial (about 80 runs in `0x330000-0x33FFFF`); the end is the next table at `0x33FCCC`.	
+ROM	2	$084DC5E4	505	rom_ui_strings_scan	entry	region	text		Menu, scan prompt, failure, retry and region-mismatch messages.	
+ROM	3	$0805C5E8	20	rom_debug_strings	entry	region	code		Two developer test strings sitting just before the class names.	
+ROM	4	$084CC348	81080	rom_rules_glossary	entry	region	text		About 350 Shift-JIS runs of a card-game rules glossary.	
+SAVE	-	$0000D000	4096	save_system_a	entry	save	save		First copy of the system block: magic `Card-E Reader 2001` then about 70 bytes of settings.	
+SAVE	-	$0000E000	4096	save_system_b	entry	save	save	inv	Second copy of the system block; byte-identical to the first in this image.	
+SAVE	-	$00010000	9440	save_app_slot	entry	save	save	inv	One saved app record: CRC, title, type word, size, then a `vpk0` stream. The CRC checks out. The title is shown on the menu at run time.	
+SAVE	-	$000124E0	1226	save_app_slot_tail	entry	save	save	inv	Non-`FF` bytes after the end of the saved app: remains of an earlier, larger app in a sector the new write did not erase.	

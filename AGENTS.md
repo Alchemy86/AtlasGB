@@ -11,7 +11,7 @@ source of truth for that cartridge; every page, index, table and JSON file is ge
 from it. People browse this on github.com far more often than they clone it, so the
 browsing experience is part of the deliverable.
 
-One atlas is published today: `atlases/pokemon-rb/` (Pokémon Red and Blue). The layout is
+Two atlases are published: `atlases/pokemon-rb/` (Pokémon Red and Blue) and `atlases/ereader-plus-jp/` (Card e-Reader+, Japan, a Game Boy Advance cartridge: partial, hand-written pages). The layout is
 what it is so that a second cartridge is a new sibling directory rather than a merge into a
 global file — see `docs/adding-an-atlas.md`.
 
@@ -19,6 +19,15 @@ global file — see `docs/adding-an-atlas.md`.
 `ATLAS=<id>` narrows `docs` and `data`, and deliberately does **not** narrow `check`.
 
 ## Sharp edges
+
+### A platform is a row in `tools/platforms.py`
+
+`meta.json`'s `platform` picks the address space: regions, which are storage, which must be
+complete, how many hex digits an `addr` has, and whether its pages are generated or hand-written.
+A GBA atlas (`ereader-plus-jp`) has 8-digit addresses, no completeness rule and hand-written pages
+that `tools/render.py` leaves alone; its ROM rows use `bank` as a layer number because ROM
+regions overlap. Its extractor is `tools/extract-ereader.py`, its table is built by
+`tools/build-ereader-atlas.py`, and its runs are `tools/gba-observe/` (mGBA, headless).
 
 ### The data is namespaced by game; the contracts are not
 

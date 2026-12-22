@@ -3,8 +3,10 @@
 [← AtlasGB](../README.md) · [the schema](schema.md) · [verification](verification.md) ·
 [provenance](provenance.md)
 
-AtlasGB has one atlas today — [Pokémon Red and Blue](../atlases/pokemon-rb/) — and the
-layout exists so that it has room for more. This page is what a second one costs.
+AtlasGB has two atlases — [Pokémon Red and Blue](../atlases/pokemon-rb/) and the partial
+[Card e-Reader+ (Japan)](../atlases/ereader-plus-jp/) — and the layout exists so that it has room
+for more. A cartridge on a new address space also needs a row in
+[`tools/platforms.py`](../tools/platforms.py). This page is what a second one costs.
 
 It is deliberately explicit about the expensive part. **Producing a table of addresses is
 easy and worth almost nothing**; every wiki already has one. What makes an atlas worth

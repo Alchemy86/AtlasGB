@@ -3,7 +3,7 @@
 [← AtlasGB](../../README.md) · [areas](docs/areas.md) · [graphics](docs/graphics.md) ·
 [memory](docs/memory.md) · [scan flow and apps](docs/scan-and-apps.md) · [hidden Picross](docs/picross.md) ·
 [make your own card](docs/make-your-own-card.md) · [bugs](docs/bugs.md) ·
-[method](docs/method.md)
+[US e-Reader](docs/usa.md) · [method](docs/method.md)
 
 The Japanese Card e-Reader+ cartridge (game code `PSAJ`, 8 MiB, SHA-1
 `2af41785dd72c664e8a1c0f1e1ce0edcd105dd5e`): what is in the image, which addresses we confirmed by
@@ -31,6 +31,7 @@ offsets, sizes and kinds; descriptions are ours.
 | [hidden Pokémon Picross](docs/picross.md) | a whole Picross program in the image that nothing calls, and the 140-byte card that starts it |
 | [make your own card](docs/make-your-own-card.md) | `tools/ecard.py`: your own bytes to a strip this cartridge runs, with the sizes |
 | [bugs](docs/bugs.md) | what we found that is wrong, with evidence, and what we could not reproduce |
+| [US e-Reader](docs/usa.md) | the English cartridge beside this one: a JP-to-US address map, Picross absent, the NES emulator both share, the app types, every region difference |
 
 ## Bank column on ROM rows
 

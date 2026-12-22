@@ -16,13 +16,13 @@
   "schema": "schema/atlas.schema.json",
   "documentation": "docs/schema.md",
   "pages": "atlases/ereader-plus-jp/docs/",
-  "entries": 217,
-  "storage_entries": 79,
+  "entries": 224,
+  "storage_entries": 82,
   "evidence": {
-   "rom": 37,
+   "rom": 39,
    "live": 49,
    "inv": 19,
-   "none": 7
+   "none": 8
   },
   "regions": [
    "CARTIO",
@@ -143,6 +143,52 @@
    "desc": "Pokemon Picross's start arguments, written by its main at `0x0803FCFC`: `+2` mode, `+4` tutorial flag, `+6` a number shown in its digits, `+8` a pointer to its puzzle data.",
    "related": [],
    "addr_int": 33558368
+  },
+  {
+   "region": "EWRAM",
+   "bank": "1",
+   "addr": "$020010B0",
+   "len": 12168,
+   "symbol": "ewram_picross_puzzle",
+   "role": "entry",
+   "sect": "picross",
+   "group": "apps",
+   "verify": [
+    "rom"
+   ],
+   "desc": "Where Pokemon Picross unpacks its puzzle: `+0` the picture, one byte per pixel (palette index, 0 outside the picture) in rows of 120, up to 120x100; `+0x2EE0` 16 BGR555 colours; `+0x2F60` the type byte (see `rom_picross_types`); `+0x2F68` the title, 8 Shift-JIS characters; `+0x2F84` the time limit in frames, copied to `ewram_picross_timer` unless the tutorial flag is set. A grid cell is filled when its 3x3 block of the picture holds index 5.",
+   "related": [],
+   "addr_int": 33558704
+  },
+  {
+   "region": "EWRAM",
+   "bank": "1",
+   "addr": "$020040D4",
+   "len": 8,
+   "symbol": "ewram_picross_timer",
+   "role": "entry",
+   "sect": "picross",
+   "group": "apps",
+   "verify": [
+    "rom"
+   ],
+   "desc": "Pokemon Picross's time left, in frames (60 a second). The tutorial sets 72,000 (20:00); otherwise it is the puzzle's `+0x2F84`, so a puzzle that holds 0 ends at once in GAME OVER.",
+   "related": [],
+   "addr_int": 33571028
+  },
+  {
+   "region": "EWRAM",
+   "bank": "1",
+   "addr": "$02007C54",
+   "len": 400,
+   "symbol": "ewram_picross_solution",
+   "role": "entry",
+   "sect": "picross",
+   "group": "apps",
+   "verify": [],
+   "desc": "The current page's solution, one byte a cell (1 filled), in rows of 20; built from the picture when a page starts.",
+   "related": [],
+   "addr_int": 33586260
   },
   {
    "region": "IWRAM",
@@ -1402,6 +1448,20 @@
   {
    "region": "ROM",
    "bank": "1",
+   "addr": "$0833D9D0",
+   "len": 224,
+   "symbol": "rom_picross_types",
+   "role": "entry",
+   "sect": "picross",
+   "group": "apps",
+   "verify": [],
+   "desc": "Pokemon Picross's eight puzzle types, 28 bytes each as 14 halfwords, chosen by byte `+0x2F60` of the unpacked puzzle: `+0` pages (1 or 4), `+2,+4` picture width and height in pixels, `+6,+8` one page's picture size, `+10,+12` the grid, `+14,+16` one page's grid. The grid is the picture divided by 3: types 0-2 are 10x10, 15x15 and 20x20 on one page, 3-5 the same split over four pages, 6 is 5x5, 7 is 10x10 as four 5x5 pages.",
+   "related": [],
+   "addr_int": 137615824
+  },
+  {
+   "region": "ROM",
+   "bank": "1",
    "addr": "$0833FCCC",
    "len": 1024,
    "symbol": "rom_picross_records",
@@ -2118,6 +2178,20 @@
   {
    "region": "ROM",
    "bank": "1",
+   "addr": "$086AC5A8",
+   "len": 4,
+   "symbol": "rom_picross_puzzle_yadoran",
+   "role": "entry",
+   "sect": "picross",
+   "group": "apps",
+   "verify": [],
+   "desc": "A Pokemon Picross puzzle, the one the stub passes: the type word 6, then the LZ77 stream at `0x086AC5AC`, which unpacks to a second LZ77 stream of 0x2F88 bytes (layout at `ewram_picross_puzzle`). Type 6 (5x5), title ヤドラン (Slowbro), time limit 0.",
+   "related": [],
+   "addr_int": 141215144
+  },
+  {
+   "region": "ROM",
+   "bank": "1",
    "addr": "$086AC5AC",
    "len": 418,
    "symbol": "lz_6AC5AC",
@@ -2128,6 +2202,34 @@
    "desc": "A GBA BIOS LZ77 (type `0x10`) stream, 418 bytes packed, 1560 bytes unpacked (1.52344 KiB).",
    "related": [],
    "addr_int": 141215148
+  },
+  {
+   "region": "ROM",
+   "bank": "1",
+   "addr": "$086ACCC0",
+   "len": 224,
+   "symbol": "rom_picross_names",
+   "role": "entry",
+   "sect": "picross",
+   "group": "text",
+   "verify": [],
+   "desc": "Eight puzzle titles, Shift-JIS, 28 bytes each padded with full-width boxes: ニョロモ, スピアー, ヒノアラシ, ホウオウ, アズマオウ, にっこうよく, ヤドラン, ハウス. Only the last two have puzzle data in the ROM. Read by code at `0x4B8E0`.",
+   "related": [],
+   "addr_int": 141216960
+  },
+  {
+   "region": "ROM",
+   "bank": "1",
+   "addr": "$086ACDA0",
+   "len": 4,
+   "symbol": "rom_picross_puzzle_house",
+   "role": "entry",
+   "sect": "picross",
+   "group": "apps",
+   "verify": [],
+   "desc": "A second Pokemon Picross puzzle in the same format: the type word 7, then the LZ77 stream at `0x086ACDA4`. Type 7 (10x10 as four 5x5 pages), title ハウス (house), time limit 0. Listed third in the table at `0x0833F77C`.",
+   "related": [],
+   "addr_int": 141217184
   },
   {
    "region": "ROM",

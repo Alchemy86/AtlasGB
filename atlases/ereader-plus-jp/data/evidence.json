@@ -21,20 +21,21 @@
  "run": {
   "date": "2026-12-22"
  },
- "entries": 217,
- "storage_entries": 79,
+ "entries": 224,
+ "storage_entries": 82,
  "evidence": {
-  "rom": 37,
+  "rom": 39,
   "live": 49,
   "inv": 19
  },
  "evidence_including_rom_tables": {
-  "rom": 37,
+  "rom": 39,
   "live": 82,
   "inv": 25
  },
  "unevidenced": [
   "ER_UNUSED",
+  "ewram_picross_solution",
   "save_cal_adjust",
   "save_cal_boundaries",
   "save_cal_brightness",
@@ -42,5 +43,5 @@
   "save_cal_vscroll",
   "save_system_a"
  ],
- "verify_digest": "sha256:7dfa58829ffff4981cb3c840d893ccf2abaacf5327357387a7d559295650f93d"
+ "verify_digest": "sha256:136fc177f533e0bccb8881f4fffc462322a195124c1ff66a511f4264cd2aa767"
 }

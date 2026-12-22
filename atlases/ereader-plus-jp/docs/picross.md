@@ -17,7 +17,7 @@ one of our scripts, **RUNTIME** was observed on mGBA 0.10.5 running the cartridg
 | its start-up block | `0x4E6A8`: GBA header (title `POKE PICROSS`, code `ACNJ`), crt0 at `0x4E768`, interrupt dispatcher at `0x4E7AC` | ROM |
 | its entry | `0x0803FEC0` calls main with `(1, 0, 0x2FD, 0x086AC5A8)`; the crt0's literal `0x0803FEC1` is the only pointer to it | ROM |
 | tutorial script | `0x33E8E8-0x33FCCB`, Shift-JIS, used by about 40 functions at `0x4BD24-0x4E254` | ROM, plus RUNTIME: read while the tutorial runs |
-| record table | `0x33FCCC`: 256 pointers to 12-byte records from `0x340280` | ROM, plus RUNTIME: read |
+| record table | `0x33FCCC`: 256 pointers to 12-byte records from `0x340280`. Each record is a flag, a tile-data pointer (`0x086A5DA8` when the flag is 1) and a pointer to five 20-byte entries that look like sprite attributes. They look like sprite frames, not puzzles | ROM, plus RUNTIME: read |
 | start arguments | EWRAM `0x02000F62` mode, `+4` tutorial flag, `+6` a number shown in digits, `+8` puzzle-data pointer | RUNTIME: hold the values our card passed |
 
 **Nothing in the e-Reader reaches it.** Across boot, the menu, both communication screens and four
@@ -56,8 +56,55 @@ So the launcher must first silence the e-Reader:
 | `(1, 1, 0x2FD, data)` | the tutorial: 20:00 timer, the clue and fill lessons, four puzzles switched with L and R. At its end it returns and the e-Reader resets to its credits and menu |
 | `(0, 0, 0x2FD, data)` | the puzzle with the hint question; also GAME OVER at 0:00:00 |
 
-Where a normal game gets its time limit is **not known**. It is probably in puzzle data that a caller
-which never shipped would have passed.
+The time limit comes from the puzzle data. The word at offset `+0x2F84` of the unpacked puzzle, in frames, is copied to
+the timer at EWRAM `0x020040D4`. When the tutorial flag is set, the timer gets 72,000 (20:00)
+instead. Both puzzles in the ROM hold 0 there, so the stub's own call ends at once (ROM, plus
+RUNTIME: the timer holds what `+0x2F84` held).
+
+## The puzzle data (ROM, plus RUNTIME)
+
+Main's fourth argument points at a puzzle: a type word, then an LZ77 stream (BIOS format, header
+`0x10`). That stream unpacks to a second LZ77 stream, and that one unpacks to 0x2F88 bytes at EWRAM
+`0x020010B0`:
+
+| offset | what |
+|---|---|
+| `+0x0000` | the picture: one byte a pixel, a palette index, in rows of 120 bytes (up to 120x100). 0 is outside the picture |
+| `+0x2EE0` | 16 colours, BGR555 |
+| `+0x2F60` | the type byte (0-7), an index into the table at ROM `0x33D9D0` |
+| `+0x2F68` | the title: 8 Shift-JIS characters, padded with full-width boxes |
+| `+0x2F84` | the time limit, in frames |
+
+The type table holds 28 bytes a type: the number of pages (1 or 4), the picture's size, one
+page's picture size, the grid and one page's grid. The grid is always the picture divided by 3:
+
+| type | pages | picture | grid |
+|---|---|---|---|
+| 0 / 3 | 1 / 4 | 30x30 / 60x60 | 10x10 / 20x20 |
+| 1 / 4 | 1 / 4 | 45x45 / 90x90 | 15x15 / 30x30 |
+| 2 / 5 | 1 / 4 | 60x50 / 120x100 | 20x20 / 40x40 |
+| 6 | 1 | 15x15 | 5x5 |
+| 7 | 4 | 30x30 | 10x10, four 5x5 pages |
+
+**The puzzle is made from the picture.** A cell must be filled when its 3x3 block of pixels holds
+palette index 5, the outline colour. Three pictures gave the same grid this rule predicts: the two
+in the ROM and one of our own (RUNTIME: the solution bytes at `0x02007C54`, 20 to a row). After
+a page is solved, its picture is drawn in black and white, with index 5 as the ink.
+
+**The ROM holds two puzzles:**
+- `0x6AC5A8`: type 6, 5x5, titled ヤドラン (Slowbro). The stub passes this one. The
+  tutorial also uses this puzzle.
+- `0x6ACDA0`: type 7, 10x10 as four 5x5 pages, titled ハウス (house).
+
+A table at `0x33F77C` points at them. A list of eight titles at `0x6ACCC0` names six more
+puzzles: ニョロモ, スピアー, ヒノアラシ, ホウオウ, アズマオウ (Poliwag, Beedrill, Cyndaquil, Ho-Oh,
+Seaking) and にっこうよく ("sunbathing"). Their pictures are not in the ROM. They were probably
+meant to come on cards.
+
+To play one with a timer, a card can carry its own copy of a puzzle with `+0x2F84` set. It copies
+the copy to EWRAM and passes its address as the fourth argument. Mode 1, tutorial 0 and a
+30-minute limit (108,000 frames) gave a running clock. A scripted solve then reached "OK!" and the
+line-art picture (RUNTIME).
 
 ## Run it yourself
 

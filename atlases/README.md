@@ -9,7 +9,7 @@ One directory per cartridge. Each holds its own data, its own pages and a
 
 | atlas | what it maps | claims | evidence | pages |
 |---|---|---:|---|---|
-| **[Card e-Reader+ (Japan)](ereader-plus-jp/)** | Card e-Reader+ (Japan), game code PSAJ, 8 MiB, SHA-1 2af41785dd72c664e8a1c0f1e1ce0edcd105dd5e | 117 | R 19 · L 16 · I 5 · 1 unevidenced | [chapters](ereader-plus-jp/) |
+| **[Card e-Reader+ (Japan)](ereader-plus-jp/)** | Card e-Reader+ (Japan), game code PSAJ, 8 MiB, SHA-1 2af41785dd72c664e8a1c0f1e1ce0edcd105dd5e | 193 | R 35 · L 48 · I 17 · 7 unevidenced | [chapters](ereader-plus-jp/) |
 | **[Pokémon Red and Blue](pokemon-rb/)** | Pokémon Blue (English, USA/Europe)<br>Pokémon Red (English, USA/Europe) | 2,898 | R 1,594 · L 2,694 · I 36 · 7 unevidenced | [by address](pokemon-rb/docs/by-address.md) · [by name](pokemon-rb/docs/by-name.md) |
 
 <!-- atlas:end (atlases) -->

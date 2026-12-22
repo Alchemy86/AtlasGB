@@ -14,27 +14,33 @@
   "bytes": 8388608
  },
  "script": {
-  "name": "title, menu, start saved app",
+  "name": "title, menu, start saved app; then four cards made by tools/ecard.py scanned through Read a Card (GBA, Z80, NES, Picross launcher)",
   "frames": 1170,
   "save": "the owner's flash save, on a copy"
  },
  "run": {
   "date": "2026-12-22"
  },
- "entries": 117,
- "storage_entries": 24,
+ "entries": 193,
+ "storage_entries": 77,
  "evidence": {
-  "rom": 19,
-  "live": 16,
-  "inv": 5
+  "rom": 35,
+  "live": 48,
+  "inv": 17
  },
  "evidence_including_rom_tables": {
-  "rom": 19,
-  "live": 16,
-  "inv": 5
+  "rom": 35,
+  "live": 62,
+  "inv": 23
  },
  "unevidenced": [
+  "ER_UNUSED",
+  "save_cal_adjust",
+  "save_cal_boundaries",
+  "save_cal_brightness",
+  "save_cal_camera",
+  "save_cal_vscroll",
   "save_system_a"
  ],
- "verify_digest": "sha256:793a61002c4e0510581258c64b8e43932a9bb9eaf6cf183fbab03279193f2cea"
+ "verify_digest": "sha256:ee27ddc440eaed0620715756d46e8a39b737efb7452bb51ced909ad0c6e570be"
 }

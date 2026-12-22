@@ -48,6 +48,9 @@ jobs:
       - name: Every link and anchor resolves
         run: python3 tools/checklinks.py
 
+      - name: The e-Reader strip encoder round-trips
+        run: python3 tools/ecard.py selftest
+
       - name: The brand SVGs match their generator
         run: |
           python3 docs/brand/generate.py

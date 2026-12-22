@@ -60,6 +60,7 @@ def main():
     ap.add_argument("rom")
     ap.add_argument("sav")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--trace-lib", default=os.environ.get("GBATRACE_LIB"))
     a = ap.parse_args()
     rom = open(a.rom, "rb").read()
     sav = open(a.sav, "rb").read()
@@ -110,14 +111,20 @@ def main():
     verify["save_app_slot"] += ["inv"] if save_crc(sav) else []
     verify["save_system_b"] += ["inv"] if sav[0xD000:0xE000] == sav[0xE000:0xF000] else []
     verify["save_app_slot_tail"] += ["inv"] if any(b != 0xFF for b in sav[0x124E0:0x12EB4]) else []
+    script = {"name": "title, menu, start saved app", "frames": 1170, "save": "the owner's flash save, on a copy"}
+    if a.trace_lib:
+        from scanevidence import scan_evidence
+        for sym, tok in scan_evidence(a.trace_lib, a.rom, a.sav, rom, sav).items():
+            verify.setdefault(sym, [])
+            verify[sym] += [t for t in tok if t not in verify[sym]]
+        script["name"] += "; then four cards made by tools/ecard.py scanned through Read a Card (GBA, Z80, NES, Picross launcher)"
     report = {
         "schema": "atlasgb-evidence/1",
         "atlas": "ereader-plus-jp",
         "title": "Card e-Reader+ (Japan)",
         "produced_by": {"repo": "mgba-emu/mgba", "commit": "0.10.5", "harness": "tools/gba-observe/observe.py"},
         "cartridge": {"title": "CARDEREADER+", "region": "Japan", "sha1": "2af41785dd72c664e8a1c0f1e1ce0edcd105dd5e", "bytes": len(rom)},
-        "script": {"name": "title, menu, start saved app", "frames": 1170,
-                   "save": "the owner's flash save, on a copy"},
+        "script": script,
         "run": {"date": "2026-12-22"},
         "observed": obs,
         "verify": verify,

@@ -87,7 +87,7 @@ def rows_rom(doc):
             f"A run of {len(t['targets'])} consecutive 32-bit ROM pointers, each naming one of the LZ77 streams above.")
     mb = doc["multiboot"]
     add("1", mb["off"], 0xC0, "rom_multiboot_header", "multiboot", "apps",
-        "A complete GBA header for a multiboot image: title `%s`, game code `%s`, header checksum correct, entry a branch. Nothing in the ROM points at it with a 32-bit pointer." % (mb["title"], mb["code"]))
+        "The start-up block of a Pokemon Picross program linked into this cartridge: a GBA header (title `%s`, game code `%s`, header checksum correct), its crt0 and, from `0x4E7AC`, its interrupt dispatcher. Not a multiboot image: its crt0 calls Picross's own main at `0x0803FEC1`, and the e-Reader's code follows straight after at `0x4E8E4`." % (mb["title"], mb["code"]))
     for name, lo, hi, grp, d in EXTRA:
         bank = {"rom_picross_records": "1", "rom_debug_strings": "3", "rom_rules_glossary": "4"}.get(name, "2")
         add(bank, lo, hi - lo, name, "region", grp, d)
@@ -97,9 +97,9 @@ def rows_rom(doc):
 
 EXTRA = [
     ("rom_picross_text", 0x33E8E8, 0x33FCCC, "text",
-     "Shift-JIS runs of a puzzle tutorial (about 80 runs in `0x330000-0x33FFFF`); the end is the next table at `0x33FCCC`."),
-    ("rom_picross_records", 0x33FCCC, 0x33FCCC + 256 * 12, "dotcode",
-     "A 256-entry table of 12-byte records (not an opcode dispatch table)."),
+     "The hidden Pokemon Picross program's tutorial script, Shift-JIS; referenced by about 40 functions at `0x4BD24-0x4E254`. The rest of `0x330000-0x33E8E7` is not text."),
+    ("rom_picross_records", 0x33FCCC, 0x33FCCC + 256 * 4, "dotcode",
+     "256 pointers, each to the next 12-byte record from `0x340280`; read by Pokemon Picross code at `0x42FF4-0x4B96C`. Not an opcode dispatch table."),
     ("rom_rtti_names", 0x5BBCC, 0x5CA7D, "code",
      "C++ run-time type information names left in the shipped image: 23 distinct class names, including the two link-window classes."),
     ("rom_debug_strings", 0x5C5E8, 0x5C5E8 + 20, "code",
@@ -112,7 +112,7 @@ EXTRA = [
 
 
 def rows_runtime():
-    return RUNTIME
+    return RUNTIME + SLICE2
 
 
 def r(region, bank, addr, ln, sym, sect, group, desc, role="entry", related=""):
@@ -151,10 +151,135 @@ RUNTIME = [
 ]
 
 
+def rom(bank, off, ln, sym, sect, group, desc):
+    return ["ROM", bank, a8(ROM + off), str(ln), sym, "entry", sect, group, "", desc, ""]
+
+
+SLICE2 = [
+    r("EWRAM", "-", 0x0200805C, 0xB60, "ewram_scan_raw", "scan", "dotcode",
+      "Where the scanner overlay leaves one demodulated strip: 2,912 bytes, byte-identical to the strip's `.raw` form (28 blocks of 104 bytes, before error correction)."),
+    r("EWRAM", "-", 0x020279EF, 0x81C, "ewram_card_data", "scan", "dotcode",
+      "The corrected card data after the Reed-Solomon overlay: the card's 12-byte header, title and payload, 2,076 bytes for one long strip. The launcher reads the payload length and the `vpk` magic from here."),
+    r("EWRAM", "1", 0x02000F60, 10, "ewram_picross_args", "picross", "apps",
+      "Pokemon Picross's start arguments, written by its main at `0x0803FCFC`: `+2` mode, `+4` tutorial flag, `+6` a number shown in its digits, `+8` a pointer to its puzzle data."),
+    r("IWRAM", "1", 0x03000000, 0x6580, "iwram_overlay_a", "overlay", "code",
+      "Overlay A, the menu overlay, copied from ROM `0x6B6774`: the Z80 interpreter and the `vpk0` decompressor. Loaded by `0x08009AD4` and `0x08009B10`."),
+    r("IWRAM", "1", 0x03000000, 0x669C, "iwram_overlay_b", "overlay", "code",
+      "Overlay B, the scanner, copied from ROM `0x6BCCF4` by `0x08009A9C` when Read a Card is chosen: camera set-up, scanline DMA, dot reading and demodulation."),
+    r("IWRAM", "1", 0x03000000, 0x41C0, "iwram_overlay_c", "overlay", "code",
+      "Overlay C, the error corrector, copied from ROM `0x6C3390` by `0x08009A64` after a strip is read: GF(2^8) tables, Reed-Solomon decode, deinterleave."),
+    r("IWRAM", "3", 0x030001A0, 0x10C, "iw_z80_step", "z80", "code",
+      "Z80 interpreter step, called once a frame from `0x08018DD0`: fetches an opcode at the Z80 PC, dispatches through the table at `0x03003A04`, unrolled four times, until a frame-wait count is set."),
+    r("IWRAM", "3", 0x030002AC, 0x30, "iw_z80_op_out", "z80", "code",
+      "Handler for opcode `0xD3` (`OUT (n),A`): stores the immediate as the frames to wait."),
+    r("IWRAM", "3", 0x030002DC, 0x1C, "iw_z80_op_halt", "z80", "code",
+      "Handler for opcode `0x76` (`HALT`): stores register A as the frames to wait, which ends the step."),
+    r("IWRAM", "3", 0x03003A04, 0x400, "iw_z80_optable", "z80", "code",
+      "The Z80 opcode table: 256 handler addresses (ROM `0x6BA178`). 24 opcodes share one 'not implemented' handler: the CB, DD, ED and FD prefixes, EX AF,AF', EXX, DAA, DI, EI, IN, the parity-flag jumps, calls and returns, CALL P, CALL M and six RSTs. RST 0 and RST 8 go to system calls in ROM."),
+    r("IWRAM", "3", 0x03004980, 2, "iw_vpk_unpack", "vpk", "code",
+      "The `vpk0` decompressor's entry, reached through the veneer at `0x0800537C`."),
+    r("IWRAM", "4", 0x030002F4, 4, "iw_scan_reset_site", "scan", "code",
+      "Reads and writes the e-Reader reset register `0x0DFA0000` when the camera is powered up."),
+    r("IWRAM", "4", 0x03000508, 4, "iw_scan_dma_site", "scan", "code",
+      "Starts the scanline DMA from `0x0DFC0000` (20 halfwords a line)."),
+    r("IWRAM", "4", 0x03000620, 0x28, "iw_scan_lineflag_site", "scan", "code",
+      "Polls and clears the scanline flag, bit 1 of `0x0E00FFB1`."),
+    r("IWRAM", "4", 0x03001F1C, 0x20, "iw_scan_brightness_site", "scan", "code",
+      "Reads the darkest-pixel value `0x0DFC0088` and the 48 per-block maxima `0x0DFC0028-0x0DFC0087`."),
+    r("IWRAM", "4", 0x030022D8, 0x60, "iw_scan_threshold_site", "scan", "code",
+      "Writes the 48 block thresholds `0x0E00FF80-0x0E00FFAF` and the LED duration `0x0E00FFB2-B3`. The thresholds are recomputed from the live maxima, not copied from the calibration block."),
+    r("IWRAM", "4", 0x03002C30, 0x380, "iw_scan_camera_serial", "scan", "code",
+      "Bit-banged serial to the camera through `0x0E00FFB0` bits 0-2."),
+    r("IWRAM", "4", 0x0300418C, 2, "iw_scan_block", "scan", "code",
+      "Per-block reader: called once for each of the 28 blocks; calls `0x030042AC`, then hands the block's 5-bit symbol pairs to `0x030054D8`."),
+    r("IWRAM", "4", 0x030054D8, 0x30, "iw_scan_demod_block", "scan", "code",
+      "Demodulates one block: for 104 bytes, a 10-bit pair of 5-bit symbols indexes the table at `0x03006228`."),
+    r("IWRAM", "4", 0x03006228, 0x400, "iw_scan_demod_table", "scan", "dotcode",
+      "The 10-bit to 8-bit demodulation table (ROM `0x6C2F1C`): index `mod[hi] << 5 | mod[lo]` gives the byte for every one of the 256 codes; 735 of 1,024 entries are non-zero, so it also maps codes that are not valid."),
+    r("IWRAM", "4", 0x03006668, 0x30, "iw_scan_gf32_table", "scan", "dotcode",
+      "Two 24-byte GF(32) multiply tables (ROM `0x6C335C`) for the block address bars."),
+    r("IWRAM", "5", 0x03000000, 2, "iw_rs_entry", "rs", "code",
+      "Overlay C's entry, reached through the veneer at `0x080544C8`."),
+    r("IWRAM", "5", 0x03000250, 0x81C, "iw_rs_out", "rs", "dotcode",
+      "Corrected card data, before it is copied to `0x020279EF`."),
+    r("IWRAM", "5", 0x03000A6C, 0x100, "iw_gf_exp", "rs", "dotcode",
+      "GF(2^8) antilog table, built at run time by `0x03002E40` from polynomial `0x187`."),
+    r("IWRAM", "5", 0x03000B6C, 0x100, "iw_gf_log", "rs", "dotcode",
+      "GF(2^8) log table, built by a 256 x 256 search over the antilog table; entry 0 is `0xFF`."),
+    r("IWRAM", "5", 0x03001A6C, 0x448, "iw_rs_decode_strip", "rs", "code",
+      "Decodes a strip: builds the tables, decodes the 24-byte block header and the 45 codewords, deinterleaves."),
+    r("IWRAM", "5", 0x03001EB4, 2, "iw_rs_helper", "rs", "code",
+      "A helper the decoder calls 2,822 times for one strip, its second argument 4 on the first call."),
+    r("IWRAM", "5", 0x03002AA8, 2, "iw_rs_deinterleave", "rs", "code",
+      "Fetches one byte of a codeword from the interleaved stream; called 2,817 times for one strip."),
+    r("IWRAM", "5", 0x03002E40, 0xBC, "iw_gf_init", "rs", "code",
+      "Builds the GF(2^m) antilog and log tables; m = 8 here, its polynomial taken from the table at `0x0300414C`."),
+    r("IWRAM", "5", 0x03002EFC, 0x80, "iw_rs_root_table", "rs", "code",
+      "Fills a table of root exponents `(0x78 + i) * j`: the code's first consecutive root is alpha^120."),
+    r("IWRAM", "5", 0x03002F7C, 2, "iw_rs_codeword", "rs", "code",
+      "Decodes one codeword (48 data and 16 parity bytes); called 45 times for one long strip."),
+    r("IWRAM", "5", 0x0300375C, 0x58, "iw_gf_mul_exp", "rs", "code",
+      "Multiplies an exponent by a count modulo 255, with `0xFF` standing for zero."),
+    r("IWRAM", "5", 0x030037B4, 2, "iw_rs_syndrome", "rs", "code",
+      "Evaluates one codeword's syndromes; called once per codeword."),
+    r("IWRAM", "5", 0x0300414C, 0x28, "iw_gf_polys", "rs", "dotcode",
+      "Primitive polynomials for GF(2^1) to GF(2^10), top bit dropped (ROM `0x6C74DC`); entry 8 is `0x87`, the code's `0x187`."),
+    r("IWRAM", "6", 0x030000A8, 0x20, "iw_nes_vectors", "nes", "code",
+      "Eight handler addresses in front of the 6502 opcode table, written when an NES card runs."),
+    r("IWRAM", "6", 0x030000C8, 0x400, "iw_nes_optable", "nes", "code",
+      "The 6502 opcode table of the NES emulator: 256 handler addresses. Every undocumented opcode, and NOP, CLD and SED, share one handler: the emulator has no decimal mode. Handlers are threaded ARM: a cycle count in the top byte of `r4`, the next opcode dispatched while it stays negative."),
+    ["CARTIO", "-", "$0DF80000", "2", "ER_UNUSED", "entry", "scanner", "hardware", "", "e-Reader register of no known use (GBATEK). Not touched in our scan.", ""],
+    ["CARTIO", "-", "$0DFA0000", "2", "ER_RESET", "entry", "scanner", "hardware", "", "e-Reader reset register; read and written at camera power-up from `0x030002F4`.", ""],
+    ["CARTIO", "-", "$0DFC0000", "40", "ER_SCANLINE", "entry", "scanner", "hardware", "", "One scanline, 320 pixels at 1 bit each; read by DMA started at `0x03000508`.", ""],
+    ["CARTIO", "-", "$0DFC0028", "96", "ER_BLOCK_MAX", "entry", "scanner", "hardware", "", "Brightest pixel of each of the 48 8x6 blocks; read at `0x03001F38`.", ""],
+    ["CARTIO", "-", "$0DFC0088", "1", "ER_DARKEST", "entry", "scanner", "hardware", "", "Darkest pixel of the image; read at `0x03001F1C`.", ""],
+    ["CARTIO", "-", "$0E00FF80", "48", "ER_THRESHOLDS", "entry", "scanner", "hardware", "", "Per-block black/white thresholds; written at `0x030022D8`.", ""],
+    ["CARTIO", "-", "$0E00FFB0", "1", "ER_CTRL0", "entry", "scanner", "hardware", "", "Control 0: camera serial lines, LED and cartridge-interrupt enable, start scan, clock, camera power.", ""],
+    ["CARTIO", "-", "$0E00FFB1", "1", "ER_CTRL1", "entry", "scanner", "hardware", "", "Control 1: bit 1 is the scanline-ready flag, cleared by writing 0.", ""],
+    ["CARTIO", "-", "$0E00FFB2", "2", "ER_LED", "entry", "scanner", "hardware", "", "LED on-time. Written with the calibration block's value at `+0x48`.", ""],
+    r("SAVE", "1", 0xD000, 0x12, "save_cal_magic", "calibration", "save", "The calibration block's identifier string."),
+    r("SAVE", "1", 0xD014, 2, "save_cal_checksum", "calibration", "save",
+      "Block checksum: NOT(x + x/0x10000) over every other halfword of the 4 KiB sector (GBATEK's rule); it holds for both copies."),
+    r("SAVE", "1", 0xD016, 0x30, "save_cal_boundaries", "calibration", "save", "48 per-block brightness boundaries."),
+    r("SAVE", "1", 0xD046, 1, "save_cal_vscroll", "calibration", "save", "Camera vertical start."),
+    r("SAVE", "1", 0xD047, 1, "save_cal_brightness", "calibration", "save", "Camera brightness and contrast."),
+    r("SAVE", "1", 0xD048, 2, "save_cal_led", "calibration", "save", "LED on-time; the scanner overlay writes exactly this value to `0x0E00FFB2`."),
+    r("SAVE", "1", 0xD04C, 2, "save_cal_adjust", "calibration", "save", "Signed adjustment for the block boundaries."),
+    r("SAVE", "1", 0xD052, 1, "save_cal_camera", "calibration", "save", "Camera type; 1 in this save."),
+    rom("5", 0x03FCFC, 0x4E6A8 - 0x3FCFC, "rom_picross_code", "picross", "apps",
+        "The hidden Pokemon Picross program: its main at `0x3FCFC` and code up to its start-up block at `0x4E6A8`. No e-Reader code calls into it; a card can."),
+    rom("5", 0x54FA24, 0x20, "rom_nes_module", "nes", "apps",
+        "The NES emulator's loader: position-independent ARM that unpacks the emulator with the BIOS LZ77 call into IWRAM and runs it. Entered from `0x0802810C`."),
+    rom("5", 0x6B6774, 0x6580, "rom_overlay_a", "overlay", "code", "Overlay A's image, loaded to `0x03000000`."),
+    rom("5", 0x6BCCF4, 0x669C, "rom_overlay_b", "overlay", "code", "Overlay B's image (the scanner), loaded to `0x03000000`."),
+    rom("5", 0x6C3390, 0x41C0, "rom_overlay_c", "overlay", "code", "Overlay C's image (error correction), loaded to `0x03000000`."),
+    rom("6", 0x009A64, 0x38, "fn_load_overlay_c", "overlay", "code", "Copies overlay C to IWRAM with interrupts held off, then the decoder is entered."),
+    rom("6", 0x009A9C, 0x38, "fn_load_overlay_b", "overlay", "code", "Copies overlay B (the scanner) to IWRAM."),
+    rom("6", 0x009AD4, 0x3C, "fn_load_overlay_a", "overlay", "code", "Copies overlay A to IWRAM."),
+    rom("6", 0x009B10, 0x40, "fn_load_overlay_a_reset", "overlay", "code", "Copies overlay A and re-initialises after a scan."),
+    rom("6", 0x00537C, 0x10, "fn_vpk_unpack_veneer", "vpk", "code", "Calls the IWRAM decompressor at `0x03004980`."),
+    rom("6", 0x017D20, 0x70, "fn_is_gba_payload", "apps", "code",
+        "Decides whether a card's payload is a GBA program: the header's length field must equal the payload length plus 2, plus 4 more when four zero bytes follow it."),
+    rom("6", 0x018DD0, 4, "site_z80_frame", "z80", "code", "Calls the Z80 interpreter step once per frame."),
+    rom("6", 0x018EE8, 0x5C, "fn_unpack_gba", "apps", "code",
+        "Unpacks a GBA payload to `0x02000000`: length bit 15 set means a stored copy; otherwise it checks for `vpk` and decompresses."),
+    rom("6", 0x018FC0, 2, "fn_unpack_other", "apps", "code", "The same unpacking for Z80 and NES payloads."),
+    rom("6", 0x0280CC, 0x58, "fn_launch_nes", "nes", "code", "Unpacks an NES payload to `0x02000000`, moves the stack and enters the NES module at `0x0854FA24`."),
+    rom("6", 0x03FCFC, 0x1C4, "fn_picross_main", "picross", "apps", "Pokemon Picross's main: takes mode, tutorial flag, a number and a puzzle-data pointer."),
+    rom("6", 0x03FEC0, 0x1C, "fn_picross_agbmain", "picross", "apps", "The stub's entry into Picross: calls main with `(1, 0, 0x2FD, 0x086AC5A8)`."),
+    rom("6", 0x655FF0, 0x18, "rom_builtin_z80_table", "z80", "apps", "Six pointers to built-in Z80 programs, two of them empty, chosen by the launcher at `0x08018124`."),
+    rom("6", 0x657321, 0x50, "rom_builtin_z80_stored", "z80", "apps", "A built-in Z80 program stored uncompressed: its length word has bit 15 set."),
+    rom("6", 0x6BA178, 0x400, "rom_z80_optable", "z80", "code", "The Z80 opcode table inside overlay A's image."),
+    rom("6", 0x6C2F1C, 0x400, "rom_demod_table", "scan", "dotcode", "The 10-bit to 8-bit demodulation table inside overlay B's image."),
+    rom("6", 0x6C335C, 0x30, "rom_gf32_tables", "scan", "dotcode", "Address-bar GF(32) multiply tables inside overlay B's image."),
+    rom("6", 0x6C74DC, 0x28, "rom_gf_polys", "rs", "dotcode", "Primitive polynomials for GF(2^1)-GF(2^10) inside overlay C's image."),
+]
+
+
 def main():
     doc = json.load(open(sys.argv[1]))
     rows = rows_rom(doc) + rows_runtime()
-    order = {"EWRAM": 0, "IWRAM": 1, "IO": 2, "ROM": 3, "SAVE": 4}
+    order = {"EWRAM": 0, "IWRAM": 1, "IO": 2, "CARTIO": 3, "ROM": 4, "SAVE": 5}
     rows.sort(key=lambda x: (order[x[0]], x[1], int(x[2][1:], 16), x[4]))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:

@@ -75,7 +75,7 @@
    "additionalProperties": false,
    "properties": {
     "region": {
-     "enum": ["VRAM", "SRAM", "WRAM0", "HRAM", "ROM0", "ROMX", "EWRAM", "IWRAM", "IO", "PALETTE", "GVRAM", "OAM", "ROM", "SAVE"],
+     "enum": ["VRAM", "SRAM", "WRAM0", "HRAM", "ROM0", "ROMX", "EWRAM", "IWRAM", "IO", "CARTIO", "PALETTE", "GVRAM", "OAM", "ROM", "SAVE"],
      "description": "The CPU address range the entry lives in."
     },
     "bank": {

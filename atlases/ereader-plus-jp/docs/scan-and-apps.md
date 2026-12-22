@@ -1,62 +1,139 @@
 # The scan flow and the apps — Card e-Reader+ (Japan)
 
-[← e-Reader+ JP](../README.md) · [areas](areas.md) · [memory](memory.md) · [bugs](bugs.md)
+[← e-Reader+ JP](../README.md) · [areas](areas.md) · [memory](memory.md) · [hidden Picross](picross.md) · [make your own card](make-your-own-card.md) · [bugs](bugs.md)
 
-What we ran, what we read, and what is still unknown.
+How a strip of dots becomes a running program, from the scanner registers to the jump. Every address
+here is in [`atlas.tsv`](../data/atlas.tsv) with its evidence tier.
 
-## The flow, as run
+**How this was learned.** Cards we built ourselves ([make your own card](make-your-own-card.md)) were
+scanned through the real Read a Card path, on mGBA 0.10.5 with this ROM. mGBA draws the dots and the
+cartridge's own code reads them. A small host ([method](method.md)) logged every access to the scanner
+registers, every call, and which IWRAM overlay was loaded at the time. **RUNTIME** marks what that
+showed; **ROM** marks what was read from the disassembly only.
 
-1. **Boot.** DISPCNT is `0x0080` (screen forced blank), then `0x0100` while loading, then the title
-   (about 5 seconds in) with `0x1940`.
-2. **Title.** Wordmark, copyright line, "push start".
-3. **Menu.** START opens three entries: read a card, communication, start the game saved on the
-   reader. A line under them shows the title of the app in flash, which is read from the save.
-4. **Read a card.** A pops a banner saying it is waiting for a card, then the prompt telling you to
-   pass the card slowly. Without a card nothing else happens.
-5. **Start the saved game.** Pressing A on the third entry unpacks the app from the save to
-   `0x02000000` and jumps to it. IE gains the serial interrupt (`0x0081`) and RCNT goes to `0xC000`:
-   the app is a link client, here waiting for a GameCube that is not there.
+## Why the first slice found nothing
 
-The scan prompt strings are at `0x4DC5E4-0x4DC7DC`; the region-mismatch message is at `0x4DC7FC`.
-This is a run-time observation of steps 1 to 5; the decode that follows a real swipe was **not run**
-because no card was scanned.
+None of the scanner, demodulation or error-correction code runs from ROM. All of it lives in three
+**overlays**, images copied in turn to IWRAM `0x03000000` (RUNTIME: the IWRAM bytes match the ROM):
 
-## What a card scan does (not re-derived here)
+| overlay | ROM image | size | loaded by | holds |
+|---|---|---:|---|---|
+| A, menu | `0x6B6774` | `0x6580` | `0x08009AD4`, `0x08009B10` | Z80 interpreter, `vpk0` decompressor |
+| B, scanner | `0x6BCCF4` | `0x669C` | `0x08009A9C` | camera, scanline DMA, dot reading, demodulation |
+| C, error correction | `0x6C3390` | `0x41C0` | `0x08009A64` | GF(2^8) tables, Reed-Solomon, deinterleave |
 
-Community documentation says a strip holds 28 blocks of 104 bytes, protected by Reed-Solomon over
-GF(2^8) with 16 parity symbols, modulated through a 4-to-5-bit table, with a 12-byte header whose
-region nibble must match the reader. The ROM does show the matching message. We did not find
-GF(2^8) or modulation tables as plain byte tables, so the decode is done by code, by hardware or in
-a packed form we did not identify; this is the main open item.
+The registers are reached through base registers, not 32-bit literals, so a literal search finds
+none. The GF(2^8) tables are not stored at all: they are built at run time.
 
-## The built-in animations
+## The scan path
 
-No `AnimBase`-style graphics were identified as card-swipe animations. What the image does contain
-is a set of animation classes (`MapAnimBase`, `HopMapAnim`, `DropMapAnim1`, `SndAnimBase`,
-`SndKeyAnim`, `TechAnim*`, `DamageAnim`, `SpStateAnim`) and the 8 KiB and 14 KiB tile sheets listed
-in [graphics](graphics.md). The classes fit a card-game attack viewer; which sheets belong to
-which animation was not traced.
+1. **Camera on** (overlay B).
+   - The reset register `0x0DFA0000` is read and written at `0x030002F4`.
+   - The camera is set up over a bit-banged serial line on `0x0E00FFB0` (`0x03002C30-0x03002FAC`).
+   - The LED on-time goes to `0x0E00FFB2`; it is exactly the calibration block's value at save `+0xD048`.
+2. **Exposure.**
+   - The darkest pixel `0x0DFC0088` (read at `0x03001F1C`) and the 48 block maxima `0x0DFC0028-87`
+     (read at `0x03001F38`) are read.
+   - New thresholds are written to `0x0E00FF80-AF` at `0x030022D8`, repeatedly while scanning.
+   - GBATEK says the calibration boundaries are copied there. Here they are recomputed from the live
+     image instead.
+3. **Scanlines.** For each line, DMA copies 20 halfwords from `0x0DFC0000` (started at `0x03000508`).
+   The line flag, bit 1 of `0x0E00FFB1`, is polled and cleared at `0x03000620-0x03000644`. One scan
+   read about 16,000 lines.
+4. **Dots to symbols to bytes.**
+   - `0x0300418C` runs once per block (28 times). It calls `0x030042AC`, then `0x030054D8`.
+   - `0x030054D8` turns each of 104 10-bit symbol pairs into a byte through the 1,024-byte table at
+     `0x03006228` (ROM `0x6C2F1C`): `byte = table[mod[hi] << 5 | mod[lo]]`.
+   - The table is plain after all, only wider than the 16/32-entry tables the first search looked for.
+   - The strip, still uncorrected, lands at EWRAM `0x0200805C`, byte-identical to the card's `.raw`.
+   - The address bars use two GF(32) tables at `0x03006668` (ROM `0x6C335C`).
+5. **Error correction** (overlay C, entered at `0x03000000` through the veneer `0x080544C8`).
+   `0x03001A6C` decodes the strip:
+   - `0x03002E40` builds the antilog table at `0x03000A6C` and the log table at `0x03000B6C`, from the
+     polynomial table at `0x0300414C` (entry 8, `0x87`, gives `0x187`).
+   - `0x03002EFC` fills a table of root exponents `(0x78 + i) * j` through `0x0300375C`; the first root
+     is alpha^120, nedclib's `b0 = 0x78`.
+   - `0x03002F7C` decodes each codeword through `0x030037B4`: 45 per strip, the block header and 44
+     data codewords.
+   - `0x03002AA8` fetches each interleaved byte (2,817 calls).
+   - The corrected data goes to `0x03000250`, then to EWRAM `0x020279EF`.
+6. **Header and launch** (back in ROM, overlay A reloaded by `0x08009B10`).
+   - The card header is read at `0x08018A01-0x08018A15`.
+   - `0x08017D20` decides "GBA program": the header's length field must equal the payload length
+     plus 2, plus 4 when four zero bytes follow.
+   - `0x08018EE8` unpacks to `0x02000000`:
+     - length bit 15 set: a stored copy;
+     - otherwise, `'v','p','k'` checked byte by byte, then the IWRAM decompressor `0x03004980` (via
+       `0x0800537C`);
+     - otherwise, `0x0802D199`.
+   - The program then runs at `0x02000000`.
 
-## The apps
+Steps 1-5 and the stored branch of step 6 are RUNTIME. The `vpk0` branch was seen once with a card
+packed by nedclib: its byte reader at `0x030053AC` and writer at `0x03005324` ran. That card is not part
+of the evidence run, because the repository has no packer of its own.
 
-| thing | where | how it was established |
+## Program types
+
+| type | how it runs | evidence |
 |---|---|---|
-| four `vpk0` streams | `0x54E93E` (112 bytes unpacked), `0x656004` (4,967), `0x656A5B` (3,533), `0x657371` (10,331) | the leading fields of each header, read from the image; the sizes match the earlier teardown's decompression with the public packer |
-| the saved app | save `0x10036`, unpacks to 28,780 bytes | `vpk0` header in the save |
-| the entry of a saved app | `0x02000000` | **run time**: an ARM `ldr r1,[pc]; bx r1` stub, not `r0` as the first-pass teardown said |
-| multiboot image | `0x4E6A8` | header only: title `POKE PICROSS`, valid header checksum |
+| GBA (ARM/Thumb) | unpacked to `0x02000000` and jumped to | RUNTIME |
+| Z80 | interpreted from overlay A | RUNTIME |
+| NES | an emulator unpacked from ROM | RUNTIME |
+| saved type `0x0602` (Aaron's save) | the saved app starts as a GBA program | RUNTIME (first slice); the word's meaning is still unknown |
 
-**The four ROM `vpk0` blobs are probably Game Boy code**: they were observed to have Game Boy opcode
-frequencies; that is a guess, unverified, and nothing here disassembles them.
+**The Z80 interpreter** (overlay A).
+- `0x08018DD0` calls the step `0x030001A0` once per frame. The step fetches opcodes at the Z80 PC
+  and dispatches through the 256-entry table at `0x03003A04` (ROM `0x6BA178`). The loop is unrolled
+  four times.
+- It runs until `HALT` (`0x030002DC`, A frames) or `OUT (n),A` (`0x030002AC`, n frames) sets a
+  frame-wait count. There is no cycle count: pacing is the program's own HALTs.
+- 24 opcodes share one "not implemented" handler: the CB/DD/ED/FD prefixes, EX AF,AF', EXX, DAA,
+  DI, EI, IN, the parity-flag jumps, calls and returns, CALL P, CALL M, and six RSTs. RST 0 and RST 8
+  go to system calls in ROM (`0x08022CE1`, `0x08022CB9`).
+- `LD HL,(nn)` special-cases `0x9F00-0x9F12`, which act as system registers.
+- So this is an 8080-like subset, not a full Z80 (ROM, the table; RUNTIME, our card's HALT dispatched
+  each frame).
 
-**The hidden multiboot image.** A full header with a correct checksum sits at `0x4E6A8`, its entry a
-branch, so it is a GBA program meant to be sent over the link cable to another Game Boy Advance. No
-32-bit pointer in the ROM names it, either as `0x084E6A8` or as an offset, so the code that sends
-it must compute its address. Its length is unknown: the stored bytes run on without a blank for at
-least the 256 KiB a multiboot image may be, so we have not drawn its end. We did not run it.
+**The NES emulator.**
+- `0x080280CC` unpacks the payload to `0x02000000`, moves the stack, and enters
+  position-independent ARM at ROM `0x54FA24`. That code unpacks the emulator into IWRAM with the BIOS
+  LZ77 call.
+- The 6502 opcode table at `0x030000C8` has 256 entries, after 8 vector entries at `0x030000A8`.
+  NOP, CLD and SED share the handler of the undocumented opcodes, so there is no decimal mode, as on
+  the console's 2A03.
+- Handlers are threaded ARM:
+  - each adds the opcode's cycles to the top byte of `r4`;
+  - while `r4` is still negative, it fetches the next opcode through `r5` and jumps through the table;
+  - zero page sits at the stack pointer;
+  - 8 KiB pages go through a handler table at `fp`.
+- Evidence: RUNTIME (table read while our NES card ran); handler details from the IWRAM dump.
+
+**Built-in Z80 programs.**
+- A six-pointer table at `0x655FF0` names four programs: three `vpk0` streams (`0x656004`,
+  `0x656A5B`, `0x657371`) and one 78-byte program stored uncompressed (`0x657321`, length word with bit
+  15 set, org `0x0100`).
+- The launcher at `0x08018124` picks one by an index.
+- These are the three "Game-Boy-looking" `vpk0` blobs of the first slice: Z80, which shares much of
+  its encoding with the Game Boy CPU. Their RST 0/RST 8 calls are the e-Reader system calls.
+- Which card type selects which index was not traced (ROM).
+
+The fourth `vpk0` stream, at `0x54E93E` (112 bytes unpacked), sits just in front of the NES module.
+Its job was not traced.
+
+## The menu, as run (first slice)
+
+1. Boot.
+2. Title.
+3. START opens Read a Card, Communication and Start the Saved Game.
+4. Starting the saved app unpacks it to `0x02000000`. `IE` gains the serial interrupt and `RCNT` goes
+   to `0xC000`.
+
+The two communication entries were opened and left waiting for a partner. Nothing in them reads the
+Picross block.
 
 ## Unknown
 
-- how the scan decode and error correction are done;
-- what the two Game Boy link classes do on the wire;
-- the layout inside any `vpk0` blob.
+- What card types 0/1 (Pokémon viewer) and 6/7 feed to which built-in program, and how the animation
+  classes (`MapAnimBase`, `TechAnim*`, `DamageAnim`, `SndAnim*`) take their data.
+- The meaning of the saved type word `0x0602`.
+- Which index selects each built-in Z80 program; what the 112-byte `vpk0` at `0x54E93E` is.

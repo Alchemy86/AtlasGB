@@ -9,7 +9,7 @@ How the 8 MiB image divides up. Every offset here is a ROM file offset; the CPU 
 |---|---|---|
 | `0x000000-0x0000BF` | cartridge header: title `CARDEREADER+`, code `PSAJ`, maker `01` | read from the image |
 | `0x0000C0-0x32FFFF` | code, almost all Thumb | every 64 KiB block holds 300 to 2,000 Thumb `BL` pairs; first block count 1,163 |
-| `0x330000-0x33FFFF` | data and text: a puzzle tutorial's Shift-JIS runs, a pointer table at `0x33D088` among it | no `BL` pairs at all in this block |
+| `0x330000-0x33FFFF` | data: tables, the kana grid at `0x33CB28`, the hidden Picross tutorial at `0x33E8E8-0x33FCCB` and its pointer table at `0x33FCCC`; the other "Shift-JIS" runs found earlier here decode to nonsense and are binary data | no `BL` pairs at all in this block |
 | `0x340000-0x6C754F` | data: tables, text, compressed streams, an embedded image | `BL` counts fall to tens per block, then to zero from `0x6D0000` |
 | `0x6C7550-0x7FFFFF` | blank: all `FF`, about 1.2 MiB | read from the image |
 
@@ -26,7 +26,11 @@ The row names in [`atlas.tsv`](../data/atlas.tsv) for these are `rom_code_*` and
 
 | offset | size | what |
 |---|---:|---|
-| `0x04E6A8` | `0xC0` header | an image with its own valid GBA header, title `POKE PICROSS`; see [scan flow and apps](scan-and-apps.md) |
+| `0x03FCFC-0x04E6A7` | about 58 KiB | the hidden Pokémon Picross program ([hidden Picross](picross.md)) |
+| `0x04E6A8` | `0x23C` | Picross's start-up block: GBA header, crt0, interrupt dispatcher; e-Reader code resumes at `0x4E8E4` |
+| `0x54FA24` | | the NES emulator's position-independent loader |
+| `0x655FF0` | 24 bytes | pointers to the built-in Z80 programs at `0x656004`, `0x656A5B`, `0x657321` (stored), `0x657371` |
+| `0x6B6774-0x6C754F` | 68 KiB | the three IWRAM overlays A, B, C ([scan flow and apps](scan-and-apps.md)) |
 | `0x54E93E`, `0x656004`, `0x656A5B`, `0x657371` | 112 / 4,967 / 3,533 / 10,331 bytes unpacked | four `vpk0` streams |
 | `0x33FCCC` | 256 records of 12 bytes | a table of fixed-size records; not an opcode dispatch table |
 | `0x5BBCC-0x5CA7C` | about 3.8 KiB | 23 C++ class names, among them `ERoot`, `AGBComWin` and `GCComWin` |
@@ -38,6 +42,9 @@ The class names are the strongest clue to how the cartridge is built: it is C++ 
 information kept in, a root class, font builders for 8, 10 and 12 pixel fonts, animation base
 classes, and two communication windows (`AGBComWin`, `GCComWin`) for the Game Boy Advance link and
 the GameCube link.
+
+The last data before the blank tail, `0x6B6774-0x6C754F`, is code after all: the three IWRAM overlay
+images.
 
 ## Code copied into work RAM
 

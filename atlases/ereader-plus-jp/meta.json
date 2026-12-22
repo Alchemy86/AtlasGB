@@ -5,8 +5,10 @@
  "short_title": "e-Reader+ JP",
  "platform": "Game Boy Advance",
  "status": "partial",
- "summary": "The Japanese Card e-Reader+ cartridge broken down: its ROM areas, graphics, saved-app record, the work-RAM and hardware addresses we confirmed by running it headless, and how its scan flow and built-in apps are put together. A first slice; what is not done is listed on the front page.",
- "games": ["Card e-Reader+ (Japan), game code PSAJ, 8 MiB, SHA-1 2af41785dd72c664e8a1c0f1e1ce0edcd105dd5e"],
+ "summary": "The Japanese Card e-Reader+ cartridge broken down: its ROM areas, graphics, saved-app record and calibration block, the scan path from the scanner registers through demodulation and Reed-Solomon to the program launch, the Z80 interpreter and NES emulator, a hidden Pokémon Picross program, and a tool that makes cards of your own. Second slice; what is not done is listed on the front page.",
+ "games": [
+  "Card e-Reader+ (Japan), game code PSAJ, 8 MiB, SHA-1 2af41785dd72c664e8a1c0f1e1ce0edcd105dd5e"
+ ],
  "engine": {
   "name": "Game Boy Advance, C++ with run-time type names left in",
   "note": "The cartridge is a card-scanner host: it unpacks apps from dot-code cards or the flash save into work RAM and runs them."
@@ -23,6 +25,6 @@
  },
  "not_covered": [
   "The US and original-Japan e-Reader cartridges: other images, other offsets.",
-  "Anything about the scanner hardware itself: the emulator was run without a card or a scanner."
+  "The scanner hardware itself: scans were of cards rendered by mGBA from our own strips, not a camera reading paper."
  ]
 }

@@ -28,6 +28,11 @@ A GBA atlas (`ereader-plus-jp`) has 8-digit addresses, no completeness rule and 
 that `tools/render.py` leaves alone; its ROM rows use `bank` as a layer number because ROM
 regions overlap. Its extractor is `tools/extract-ereader.py`, its table is built by
 `tools/build-ereader-atlas.py`, and its runs are `tools/gba-observe/` (mGBA, headless).
+Its RAM and save rows use `bank` as a layer too, where overlays overlap; `bank` must be a number or
+`-`. The e-Reader's own registers (`0x0DF80000-0x0E00FFFF`) are the GBA platform's `CARTIO` region.
+Its scan-path evidence needs `observe.py --trace-lib` (`gbatrace.c`); without it those rows lose
+their tiers and `--check` turns red. `tools/ecard.py` (cards from your own bytes) is checked by its
+selftest in `make check` and CI. mGBA's pixel buffer has alpha 0: force `FF` before writing images.
 
 ### The data is namespaced by game; the contracts are not
 

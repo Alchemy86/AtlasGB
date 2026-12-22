@@ -6,6 +6,7 @@
 #   make atlases    list the atlases, as the tools see them
 #   make brand      regenerate the logo and icon (needs ImageMagick for previews)
 #   make extract    refresh the DERIVED columns from a built pokered checkout
+#   tools/ecard.py  make or read an e-Reader dot-code strip (its selftest runs in check)
 #
 # One atlas per cartridge, under `atlases/<id>/`. Every target acts on all of
 # them; pass ATLAS=<id> to act on one:
@@ -45,6 +46,7 @@ check: validate evidence
 	$(PYTHON) tools/render.py --check
 	$(PYTHON) tools/export.py --check
 	$(PYTHON) tools/checklinks.py
+	$(PYTHON) tools/ecard.py selftest
 
 # The structural checks that need nothing but the files themselves. The ones
 # that need a cartridge live in the emulator that publishes evidence back here.
